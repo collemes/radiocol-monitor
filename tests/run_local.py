@@ -659,4 +659,26 @@ for _rec, _esperado in _casos:
         bad += 1; print("FALHOU pendente de conferência (migração)", _esperado, _rec)
 if _run.pendente_conferir({"status": "off"}) or _run.pendente_conferir({"suggestion": None}):
     bad += 1; print("FALHOU: sem sugestão não é pendente")
+# ----- regras novas (2026-12-01): EBC no próprio servidor; status do Shoutcast -> stream; vídeo do X/Twitter
+v = finder.variants("https://radionacionalamazonia-stream.ebc.com.br/ebc/adionacionalamazonia/playlist.m3u8")
+if v[:2] != ["https://radionacionalamazonia-stream.ebc.com.br/ebc/radionacionalamazonia/playlist.m3u8",
+             "https://radionacionalamazonia-stream.ebc.com.br/index.m3u8"]:
+    bad += 1; print("FALHOU EBC: caminho certo no MESMO servidor da emissora", v)
+if any("ebc.com.br" in x and "radionacionalamazonia-stream" not in x for x in v) \
+        or "https://radiomecfm-stream.ebc.com.br/ebc/radiomecfm/playlist.m3u8" in \
+        finder.variants("https://radiomecfm-stream.ebc.com.br/ebc/radiomecfm/playlist.m3u8") \
+        or any("ebc" in x for x in finder.variants("https://radio2.lflr.com.br/ebc-live/radio-nacional-fm/playlist.m3u8")):
+    bad += 1; print("FALHOU EBC: nunca outro servidor/praça, nem o próprio endereço")
+v = finder.variants("https://ssl.srvstm.com:7694/currentsong?sid=1")
+if "https://ssl.srvstm.com:7694/stream/1/" not in v or "https://ssl.srvstm.com:7694/;" not in v:
+    bad += 1; print("FALHOU Shoutcast: página de status -> stream na mesma porta", v)
+v = finder.variants("http://s.x.com.br:8010/played.html?sid=2")
+if "http://s.x.com.br:8010/stream/2/" not in v or any(x.endswith(("/;", "/stream")) for x in v):
+    bad += 1; print("FALHOU Shoutcast: sid 2 só vira /stream/2/", v)
+if any("/stream/1/" in x for x in finder.variants("https://site.com.br/currentsong")):
+    bad += 1; print("FALHOU Shoutcast: sem porta própria (servidor compartilhado) não vira stream")
+from monitor.extract import parece_video as _pv  # noqa: E402
+if not _pv("https://video.twimg.com/amplify_video/2124933532061413376/pl/GvZ45vdGMta_UsTN.m3u8?v=061") \
+        or _pv("https://stream.twimgradio.com.br/live"):
+    bad += 1; print("FALHOU: vídeo do X/Twitter (video.twimg.com) não é áudio de rádio")
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")

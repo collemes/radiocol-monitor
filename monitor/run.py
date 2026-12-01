@@ -671,6 +671,10 @@ async def main():
             if rec.get("stream") and rec.get("source") != "post" and not protegido(rec) \
                     and parece_video(rec["stream"]):
                 change(rec, rec.get("post_stream"), "post", "troca desfeita: era vídeo/anúncio do site, não o áudio da rádio")
+                if parece_video((rec.get("sucessora") or {}).get("url") or ""):
+                    # "emissora nova" montada com o vídeo do site dela (ex.: vídeo do X/Twitter): sem áudio de
+                    # verdade não há cartão — o post volta ao normal e a busca recomeça já nesta execução
+                    rec.pop("sucessora", None)
                 for k in ("provisorio", "confianca", "alerted", "suggestion"):
                     rec.pop(k, None)
                 rec["fail_count"] = 0
