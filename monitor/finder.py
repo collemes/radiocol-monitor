@@ -166,6 +166,22 @@ def variants(url: str, _interno=False):
         out.append(f"https://stream.zeno.fm/{mz.group(1)}")
     if host == "stream.zeno.fm" and p.query:
         out.append(url.split("?")[0])
+    # EBC (Rádios Nacional/MEC): cada emissora tem o PRÓPRIO servidor NOME-stream.ebc.com.br; o caminho certo é
+    # /ebc/NOME/playlist.m3u8 (ou /index.m3u8). Caminho com erro de digitação (".../ebc/adionacionalamazonia/…")
+    # dá 404 — no MESMO servidor da emissora o endereço certo é o mesmo stream (nunca o de outra praça).
+    me = re.match(r"^([a-z0-9]+)-stream\.ebc\.com\.br$", host)
+    if me and not _interno:
+        for cam in (f"/ebc/{me.group(1)}/playlist.m3u8", "/index.m3u8"):
+            if (p.path or "") != cam:
+                out.append(f"https://{host}{cam}")
+    # Shoutcast: página de status/música atual na porta própria da rádio (/currentsong?sid=1, /7.html, /played.html,
+    # /stats, /admin.cgi) colada no lugar do áudio. Mesmo servidor, mesma porta e mesmo sid = o mesmo stream.
+    ms = re.match(r"^/(?:currentsong|nextsong|7\.html|played(?:\.html)?|stats|admin\.cgi)/?$", p.path or "", re.I)
+    if ms and p.port not in (None, 80, 443) and not _interno:
+        sid = dict(parse_qsl(p.query or "")).get("sid", "1")
+        if sid.isdigit():
+            raiz = f"{p.scheme}://{p.netloc}"
+            out += [f"{raiz}/stream/{sid}/"] + ([f"{raiz}/;", f"{raiz}/;stream/1", f"{raiz}/stream"] if sid == "1" else [])
     # proxy de player fora do ar: testa o servidor de origem embrulhado no endereço (o mesmo stream)
     if not _interno:
         origem = _origem_no_proxy(url, p)

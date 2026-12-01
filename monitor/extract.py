@@ -65,7 +65,7 @@ VIDEO_RE = re.compile(
     r"\.(mp4|m4v|webm|mov|mkv|avi|flv|wmv)(?:[?#;]|$)|/videoplayback\b|"
     r"(?:^|[/.])(?:2mdn\.net|adsrvr\.org|doubleclick\.net|googlesyndication\.com|googlevideo\.com|adnxs\.com|"
     r"amazon-adsystem\.com|criteo\.(?:com|net)|taboola\.com|outbrain\.com|teads\.tv|smartadserver\.com|"
-    r"vid\.cdn-website\.com)(?:[:/]|$)",
+    r"vid\.cdn-website\.com|video\.twimg\.com)(?:[:/]|$)",   # twimg: vídeo do X/Twitter embutido no site
     re.I,
 )
 
