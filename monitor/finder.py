@@ -49,6 +49,8 @@ RASTREIO_QUERY = {"fbclid", "gclid", "lang", "dist", "tdsdk", "pname", "pversion
 # pontos de montagem padrão dos painéis de streaming (não identificam a rádio; quem identifica é a porta)
 PONTOS_GENERICOS = {"/;", "/stream", "/live", "/;stream.mp3", "/stream.mp3", "/live.mp3", "/aovivo", "/radio",
                     "/autodj"}
+PONTO_COMPOSTO_RE = re.compile(r"^/+(?:(?:stream|live|;)/+)*(?:stream|live|;)?/*"
+                               r"(?:;?stream(?:/1/?|\.mp3)?)?$", re.I)   # só sid 1: outro sid pode ser outra emissora
 PONTOS_GENERICOS_NOMES = {x.strip("/;").split(".")[0] for x in PONTOS_GENERICOS} | {"radio", "live", "stream", "aovivo", "fm", "am"}
 
 
@@ -227,6 +229,11 @@ def variants(url: str, _interno=False):
     if p.port not in (None, 80, 443) and path.lower() in PONTOS_GENERICOS:
         root = base[: -len(path)]
         out += [root + m for m in ("/;", "/stream", "/live", "/;stream.mp3") if m != path.lower()]
+    # ...e ponto COMPOSTO só de pedaços genéricos (/stream/;stream/1, /;/;, /live/;stream/1, /stream/1/): é o mesmo
+    # stream da porta com o caminho "remendado" pelo player; quando ele dá 404, testa os pontos padrão da porta.
+    elif p.port not in (None, 80, 443) and path.strip("/") and PONTO_COMPOSTO_RE.match(path):
+        root = base[: -len(path)]
+        out += [root + m for m in ("/;", "/stream", "/live", "/;stream/1", "/;stream.mp3")]
     # Shoutcast atrás de proxy https dos painéis (player.xxx/proxy/PORTA, /player-ssl/PORTA, /PORTA/stream):
     # sem o ";" o Shoutcast devolve a página HTML de status em vez do áudio
     if re.search(r"/\d{3,5}/?$", path):
