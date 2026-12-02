@@ -77,7 +77,17 @@ EMAIL_ALWAYS = _bool("EMAIL_ALWAYS", False)   # True = manda e-mail todo dia
 DRY_RUN_EMAIL = _bool("DRY_RUN_EMAIL", False)  # True = só grava o HTML em data/
 
 # Link público do relatório completo (GitHub Pages), opcional
-REPORT_URL = os.environ.get("REPORT_URL", "")
+def _report_url(v):
+    """github.com/USUARIO/REPO/relatorio.html dá 404 (o relatório é publicado pelo GitHub Pages):
+    vira https://USUARIO.github.io/REPO/relatorio.html. Links de arquivo (/blob/, /tree/) ficam como estão."""
+    import re
+    m = re.match(r"^https?://(?:www\.)?github\.com/([^/]+)/([^/]+)/(?!blob/|tree/|raw/)(.+)$", (v or "").strip())
+    if m:
+        return f"https://{m.group(1).lower()}.github.io/{m.group(2)}/{m.group(3)}"
+    return (v or "").strip()
+
+
+REPORT_URL = _report_url(os.environ.get("REPORT_URL", ""))
 
 # "Tocou no Brasil": avisos do player dos visitantes, recebidos pelo Apps Script (mesmo web app do formulário).
 # O robô roda nos EUA; esses avisos confirmam de dentro do Brasil se a rádio toca. Vazio = desligado.

@@ -681,4 +681,19 @@ from monitor.extract import parece_video as _pv  # noqa: E402
 if not _pv("https://video.twimg.com/amplify_video/2124933532061413376/pl/GvZ45vdGMta_UsTN.m3u8?v=061") \
         or _pv("https://stream.twimgradio.com.br/live"):
     bad += 1; print("FALHOU: vídeo do X/Twitter (video.twimg.com) não é áudio de rádio")
+# ----- regras novas (2026-12-02): ponto composto genérico na porta própria; link do relatório no e-mail
+v = finder.variants("https://stm30.xcast.com.br:9762/stream/;stream/1")
+if not {"https://stm30.xcast.com.br:9762/;", "https://stm30.xcast.com.br:9762/stream",
+        "https://stm30.xcast.com.br:9762/;stream/1"} <= set(v):
+    bad += 1; print("FALHOU ponto composto (/stream/;stream/1) -> pontos padrão da mesma porta", v)
+if any(x.endswith(("/;", "/stream", "/live")) for x in finder.variants("https://host.com.br/stream/;stream/1")
+       + finder.variants("https://s.x.com.br:8010/stream/2/") + finder.variants("https://s.x.com.br:8010/radiox/;stream/1")
+       + finder.variants("https://s.x.com.br:8010/stream/;radiosu.aac")):
+    bad += 1; print("FALHOU: ponto composto só em porta própria, sid 1 e pedaços genéricos")
+from monitor.config import _report_url  # noqa: E402
+if _report_url("https://github.com/collemes/radiocol-monitor/relatorio.html") != \
+        "https://collemes.github.io/radiocol-monitor/relatorio.html" \
+        or _report_url("https://github.com/a/b/blob/main/docs/relatorio.html") != "https://github.com/a/b/blob/main/docs/relatorio.html" \
+        or _report_url("") != "":
+    bad += 1; print("FALHOU link do relatório (github.com -> github.io)")
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
