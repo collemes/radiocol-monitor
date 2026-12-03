@@ -696,4 +696,60 @@ if _report_url("https://github.com/collemes/radiocol-monitor/relatorio.html") !=
         or _report_url("https://github.com/a/b/blob/main/docs/relatorio.html") != "https://github.com/a/b/blob/main/docs/relatorio.html" \
         or _report_url("") != "":
     bad += 1; print("FALHOU link do relatório (github.com -> github.io)")
+# ----- regras novas (2026-12-03): localhost/rede interna nunca é stream; reconferência no fim da execução
+from monitor import config as _cfg  # noqa: E402
+from monitor.extract import endereco_local as _el, parece_stream as _ps  # noqa: E402
+if not all(_el(u) for u in ("http://localhost:4502/bin/searchTerms/?searchInput=", "http://127.0.0.1:8000/;",
+                            "http://192.168.0.10:8000/stream", "http://10.1.2.3/live", "http://172.20.0.5:8080/",
+                            "http://radio.local:8000/")) \
+        or any(_el(u) for u in ("http://192.163.193.115:6032/;", "http://172.32.1.1/live", "https://s.localhostfm.com.br/x",
+                                "http://45.43.200.106:27714/;")):
+    bad += 1; print("FALHOU endereço local / rede interna")
+_site_antigo = _cfg.SITE_URL
+_cfg.SITE_URL = "https://www.radiocol.com.br"
+if _ps("http://localhost:4502/bin/searchTerms/?searchInput=") or not _ps("http://192.163.193.115:6032/;"):
+    bad += 1; print("FALHOU: localhost não é stream no site de verdade (e IP público continua valendo)")
+_r = {"stream": "http://localhost:4502/bin/searchTerms/?searchInput=", "post_stream": None,
+      "source": "player do site novadutra.com.br (não testável daqui) [navegador]"}
+if not _run.robo_gravou_endereco_invalido(_r) \
+        or _run.robo_gravou_endereco_invalido(dict(_r, editado_em="2026-12-01")) \
+        or _run.robo_gravou_endereco_invalido(dict(_r, source="manual")) \
+        or _run.robo_gravou_endereco_invalido({"stream": "https://ssl.srvstm.com:7694/currentsong?sid=1",
+                                               "post_stream": "https://ssl.srvstm.com:7694/currentsong?sid=1",
+                                               "source": "post"}) \
+        or _run.robo_gravou_endereco_invalido({"stream": "https://s.x.com.br/live", "post_stream": None, "source": "x"}):
+    bad += 1; print("FALHOU: só endereço inválido gravado pelo ROBÔ volta ao link do post (manual/editado/post nunca)")
+_cfg.SITE_URL = _site_antigo
+
+_h = "2026-12-03"
+_base = {"status": "off", "stream": "https://8905.brasilstream.com.br/stream", "fail_count": 1,
+         "last_ok": "2026-12-02", "reason": "HTTP 404"}
+_ok = [_run.precisa_reconferir(dict(_base, reason=x), _h)
+       for x in ("HTTP 404", "HTTP 503", "sem conexão (ConnectionRefusedError)", "tempo esgotado")]
+_nao = [_run.precisa_reconferir(x, _h) for x in (
+    dict(_base, reason="HTTP 410"), dict(_base, reason="não é áudio (text/plain)"),
+    dict(_base, fail_count=3), dict(_base, fail_count=0), dict(_base, last_ok=None), dict(_base, last_ok="2026-11-20"),
+    dict(_base, status="bloqueio"), dict(_base, reason="não tocou para ouvintes no Brasil (último erro 02/12)"))]
+if not all(_ok) or any(_nao):
+    bad += 1; print("FALHOU: quem reconferir no fim da execução", _ok, _nao)
+
+
+async def _reconf():
+    global bad
+
+    class _C:
+        def __init__(self):
+            self.cache = {"https://a/stream": "velho"}
+
+        async def check(self, u):
+            return type("R", (), {"ok": u == "https://a/stream", "reason": "ok"})()
+    a = dict(_base, stream="https://a/stream")
+    b = dict(_base, stream="https://b/stream")
+    c = dict(_base, stream="https://c/stream", fail_count=5)       # já confirmado: não entra
+    n = await _run.reconferir_quedas(_C(), [a, b, c], _h, desde=None)
+    if n != 1 or a["status"] != "ok" or a["fail_count"] != 0 or a["last_ok"] != _h or "reconferência" not in a["reason"] \
+            or b["status"] != "off" or b["fail_count"] != 1 or c["status"] != "off" or a["stream"] != "https://a/stream":
+        bad += 1; print("FALHOU reconferência no fim da execução", a, b, c)
+
+asyncio.run(_reconf())
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")

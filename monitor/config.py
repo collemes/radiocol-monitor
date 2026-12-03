@@ -42,6 +42,9 @@ CLIPE_MAX_S = _int("CLIPE_MAX_S", 30)
 # Quantas execuções diárias seguidas com falha antes de avisar por e-mail
 # (evita alarme falso por queda momentânea da emissora)
 CONFIRM_RUNS = _int("CONFIRM_RUNS", 2)
+# quem caiu no teste do início é testado de novo no fim da execução, pelo menos N segundos depois
+# (servidor que reinicia ou encoder que reconecta em minutos dá HTTP 404 / conexão recusada por pouco tempo)
+RECONF_ESPERA_S = _int("RECONF_ESPERA_S", 240)
 # rádios encerradas procuradas nos diretórios por execução (cada uma 1x por semana)
 SUCESSORAS_MAX = _int("SUCESSORAS_MAX", 200)
 
