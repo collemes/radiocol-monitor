@@ -78,9 +78,39 @@ NAO_STREAM_RE = re.compile(
     r"sndcdn\.com|preview\.(mp3|m4a)", re.I)
 
 
+def endereco_local(url: str) -> bool:
+    """Endereço da própria máquina ou de rede interna (localhost, 127.x, 10.x, 192.168.x, 172.16–31.x, .local):
+    nunca é a rádio para o ouvinte. Ex.: o navegador do robô abriu novadutra.com.br e o script do site pedia
+    http://localhost:4502/bin/searchTerms/… (busca do painel do site); a conexão era recusada e o robô gravou
+    esse endereço como "player do site, não testável daqui" — a Rádio CCR FM foi de "sem link" para "fora do ar"."""
+    import ipaddress
+    try:
+        h = (urlparse(url or "").hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    if not h:
+        return False
+    if h == "localhost" or h.endswith((".localhost", ".local", ".internal", ".lan")):
+        return True
+    try:
+        ip = ipaddress.ip_address(h)
+    except ValueError:
+        return False
+    return ip.is_loopback or ip.is_private or ip.is_link_local or ip.is_unspecified
+
+
+def _site_local() -> bool:
+    """O próprio Radiocol está nesta máquina (só no teste local): aí endereços locais valem."""
+    from . import config
+    return endereco_local(config.SITE_URL)
+
+
 def parece_stream(url: str) -> bool:
-    """False para página de status do servidor, prévia de música (Spotify/Deezer/iTunes), imagem, script…"""
-    return bool(url) and not NAO_STREAM_RE.search(url)
+    """False para página de status do servidor, prévia de música (Spotify/Deezer/iTunes), imagem, script,
+    endereço da própria máquina / rede interna…"""
+    if not url or NAO_STREAM_RE.search(url):
+        return False
+    return not (endereco_local(url) and not _site_local())
 
 
 def parece_video(url: str) -> bool:

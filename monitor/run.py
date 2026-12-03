@@ -249,6 +249,65 @@ def protegido(rec):
     return rec.get("source") == "manual" or bool(rec.get("editado_em"))
 
 
+def robo_gravou_endereco_invalido(rec):
+    """Endereço escolhido pelo ROBÔ (não é o link do post nem um link fixado à mão) que hoje se sabe que nunca
+    é stream — ex.: localhost/rede interna capturado do script do site. O link do post não entra aqui (status
+    do Shoutcast no post é consertado pelas variações do mesmo endereço)."""
+    st = rec.get("stream")
+    return bool(st) and not protegido(rec) and st != rec.get("post_stream") and not parece_stream(st)
+
+
+# falhas que costumam ser passageiras (servidor reiniciando, encoder da rádio reconectando). HTTP 410 (removido),
+# "não é áudio", certificado inválido etc. não são reconferidos.
+QUEDA_PASSAGEIRA_RE = re.compile(r"HTTP (?:404|408|429|5\d\d)\b|sem conexão|tempo esgotado|resposta inválida|"
+                                 r"poucos dados|playlist sem item válido|responde página HTML", re.I)
+
+
+def precisa_reconferir(rec, hoje):
+    """Caiu nesta execução (ainda não confirmado), tocava até poucos dias atrás e o erro costuma ser passageiro.
+    Falha avisada por ouvintes no Brasil não entra (já é confirmada)."""
+    r = rec.get("reason") or ""
+    if rec.get("status") != "off" or not rec.get("stream") or "ouvintes no Brasil" in r:
+        return False
+    if not 1 <= rec.get("fail_count", 0) <= config.CONFIRM_RUNS or not QUEDA_PASSAGEIRA_RE.search(r):
+        return False
+    try:
+        return (date.fromisoformat(hoje) - date.fromisoformat(rec.get("last_ok") or "")).days <= 7
+    except ValueError:
+        return False
+
+
+async def reconferir_quedas(checker, recs, hoje, desde=None, espera=None):
+    """Segunda chance no FIM da execução para quem caiu no teste do início. A nova tentativa de 20 s não pega
+    servidor que reinicia ou encoder que reconecta em alguns minutos: no histórico, metade ou mais das rádios
+    que caíam (quase todas HTTP 404 em brasilstream, brlogic, ciclano, fabricahost…) tocavam na execução
+    seguinte. Se tocar agora, está no ar (vale o teste mais recente); se falhar de novo, segue fora do ar.
+    Não troca endereço nenhum e não mexe em link editado à mão."""
+    alvo = [r for r in recs if precisa_reconferir(r, hoje)]
+    if not alvo:
+        return 0
+    espera = config.RECONF_ESPERA_S if espera is None else espera
+    falta = espera - (time.time() - desde) if desde else 0
+    if falta > 0:
+        log(f"Reconferência: aguardando {int(falta)} s antes de testar de novo {len(alvo)} rádios que caíram…")
+        await asyncio.sleep(falta)
+    for r in alvo:
+        checker.cache.pop(r["stream"], None)
+    res = await asyncio.gather(*(checker.check(r["stream"]) for r in alvo))
+    n = 0
+    for rec, rs in zip(alvo, res):
+        if not rs.ok:
+            continue
+        n += 1
+        rec.update(status="ok", fail_count=0, last_ok=hoje,
+                   http_only=rec["stream"].startswith("http://"),
+                   reason=f"ok na reconferência do fim da execução (no início: {rec.get('reason')})")
+        rec.pop("suggestion", None)
+        rec.pop("alerted", None)
+    log(f"Reconferência no fim da execução: {n} de {len(alvo)} rádios que caíram voltaram a tocar")
+    return n
+
+
 def pendente_conferir(rec):
     """Achado de confiança alta que não foi aplicado só porque não deu para conferir no Radiocol nesta execução
     (cota diária acabou ou o navegador falhou). Volta à frente da fila de busca na próxima execução."""
@@ -756,6 +815,12 @@ async def main():
                 rec["stream"], rec["source"] = ov["stream"], "manual"
             elif rec.get("source") == "manual":  # override removido: volta ao link do post
                 rec["stream"], rec["source"] = rec.get("post_stream"), "post"
+            elif robo_gravou_endereco_invalido(rec):
+                # o ROBÔ gravou algo que nunca é stream (ex.: localhost do script do site): volta ao link do post
+                log(f"  endereço inválido gravado pelo robô descartado: {rec['stream']} ({rec.get('title', rec['url'])})")
+                change(rec, rec.get("post_stream"), "post", "endereço gravado pelo robô não é stream")
+                for k in ("provisorio", "confianca", "suggestion"):
+                    rec.pop(k, None)
             if not rec.get("stream"):
                 rec["status"], rec["reason"] = "sem_link", "nenhum endereço de áudio no post"
                 continue
@@ -774,6 +839,7 @@ async def main():
             retry = await asyncio.gather(*(checker.check(to_check[i]["stream"]) for i in failed))
             for i, res in zip(failed, retry):
                 results[i] = res
+        t_teste = time.time()           # a reconferência do fim espera pelo menos RECONF_ESPERA_S depois daqui
 
         # Servidor que não responde para NENHUMA rádio (tempo esgotado / conexão recusada) e nunca tocou para o
         # robô: muitos servidores brasileiros bloqueiam acesso de fora do Brasil (o GitHub roda nos EUA).
@@ -1184,6 +1250,9 @@ async def main():
                     rec["contact_overrides"] = pairs
                 else:
                     rec.pop("contact_overrides", None)
+
+        # 6b) quem caiu no teste do início: testa de novo agora, minutos depois -------------
+        await reconferir_quedas(checker, list(posts_state.values()), today(), desde=t_teste)
 
     # 7) saídas -------------------------------------------------------------------
     state["updated"] = now()
