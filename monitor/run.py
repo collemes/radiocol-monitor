@@ -263,6 +263,25 @@ QUEDA_PASSAGEIRA_RE = re.compile(r"HTTP (?:404|408|429|5\d\d)\b|sem conexão|tem
                                  r"poucos dados|playlist sem item válido|responde página HTML", re.I)
 
 
+def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n):
+    """O robô (fora do Brasil) não alcança o servidor, mas isso não prova que a rádio caiu?
+    host_ok/host_n: quantas rádios do mesmo servidor tocaram / foram testadas nesta execução."""
+    h = urlparse(rec.get("stream") or "").hostname or ""
+    r = reason or ""
+    if r in ("HTTP 401", "HTTP 403"):
+        return True    # servidor recusa o robô (fora do Brasil / sem navegador); quem decide são os ouvintes
+    if host_ok.get(h) or rec.get("last_ok"):
+        return False
+    if "tempo esgotado" in r or "Reset" in r or "Disconnected" in r:
+        return True
+    # "sem conexão (OSError)": host/rede inacessível (EHOSTUNREACH/ENETUNREACH) — é o firewall que rejeita o IP
+    # estrangeiro com "host proibido" em vez de só ignorar (tempo esgotado). Mesmo sinal: servidor que nunca tocou
+    # para o robô. gaierror (domínio sem DNS) NÃO entra: aí o endereço não existe mais e a rádio está fora do ar.
+    if "(OSError)" in r:
+        return True
+    return "ConnectionRefused" in r and host_n.get(h, 0) >= 3
+
+
 def precisa_reconferir(rec, hoje):
     """Caiu nesta execução (ainda não confirmado), tocava até poucos dias atrás e o erro costuma ser passageiro.
     Falha avisada por ouvintes no Brasil não entra (já é confirmada)."""
@@ -851,15 +870,7 @@ async def main():
             host_ok[h] = host_ok.get(h, 0) + (1 if res.ok else 0)
 
         def parece_bloqueio(rec, res):
-            h = urlparse(rec["stream"]).hostname or ""
-            r = res.reason or ""
-            if r in ("HTTP 401", "HTTP 403"):
-                return True    # servidor recusa o robô (fora do Brasil / sem navegador); quem decide são os ouvintes
-            if host_ok.get(h) or rec.get("last_ok"):
-                return False
-            if "tempo esgotado" in r or "Reset" in r or "Disconnected" in r:
-                return True
-            return "ConnectionRefused" in r and host_n.get(h, 0) >= 3
+            return parece_bloqueio_estrangeiro(rec, res.reason, host_ok, host_n)
 
         tocou = await ler_tocou(session)
         if tocou:

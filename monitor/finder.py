@@ -285,6 +285,12 @@ def variants(url: str, _interno=False):
     mw = re.match(r"^/([A-Za-z0-9_-]{4,})/?$", path)
     if host == "ice.fabricahost.com.br" and mw and mw.group(1).lower() not in PONTOS_GENERICOS_NOMES:
         out.append(f"https://play.wisestream.io/{mw.group(1)}")
+    # Rede Novo Tempo: o Wowza antigo stream.novotempo.com/radio/NOME/playlist.m3u8 saiu do ar; as emissoras
+    # tocam em streamradio.novotempo.com/CDN-RADIO-PT/smil:NOME.smil/playlist.m3u8 com o MESMO nome da praça
+    # (rntRioRJ, rntCuritibaPR…: o nome traz cidade e UF, então nunca cai em outra cidade).
+    mn = re.match(r"^/radio/([A-Za-z0-9_-]{4,})/(?:playlist|chunklist[^/]*)\.m3u8$", path)
+    if host == "stream.novotempo.com" and mn:
+        out.append(f"https://streamradio.novotempo.com/CDN-RADIO-PT/smil:{mn.group(1)}.smil/playlist.m3u8")
     # AzuraCast antigo /radio/PORTA/ponto -> com extensão
     if re.match(r"^/radio/\d+/[^/.]+$", path):
         out += [base + ".mp3", base + ".aac"]
