@@ -752,4 +752,25 @@ async def _reconf():
         bad += 1; print("FALHOU reconferência no fim da execução", a, b, c)
 
 asyncio.run(_reconf())
+# ----- regras novas (2026-12-04): Novo Tempo no CDN novo e firewall que rejeita estrangeiro (OSError)
+v = finder.variants("http://stream.novotempo.com/radio/rntCampinasSP/playlist.m3u8")
+if "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntCampinasSP.smil/playlist.m3u8" not in v \
+        or any("rntRioRJ" in x for x in v):
+    bad += 1; print("FALHOU Novo Tempo stream.novotempo.com -> streamradio (mesma praça)", v)
+if any("streamradio.novotempo" in x for x in finder.variants("http://outro.com/radio/rntCampinasSP/playlist.m3u8")):
+    bad += 1; print("FALHOU: regra Novo Tempo não vale para outro servidor")
+_pb = _run.parece_bloqueio_estrangeiro
+_r = {"stream": "http://69.30.202.98:7192/live;stream.mp3", "last_ok": None}
+_casos = [
+    (_pb(_r, "sem conexão (OSError)", {}, {}), True),                       # rede inacessível, nunca tocou
+    (_pb(dict(_r, last_ok="2026-12-01"), "sem conexão (OSError)", {}, {}), False),   # já tocou para o robô: caiu
+    (_pb(_r, "sem conexão (OSError)", {"69.30.202.98": 2}, {}), False),     # outras rádios do servidor tocam
+    (_pb(_r, "sem conexão (gaierror)", {}, {}), False),                     # domínio sem DNS: fora do ar
+    (_pb(_r, "sem conexão (ConnectionRefusedError)", {}, {"69.30.202.98": 1}), False),
+    (_pb(_r, "tempo esgotado", {}, {}), True),
+    (_pb(dict(_r, last_ok="2026-12-01"), "HTTP 403", {}, {}), True),
+]
+if [a for a, _ in _casos] != [b for _, b in _casos]:
+    bad += 1; print("FALHOU bloqueio estrangeiro (OSError)", _casos)
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
