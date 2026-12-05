@@ -12001,7 +12001,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "1077283390568134517",
    "labels": [
@@ -15043,7 +15043,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1271371950907593054",
@@ -15054,7 +15054,7 @@
     "Popular"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "João Pessoa",
     "pb"
@@ -15065,14 +15065,14 @@
    ],
    "post_stream": "https://5a2b083e9f360.streamlock.net/sanhauahd/sanhauahd.stream/playlist.m3u8",
    "post_updated": "2020-12-31T22:47:44.486-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-29",
    "sites": [
     "https://portals1.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://5a2b083e9f360.streamlock.net/sanhauahd/sanhauahd.stream/playlist.m3u8",
    "title": "Ouvir a Rádio Sanhauá AM 1280 de João Pessoa PB Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/11/ouvir-radio-sanhaua-am-1280-de-joao.html"
@@ -17987,7 +17987,7 @@
     ]
    },
    "editado_em": "2026-11-22",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -18017,13 +18017,14 @@
    ],
    "post_stream": "https://cast.radiograma.com.br:8005/fmimperial",
    "post_updated": "2026-11-21T23:38:09.022-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-18",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
    "sites": [
     "https://www.fmimperial.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://cast.radiograma.com.br:8005/fmimperial",
    "title": "Ouvir a Rádio Imperial FM 95,5 de Pedro II PI Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/01/ouvir-radio-imperial-fm-955-de-pedro-ii-pi-ao-vivo-online.html",
@@ -18575,7 +18576,7 @@
      "5542999533669"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1456698533782303192",
@@ -18587,7 +18588,7 @@
     "PR"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Palmeira",
     "pr"
@@ -18598,14 +18599,14 @@
    ],
    "post_stream": "https://casthttps1.suaradionanet.net/10692/stream",
    "post_updated": "2021-12-12T21:46:27.129-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "https://radioipiranga.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://casthttps1.suaradionanet.net/10692/stream",
    "title": "Ouvir a Rádio Ipiranga FM 97,1 de Palmeira PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/12/ouvir-radio-ipiranga-fm-971-de-palmeira-pr-ao-vivo-e-online.html",
@@ -20017,7 +20018,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "1557984140072869384",
    "labels": [
@@ -20760,6 +20761,8 @@
    "url": "https://www.radiocol.com.br/2012/03/ouvir-radio-fm-lider-911-de-cariacica.html"
   },
   "1598818541778271091": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "contacts": {
     "telefone": [
      "555332222212"
@@ -20768,7 +20771,7 @@
      "5553984311620"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-25",
    "http_only": false,
    "id": "1598818541778271091",
@@ -20790,12 +20793,14 @@
    ],
    "post_stream": "https://servidor38.brlogic.com:7094/live",
    "post_updated": "2026-11-25T12:35:25.423-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
    "sites": [
     "https://www.radiopelotense.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://servidor38.brlogic.com:7094/live",
    "title": "Ouvir a Rádio Pelotense FM 99,5 de Pelotas RS",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-radio-pelotense-fm-995-de-pelotas.html",
@@ -23559,7 +23564,7 @@
      "5549991881714"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "1737845957907996017",
    "labels": [
@@ -25993,7 +25998,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -26083,13 +26088,15 @@
    "url": "https://www.radiocol.com.br/2021/05/ouvir-a-radio-nacional-871-do-rio-de-janeiro-rs-ao-vivo-e-online.html"
   },
   "1902507966084350792": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "contacts": {
     "telefone": [],
     "whatsapp": [
      "551236535888"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1902507966084350792",
@@ -26111,12 +26118,14 @@
    ],
    "post_stream": "https://ice.fabricahost.com.br/capitalfm883",
    "post_updated": "2022-04-21T21:02:36.845-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
    "sites": [
     "https://www.redecapitalfm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://ice.fabricahost.com.br/capitalfm883",
    "title": "Ouvir a Rádio Capital FM 88,3 de Caçapava SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/03/ouvir-radio-capital-fm-883-de-cacapava.html",
@@ -26817,7 +26826,7 @@
      "5585985524780"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1937370744874654103",
@@ -26827,7 +26836,7 @@
     "Fortaleza"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Guaiuba",
     "ce"
@@ -26841,14 +26850,14 @@
    ],
    "post_stream": "https://stream1.svrdedicado.org/8006/stream",
    "post_updated": "2026-11-24T13:36:05.643-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-22",
    "site_fora": "HTTP 429",
    "site_tried": "2026-11-23",
    "sites": [],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8006/stream",
    "title": "Ouvir a Rádio Ministério Canaã FM 93,5 de Fortaleza CE",
    "url": "https://www.radiocol.com.br/2020/11/ouvir-radio-canaa-fm-935-de-fortaleza-ce-ao-vivo.html",
@@ -27296,7 +27305,7 @@
      "556992669191"
     ]
    },
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -27655,6 +27664,8 @@
    "url": "https://www.radiocol.com.br/2014/02/ouvir-radio-sao-jose-am-1240-de-mafra.html"
   },
   "1988916535033800651": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "contacts": {
     "telefone": [
      "554936221717"
@@ -27663,7 +27674,7 @@
      "5549991752973"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-04",
    "id": "1988916535033800651",
    "labels": [
@@ -27684,20 +27695,15 @@
    ],
    "post_stream": "https://audio01.viaflux.com:5422/live",
    "post_updated": "2026-12-04T14:01:23.650-03:00",
-   "reason": "toca no Radiocol (conferido no navegador do robô antes de trocar)",
+   "reason": "sem conexão (SSLError)",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "https://www.peperi.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://audio01.viaflux.com:5422/live",
-   "suggestion": {
-    "score": 0.95,
-    "source": "radios.com.br: Rádio Cidade FM 95.7 (São Miguel do Oeste/SC, 95.7 FM) — cidade, UF e frequência conferem",
-    "url": "http://audio01.viaflux.com.br:5522/live?1796462259277"
-   },
    "title": "Ouvir a Rádio Cidade FM 95,7 de São Miguel do Oeste SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/05/ouvir-radio-cidade-fm-957-de-sao-miguel-do-oeste-sc-online.html",
    "wa_post_visto": "5549991752973"
@@ -28237,7 +28243,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -30981,7 +30987,7 @@
      "55554736251406"
     ]
    },
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "id": "2185185319389049670",
    "labels": [
@@ -31652,7 +31658,7 @@
      "5596981409226"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "2231044441769051541",
@@ -31663,7 +31669,7 @@
     "Popular"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Macapá",
     "ap"
@@ -31674,17 +31680,12 @@
    ],
    "post_stream": "https://servidor21.brlogic.com:7754/live",
    "post_updated": "2020-09-13T23:27:55.440-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "sites": [],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://servidor21.brlogic.com:7754/live",
-   "suggestion": {
-    "score": 0.59,
-    "source": "Radio Browser: Rádio macapá FM (estado, cidade ou frequência não conferem)",
-    "url": "https://sonicpanel.oficialserver.com/8070/stream"
-   },
    "title": "Ouvir a Rádio 102 FM 102,9 de Macapá AP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2016/10/ouvir-radio-102-fm-1029-de-macapa-ap-ao.html",
    "wa_post_visto": "5596981409226"
@@ -31950,7 +31951,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "2256266737266209175",
    "labels": [
@@ -32029,7 +32030,7 @@
    ],
    "post_stream": "https://vp090.voope.com.br/8036/;",
    "post_updated": "2021-03-21T19:01:18.786-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-29",
    "sites": [
@@ -34182,7 +34183,7 @@
      "5541998821370"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "2469347715876277625",
    "labels": [
@@ -34506,6 +34507,8 @@
    "wayback_tried": "2026-11-16"
   },
   "2482853614715215660": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "contacts": {
     "telefone": [
      "558334412013"
@@ -34514,7 +34517,7 @@
      "5583998829472"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "2482853614715215660",
@@ -34537,12 +34540,15 @@
    ],
    "post_stream": "https://player.srvaudio.com.br/player-ssl/10764/;",
    "post_updated": "2020-12-31T23:09:00.067-03:00",
-   "reason": "ok",
+   "reason": "responde página HTML, não áudio",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
+   "site_fora": "domínio não existe mais",
    "sites": [
     "https://independencia94fm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://player.srvaudio.com.br/player-ssl/10764/;",
    "title": "Ouvir a Rádio Independência FM 94,7 de Catolé do Rocha PB Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/10/ouvir-radio-independencia-fm-947-de.html",
@@ -36156,7 +36162,7 @@
      "5546999419249"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -36183,7 +36189,7 @@
     "PR"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Mangueirinha",
     "pr"
@@ -36196,7 +36202,7 @@
    ],
    "post_stream": "https://cast.youngtech.radio.br/listen/araucariamangueirinha/radio",
    "post_updated": "2026-11-26T14:51:05.117-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_tried": "2026-11-25",
@@ -36204,7 +36210,7 @@
     "http://www.radioaraucaria.com.br/"
    ],
    "source": "radios.com.br: Rádio Araucária FM 95.1 (Mangueirinha/PR, 95.1 FM) — cidade, UF e frequência conferem",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast.youngtech.radio.br/listen/araucariamangueirinha/radio",
    "title": "Ouvir a Rádio Araucária FM 95,1 de Mangueirinha PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/12/radio-araucaria-fm-951-de-mangueirinha-pr-online.html",
@@ -37144,7 +37150,7 @@
    ],
    "post_stream": "https://ice.fabricahost.com.br/rondonia1030",
    "post_updated": "2020-10-19T22:16:17.464-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-29",
    "sites": [
@@ -38699,6 +38705,8 @@
    "url": "https://www.radiocol.com.br/2020/02/ouvir-web-radio-nova-vida-fm-campinas-sp-ao-vivo.html"
   },
   "2745365773610015653": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "conferido_radiocol": "2026-12-05",
    "confianca": 0.9,
    "contacts": {
@@ -38709,7 +38717,7 @@
      "5546991191017"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-04",
    "history": [
     {
@@ -38740,14 +38748,14 @@
    ],
    "post_stream": "https://audio01.viaflux.com.br:9275/live.aac",
    "post_updated": "2026-12-04T14:01:15.525-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "sem conexão (SSLError)",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "https://www.elitefm.com.br/"
    ],
    "source": "site oficial (elitefm.com.br) — tocou no navegador [navegador]",
-   "status": "ok",
+   "status": "off",
    "stream": "https://audio01.viaflux.com:9275/live.aac",
    "title": "Ouvir a Rádio Elite FM 101,7 de Pato Branco PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/05/ouvir-radio-elite-fm-1017-de-pato.html",
@@ -40070,7 +40078,7 @@
      "5586999961053"
     ]
    },
-   "fail_count": 12,
+   "fail_count": 13,
    "first_seen": "2026-11-16",
    "id": "2836203771527788008",
    "labels": [
@@ -40241,7 +40249,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "2845982161795083279",
    "labels": [
@@ -41230,7 +41238,7 @@
      "5555991315487"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "2905546733755084673",
    "labels": [
@@ -41280,7 +41288,7 @@
      "5564999761354"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "2905728556637399323",
    "labels": [
@@ -41323,7 +41331,7 @@
      "5534984046321"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "2911006305534609319",
@@ -41335,7 +41343,7 @@
     "Uberlândia"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Uberlândia",
     "mg"
@@ -41346,7 +41354,7 @@
    ],
    "post_stream": "https://stream1.svrdedicado.org/8200/stream",
    "post_updated": "2021-06-10T22:36:20.481-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_fora": "HTTP 522",
@@ -41354,7 +41362,7 @@
     "http://www.radiovitoriosa.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8200/stream",
    "title": "Ouvir a Rádio Vitoriosa FM 105,5 de Uberlândia MG Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/01/aovivo-radio-votoriosa-fm-1055-uberlandia-mg.html",
@@ -41555,7 +41563,6 @@
    "url": "https://www.radiocol.com.br/2018/03/ouvir-radio-cacique-am-1160-de-taubate.html"
   },
   "2947543641620261761": {
-   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
    "conferido_radiocol": "2026-11-28",
@@ -41564,7 +41571,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -41586,7 +41593,7 @@
     "Rádio ao Vivo"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Pirapetinga",
     "mg"
@@ -41597,7 +41604,7 @@
    ],
    "post_stream": "http://server01.stmsg.top:7396/;",
    "post_updated": "2020-08-12T09:05:04.631-03:00",
-   "reason": "poucos dados (47 bytes)",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "site_fora": "domínio não existe mais",
@@ -41605,7 +41612,7 @@
     "https://radiopirapetinga.com/"
    ],
    "source": "radios.com.br: Rádio Pirapetinga 1490 AM (Pirapetinga/MG, 1490 AM) — cidade, UF e frequência conferem",
-   "status": "off",
+   "status": "ok",
    "stream": "https://player.srvsh.com.br/proxy/7396",
    "title": "Rádio Pirapetinga AM 1490 de Pirapetinga MG Online",
    "url": "https://www.radiocol.com.br/2019/12/radio-pirapetinga-am-1490-de-pirapetinga-mg-online.html"
@@ -42236,7 +42243,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -42255,7 +42262,7 @@
     "Popular"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Itacoatiara",
     "am"
@@ -42268,7 +42275,7 @@
    ],
    "post_stream": "https://8005.brasilstream.com.br/stream",
    "post_updated": "2026-11-27T23:26:48.033-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-29",
    "site_tried": "2026-11-23",
@@ -42276,7 +42283,7 @@
     "http://www.difusora94.com.br/"
    ],
    "source": "site oficial (difusora94.com.br) — tocou no navegador [navegador]",
-   "status": "off",
+   "status": "ok",
    "stream": "https://8005.brasilstream.com.br/stream?rand=z7inl",
    "title": "Ouvir a Rádio Difusora FM 94,5 de Itacoatiara AM ",
    "url": "https://www.radiocol.com.br/2020/09/ouvir-radio-difusora-fm-945-de-itacoatiara-am-ao-vivo.html"
@@ -42507,7 +42514,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "2999578138131339998",
    "labels": [
@@ -42866,15 +42873,26 @@
    "wa_post_visto": "558621073003"
   },
   "3014499713520931883": {
-   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
+   "conferido_radiocol": "2026-12-05",
+   "confianca": 1.0,
    "contacts": {
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-12-04",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "from": "https://stream.live.novotempo.com/radio/smil:rntBelemPA.smil/playlist.m3u8",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntBelemPA.smil/playlist.m3u8"
+    }
+   ],
+   "http_only": false,
    "id": "3014499713520931883",
    "labels": [
     "Belém",
@@ -42884,6 +42902,7 @@
     "Rede_Novo_Tempo"
    ],
    "last_check": "2026-12-05",
+   "last_ok": "2026-12-05",
    "loc": [
     "Belém",
     "pa"
@@ -42894,15 +42913,15 @@
    ],
    "post_stream": "https://stream.live.novotempo.com/radio/smil:rntBelemPA.smil/playlist.m3u8",
    "post_updated": "2026-12-04T15:01:03.501-03:00",
-   "reason": "sem conexão (gaierror)",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "https://www.novotempo.com/"
    ],
-   "source": "post",
-   "status": "off",
-   "stream": "https://stream.live.novotempo.com/radio/smil:rntBelemPA.smil/playlist.m3u8",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntBelemPA.smil/playlist.m3u8",
    "title": "Ouvir a Rádio Novo Tempo AM 1080 de Belém PA",
    "url": "https://www.radiocol.com.br/2016/10/ouvir-radio-novo-tempo-am-1080-de-belem.html"
   },
@@ -43844,7 +43863,7 @@
     ]
    },
    "editado_em": "2026-11-25",
-   "fail_count": 28,
+   "fail_count": 29,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -44280,7 +44299,7 @@
     "whatsapp": []
    },
    "editado_em": "2026-11-26",
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -44500,7 +44519,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 27,
+   "fail_count": 28,
    "first_seen": "2026-11-16",
    "id": "312349162306685804",
    "labels": [
@@ -45634,7 +45653,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 55,
+   "fail_count": 56,
    "first_seen": "2026-11-16",
    "id": "3192285451714778130",
    "labels": [
@@ -47500,7 +47519,7 @@
     "whatsapp": []
    },
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -47522,7 +47541,7 @@
     "SP"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Barretos",
     "sp"
@@ -47533,7 +47552,7 @@
    ],
    "post_stream": "https://r15.ciclano.io/proxy/bandfmbarretos/stream",
    "post_updated": "2026-12-03T20:13:05.229-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-02",
    "site_fora": "HTTP 403",
@@ -47541,7 +47560,7 @@
     "https://www.odiariodebarretos.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://r15.ciclano.io/proxy/bandfmbarretos/stream",
    "title": "Ouvir a Rádio Band FM 95,3 de Barretos SP",
    "url": "https://www.radiocol.com.br/2013/03/ouvir-radio-band-fm-953-de-barretos-ao.html"
@@ -49689,6 +49708,7 @@
    "wa_post_visto": "5581998900016"
   },
   "3423028136575636008": {
+   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 1,
    "confianca": 0.95,
@@ -49696,7 +49716,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -50450,7 +50470,7 @@
      "5562992051195"
     ]
    },
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-04",
    "id": "3479100631050199770",
    "labels": [
@@ -51685,7 +51705,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -51721,7 +51741,7 @@
     "Tefé"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Tefé",
     "am"
@@ -51732,14 +51752,14 @@
    ],
    "post_stream": "https://stream.jmhost.com.br/radio/8340/;stream/1",
    "post_updated": "2020-09-27T22:31:31.974-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-29",
    "sites": [
     "https://www.radioruraltefe.com.br/"
    ],
    "source": "site oficial (radioruraltefe.com.br) — tocou no navegador [navegador]",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/8340/radio",
    "title": "Ouvir a Rádio Rural FM 93,9 de Tefé AM Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2016/09/ouvir-radio-educacao-rural-am-1270-de.html"
@@ -52167,9 +52187,10 @@
    "url": "https://www.radiocol.com.br/2018/03/ouvir-radio-luzes-da-ribalta-am-1360-de.html"
   },
   "3576491389723959614": {
-   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
+   "conferido_radiocol": "2026-12-05",
+   "confianca": 1.0,
    "contacts": {
     "telefone": [
      "555133751616"
@@ -52178,8 +52199,18 @@
      "5551981059938"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-12-04",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "from": "https://stream.live.novotempo.com/radio/smil:rntPortoAlegreRS.smil/playlist.m3u8",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntPortoAlegreRS.smil/playlist.m3u8"
+    }
+   ],
+   "http_only": false,
    "id": "3576491389723959614",
    "labels": [
     "Evangelica",
@@ -52189,6 +52220,7 @@
     "RS"
    ],
    "last_check": "2026-12-05",
+   "last_ok": "2026-12-05",
    "loc": [
     "Porto Alegre",
     "rs"
@@ -52199,15 +52231,15 @@
    ],
    "post_stream": "https://stream.live.novotempo.com/radio/smil:rntPortoAlegreRS.smil/playlist.m3u8",
    "post_updated": "2026-12-04T15:01:47.285-03:00",
-   "reason": "sem conexão (gaierror)",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "https://www.novotempo.com/"
    ],
-   "source": "post",
-   "status": "off",
-   "stream": "https://stream.live.novotempo.com/radio/smil:rntPortoAlegreRS.smil/playlist.m3u8",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntPortoAlegreRS.smil/playlist.m3u8",
    "title": "Ouvir a Rádio Novo Tempo FM 99,9 de Porto Alegre RS",
    "url": "https://www.radiocol.com.br/2012/02/ouvir-radio-novo-tempo-fm-999-de-porto.html",
    "wa_post_visto": "5551981059938"
@@ -52872,7 +52904,7 @@
      "351913344650"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -52893,7 +52925,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Lisboa",
     null
@@ -52904,14 +52936,14 @@
    ],
    "post_stream": "https://www.evsportugal.com/radiopromoveportugal/player.php/mp3",
    "post_updated": "2020-08-05T19:12:53.824-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "http://www.promoveportugal.pt/"
    ],
    "source": "site oficial (promoveportugal.pt) — tocou no navegador [navegador]",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8410/stream",
    "title": "Ouvir a Web Rádio Promove Portugal de Lisboa Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/09/ouvir-web-radio-promove-portugal-de-lisboa-online.html",
@@ -53550,12 +53582,24 @@
   "3654477910819976863": {
    "busca_vazia_em": "2026-12-04",
    "buscas_vazias": 5,
+   "conferido_radiocol": "2026-12-05",
+   "confianca": 1.0,
    "contacts": {
     "telefone": [],
     "whatsapp": []
    },
    "fail_count": 0,
    "first_seen": "2026-11-16",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "from": "http://stream.novotempo.com/radio/rntCampinasSP/playlist.m3u8",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntCampinasSP.smil/playlist.m3u8"
+    }
+   ],
+   "http_only": false,
    "id": "3654477910819976863",
    "labels": [
     "Campinas",
@@ -53566,6 +53610,7 @@
     "SP"
    ],
    "last_check": "2026-12-05",
+   "last_ok": "2026-12-05",
    "loc": [
     "Nova Odessa",
     "sp"
@@ -53576,15 +53621,15 @@
    ],
    "post_stream": "http://stream.novotempo.com/radio/rntCampinasSP/playlist.m3u8",
    "post_updated": "2026-12-02T09:48:37.172-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-04",
    "site_checked": "2026-11-29",
    "sites": [
     "http://novotempo.com/"
    ],
-   "source": "post",
-   "status": "bloqueio",
-   "stream": "http://stream.novotempo.com/radio/rntCampinasSP/playlist.m3u8",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntCampinasSP.smil/playlist.m3u8",
    "title": "Ouvir a Rádio Novo Tempo AM 830 de Campinas SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/12/ouvir-radio-novo-tempo-am-830-de.html"
   },
@@ -55753,10 +55798,23 @@
   },
   "3781573675058233121": {
    "contact_alerted": "5548991537490",
+   "contact_auto": [
+    "5548991015292",
+    "5548991537490",
+    "w"
+   ],
+   "contact_auto_em": "2026-12-05",
+   "contact_overrides": [
+    [
+     "5548991015292",
+     "5548991537490",
+     "w"
+    ]
+   ],
    "contact_suggestion": {
     "kind": "whatsapp",
     "post": "5548991015292",
-    "score": 0.85,
+    "score": 0.95,
     "since": "2026-12-05",
     "site": "5548991537490",
     "url": "https://eldoradomais.com.br/"
@@ -56156,6 +56214,8 @@
    "url": "https://www.radiocol.com.br/2012/08/ouvir-rede-aleluia-fm-1003-de-maceio-ao.html"
   },
   "3817002168558081254": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "conferido_radiocol": "2026-11-29",
    "contact_overrides": [
     [
@@ -56170,7 +56230,7 @@
      "5517991212020"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -56202,14 +56262,14 @@
    ],
    "post_stream": "https://ice.fabricahost.com.br/clubefmriopreto1079",
    "post_updated": "2022-08-16T21:23:54.462-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-29",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
    "site_checked": "2026-11-29",
    "sites": [
     "https://clube.fm/"
    ],
    "source": "sucessora: tudoradio: Rádio Mix FM (São José do Rio Preto/SP, 107.9 FM) — cidade, UF e frequência conferem",
-   "status": "ok",
+   "status": "off",
    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_RIOPRETO975AAC.aac",
    "sucessora": {
     "antigo": "Rádio Clube FM 107,9",
@@ -57476,7 +57536,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 24,
+   "fail_count": 25,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -59239,7 +59299,7 @@
     "Popular"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Brejo Santo",
     "ce"
@@ -59252,7 +59312,7 @@
    ],
    "post_stream": "https://server10.srvsh.com.br:8240/stream",
    "post_updated": "2026-11-26T15:35:58.751-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "reason": "ok",
    "search_tried": "2026-12-02",
    "site_checked": "2026-12-02",
    "site_tried": "2026-11-23",
@@ -59260,7 +59320,7 @@
     "http://www.radiowlfm.com.br/"
    ],
    "source": "site oficial (radiowlfm.com.br)",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://server10.srvsh.com.br:8240/stream",
    "title": "Ouvir a Rádio WL FM 98,7 de Brejo Santo CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/12/ouvir-radio-wl-fm-987-de-brejo-santo-ce.html",
@@ -59278,7 +59338,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "id": "3973684843102402970",
    "labels": [
@@ -60962,7 +61022,7 @@
      "5522998420945"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "404649056375736563",
@@ -60973,7 +61033,7 @@
     "RJ"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Cabo Frio",
     "rj"
@@ -60984,7 +61044,7 @@
    ],
    "post_stream": "https://cast4.hoost.com.br:20053/stream",
    "post_updated": "2021-03-13T22:25:00.095-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-03",
    "site_fora": "sem conexão",
@@ -60992,7 +61052,7 @@
     "https://www.radiolitoral945.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast4.hoost.com.br:20053/stream",
    "title": "Ouvir a Rádio Litoral FM 94,5 de Cabo Frio RJ Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/10/ouvir-radio-litoral-fm-945-de-cabo-frio.html",
@@ -61484,7 +61544,7 @@
      "554933254355"
     ]
    },
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "id": "4068769805004082588",
    "labels": [
@@ -61525,17 +61585,28 @@
    "wa_post_visto": "554933254355"
   },
   "4071151943951963768": {
-   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
+   "conferido_radiocol": "2026-12-05",
+   "confianca": 1.0,
    "contacts": {
     "telefone": [
      "552733318314"
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-12-04",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "from": "https://stream.live.novotempo.com/radio/smil:radionovotempo.smil/chunklist_b96000_slpor.m3u8",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:radionovotempo.smil/playlist.m3u8"
+    }
+   ],
+   "http_only": false,
    "id": "4071151943951963768",
    "labels": [
     "Es",
@@ -61547,6 +61618,7 @@
     "Vitória"
    ],
    "last_check": "2026-12-05",
+   "last_ok": "2026-12-05",
    "loc": [
     "Vitória",
     "es"
@@ -61557,15 +61629,15 @@
    ],
    "post_stream": "https://stream.live.novotempo.com/radio/smil:radionovotempo.smil/chunklist_b96000_slpor.m3u8",
    "post_updated": "2026-12-04T15:00:34.228-03:00",
-   "reason": "sem conexão (gaierror)",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "https://www.novotempo.com/"
    ],
-   "source": "post",
-   "status": "off",
-   "stream": "https://stream.live.novotempo.com/radio/smil:radionovotempo.smil/chunklist_b96000_slpor.m3u8",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:radionovotempo.smil/playlist.m3u8",
    "title": "Ouvir a Rádio Novo Tempo AM 730 de Vitória ES",
    "url": "https://www.radiocol.com.br/2020/04/ouvir-radio-novo-tempo-am-730-de.html"
   },
@@ -62137,7 +62209,6 @@
    "wayback_tried": "2026-11-16"
   },
   "4109908212431359252": {
-   "alerted": "2026-12-04",
    "busca_vazia_em": "2026-12-04",
    "buscas_vazias": 2,
    "contacts": {
@@ -62146,7 +62217,7 @@
      "558135264083"
     ]
    },
-   "fail_count": 3,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "4109908212431359252",
@@ -62157,7 +62228,7 @@
     "Vitória de Santo Antão"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-03",
+   "last_ok": "2026-12-05",
    "loc": [
     "Vitória de Santo Antão",
     "pe"
@@ -62168,7 +62239,7 @@
    ],
    "post_stream": "https://centova2.euroti.com.br:2199/stream/?porta=8194&svtipo=IceCast",
    "post_updated": "2021-01-03T21:42:54.045-03:00",
-   "reason": "poucos dados (192 bytes)",
+   "reason": "ok",
    "search_tried": "2026-12-04",
    "site_checked": "2026-12-04",
    "site_fora": "domínio não existe mais",
@@ -62176,7 +62247,7 @@
     "https://www.atualradiofm.com/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://centova2.euroti.com.br:2199/stream/?porta=8194&svtipo=IceCast",
    "title": "Ouvir a Rádio Atual FM 105,1 de Vitória de Santo Antão PE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/11/ouvir-radio-atual-fm-1051-de-vitoria-de.html",
@@ -63320,7 +63391,7 @@
      "5519998191041"
     ]
    },
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-12-02",
    "http_only": false,
    "id": "4156593669166056418",
@@ -63578,7 +63649,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "4168439011035648611",
    "labels": [
@@ -63814,7 +63885,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -63834,7 +63905,7 @@
     "TO"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Gurupi",
     "to"
@@ -63845,7 +63916,7 @@
    ],
    "post_stream": "https://wms5.webradios.com.br:19030/9030",
    "post_updated": "2026-11-26T16:12:25.509-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_fora": "domínio não existe mais",
@@ -63853,7 +63924,7 @@
     "http://www.tocantinsfmgurupi.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://wms5.webradios.com.br:19030/9030",
    "title": "Ouvir a Rádio Tocantins FM 97,9 de Gurupi TO Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/04/ouvir-radio-tocantins-fm-979-de-gurupi.html",
@@ -66090,7 +66161,7 @@
     "whatsapp": []
    },
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -66113,7 +66184,7 @@
     "Vitória"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Vitória",
     "es"
@@ -66124,14 +66195,14 @@
    ],
    "post_stream": "https://streaming.livespanel.com:20905/fmodiavitoria",
    "post_updated": "2026-12-03T20:29:45.967-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "https://jovempan.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://streaming.livespanel.com:20905/fmodiavitoria",
    "title": "Ouvir a Rádio Jovem Pan News FM 90,5 de Vitória ES",
    "url": "https://www.radiocol.com.br/2020/01/radio-jovem-pan-fm-905-de-vitoria-es-online.html"
@@ -66148,7 +66219,7 @@
      "5566999716827"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "4325939954761581751",
    "labels": [
@@ -66410,7 +66481,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -68383,7 +68454,7 @@
      "5548996303000"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -68402,7 +68473,7 @@
     "SC"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Jacinto Machado",
     "sc"
@@ -68415,7 +68486,7 @@
    ],
    "post_stream": "https://s1.mediacp.com.br:9882/stream",
    "post_updated": "2026-11-26T16:32:04.007-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_tried": "2026-11-23",
@@ -68423,7 +68494,7 @@
     "http://www.integracaofm.com/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://s1.mediacp.com.br:9882/stream",
    "title": "Ouvir a Rádio Integração FM 91,7 de Jacinto Machado SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2013/10/ouvir-radio-integracao-fm-917-de.html",
@@ -69262,7 +69333,7 @@
      "5566992825265"
     ]
    },
-   "fail_count": 9,
+   "fail_count": 10,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -69757,7 +69828,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 12,
+   "fail_count": 13,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -70296,7 +70367,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 55,
+   "fail_count": 56,
    "first_seen": "2026-11-16",
    "id": "4591377701717621783",
    "labels": [
@@ -70446,7 +70517,7 @@
      "554934351007"
     ]
    },
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "id": "4605304915197669380",
    "labels": [
@@ -71208,7 +71279,7 @@
     "whatsapp": []
    },
    "editado_em": "2026-11-25",
-   "fail_count": 27,
+   "fail_count": 28,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -72082,7 +72153,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "4730535667482235586",
    "labels": [
@@ -74216,7 +74287,7 @@
      "556134841031"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-12-04",
    "http_only": false,
    "id": "4837247199161792389",
@@ -74229,7 +74300,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Gama",
     "df"
@@ -74240,7 +74311,7 @@
    ],
    "post_stream": "https://stream1.svrdedicado.org/8112/stream",
    "post_updated": "2026-12-04T14:02:33.134-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_fora": "domínio não existe mais",
@@ -74248,7 +74319,7 @@
     "https://radiotokfm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8112/stream",
    "title": "Ouvir a Rádio Tok FM do Gama - Brasília DF Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/08/ouvir-radio-tok-fm-1031-do-gama-brasilia-df-ao-vivo-e-online.html",
@@ -75743,7 +75814,7 @@
      "556238772606"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -75763,7 +75834,7 @@
     "Rede_Bons_Ventos_FM"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Goiânia",
     "go"
@@ -75776,14 +75847,14 @@
    ],
    "post_stream": "https://stream1.svrdedicado.org:8212/stream",
    "post_updated": "2026-11-26T16:35:49.641-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "http://radiobonsventos.com.br/"
    ],
    "source": "site oficial (radiobonsventos.com.br)",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8212/stream",
    "title": "Ouvir a Rádio Bons Ventos FM 107,3 de Goiânia GO Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2016/02/ouvir-radio-bons-ventos-fm-1073-de.html",
@@ -76862,7 +76933,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -77211,6 +77282,7 @@
    "url": "https://www.radiocol.com.br/2014/05/ouvir-radio-gaucha-zona-sul-fm-1021-de.html"
   },
   "4984656771070265106": {
+   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 1,
    "contacts": {
@@ -77219,7 +77291,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "4984656771070265106",
@@ -77371,7 +77443,7 @@
      "553732261049"
     ]
    },
-   "fail_count": 11,
+   "fail_count": 12,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -78343,7 +78415,7 @@
      "5554999732864"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -78363,7 +78435,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Guaporé",
     "rs"
@@ -78374,14 +78446,14 @@
    ],
    "post_stream": "https://play.radio.br:8089/WebMigrantesES/WebMigrantesES/playlist.m3u8",
    "post_updated": "2021-04-27T21:28:36.720-03:00",
-   "reason": "poucos dados (ICY)",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "http://www.radiomigrantes.net/"
    ],
    "source": "site oficial (radiomigrantes.net) — tocou no navegador [navegador]",
-   "status": "off",
+   "status": "ok",
    "stream": "https://vp090.voope.com.br/8054/;",
    "title": "Ouvir a Web Rádio Migrantes de Guaporé RS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/12/ouvir-web-radio-migrantes-de-guapore-rs.html",
@@ -80094,7 +80166,7 @@
      "5527999463013"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "5150142923479182974",
    "labels": [
@@ -81963,6 +82035,7 @@
    "url": "https://www.radiocol.com.br/2014/09/ouvir-radio-santamariense-am-630-de.html"
   },
   "5220594374332857617": {
+   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
    "conferido_radiocol": "2026-11-28",
@@ -81972,7 +82045,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -82732,7 +82805,7 @@
    ],
    "post_stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/RJ_RADIOONLINEAAC_SC.aac",
    "post_updated": "2026-12-02T14:22:34.191-03:00",
-   "reason": "rádio fora do ar — nova emissora na mesma frequência (revisar)",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
@@ -84676,7 +84749,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "id": "5391968159738661547",
    "labels": [
@@ -87346,7 +87419,7 @@
     ]
    },
    "editado_em": "2026-11-20",
-   "fail_count": 7,
+   "fail_count": 8,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -87814,7 +87887,7 @@
      "5571999351378"
     ]
    },
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "5586268357184814730",
@@ -90083,7 +90156,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "5730956815935181775",
    "labels": [
@@ -91024,7 +91097,7 @@
      "5548991813800"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "5762161491428760620",
    "labels": [
@@ -93406,7 +93479,7 @@
    "wa_post_visto": "5561986119591"
   },
   "5905101793829499001": {
-   "conferido_radiocol": "2026-11-28",
+   "conferido_radiocol": "2026-12-05",
    "contact_overrides": [
     [
      "5548988221280",
@@ -93431,9 +93504,16 @@
      "note": "rádio fora do ar: emissora nova na mesma frequência",
      "source": "sucessora: tudoradio: DSC FM (Tubarão/SC, 88.5 FM) — cidade, UF e frequência conferem",
      "to": "https://stream.loopert.com/45"
+    },
+    {
+     "date": "2026-12-05",
+     "from": "https://stream.loopert.com/45",
+     "note": "rádio fora do ar: emissora nova na mesma frequência",
+     "source": "sucessora: tudoradio: DSC FM (Tubarão/SC, 88.5 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
+     "to": "https://stream.rco.com.br/radio.aac?src=web"
     }
    ],
-   "http_only": true,
+   "http_only": false,
    "https_tried": "2026-11-29",
    "id": "5905101793829499001",
    "labels": [
@@ -93455,25 +93535,26 @@
    ],
    "post_stream": "https://s28.maxcast.com.br:8282/live",
    "post_updated": "2021-08-07T21:25:59.625-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-28",
-   "site_checked": "2026-11-23",
+   "reason": "rádio fora do ar — nova emissora na mesma frequência (revisar)",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
+   "site_fora": "domínio não existe mais",
    "site_novo": "https://eurotruck2.com.br",
    "sites": [
     "https://muitomaisnativa.com.br/"
    ],
-   "source": "sucessora: tudoradio: DSC FM (Tubarão/SC, 88.5 FM) — cidade, UF e frequência conferem",
+   "source": "sucessora: tudoradio: DSC FM (Tubarão/SC, 88.5 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
    "status": "ok",
-   "stream": "https://stream.loopert.com/45",
+   "stream": "https://stream.rco.com.br/radio.aac?src=web",
    "sucessora": {
     "antigo": "Rádio Nativa FM 88,5",
-    "em": "2026-11-28",
-    "fonte": "tudoradio: DSC FM (Tubarão/SC, 88.5 FM) — cidade, UF e frequência conferem",
+    "em": "2026-12-05",
+    "fonte": "tudoradio: DSC FM (Tubarão/SC, 88.5 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
     "motivo": "rádio fora do ar",
     "nome": "DSC FM 88,5",
     "pagina": "https://tudoradio.com/player/radio/3680",
     "site": "https://www.rededsc.com.br/",
-    "url": "https://stream.loopert.com/45",
+    "url": "https://stream.rco.com.br/radio.aac?src=web",
     "whatsapp": "48999586000"
    },
    "title": "Ouvir a Rádio Nativa FM 88,5 de Tubarão SC Ao Vivo e Online",
@@ -93613,7 +93694,7 @@
    "wa_post_visto": "5588981064810"
   },
   "5936026092126285411": {
-   "conferido_radiocol": "2026-12-02",
+   "conferido_radiocol": "2026-12-05",
    "confianca": 0.9,
    "contacts": {
     "telefone": [],
@@ -93644,6 +93725,13 @@
      "note": "",
      "source": "site oficial (radio107.fm.br)",
      "to": "https://5ffab78b24f94.streamlock.net/radio107/radio107/playlist.m3u8"
+    },
+    {
+     "date": "2026-12-05",
+     "from": "https://5ffab78b24f94.streamlock.net/radio107/radio107/playlist.m3u8",
+     "note": "",
+     "source": "site oficial (radio107.fm.br) — tocou no navegador [navegador]",
+     "to": "https://cast2.hoost.com.br:20184/stream"
     }
    ],
    "http_only": false,
@@ -93667,15 +93755,15 @@
    ],
    "post_stream": "https://5a57bda70564a.streamlock.net/fm107hd/fm107hd.stream/playlist.m3u8",
    "post_updated": "2026-12-02T09:42:03.345-03:00",
-   "reason": "ok (HLS)",
-   "search_tried": "2026-12-02",
+   "reason": "corrigido automaticamente",
+   "search_tried": "2026-12-05",
    "site_checked": "2026-12-02",
    "sites": [
     "http://www.radio107.fm.br/"
    ],
-   "source": "site oficial (radio107.fm.br)",
+   "source": "site oficial (radio107.fm.br) — tocou no navegador [navegador]",
    "status": "ok",
-   "stream": "https://5ffab78b24f94.streamlock.net/radio107/radio107/playlist.m3u8",
+   "stream": "https://cast2.hoost.com.br:20184/stream",
    "title": "Ouvir a Rádio 107 FM 107,3 de Três Rios RJ Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-107-fm-1073-de-tres-rios-rj-ao-vivo.html",
    "wa_post_visto": "5524988647867"
@@ -95410,7 +95498,7 @@
      "5549991993555"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "6051178194375974057",
    "labels": [
@@ -95487,6 +95575,7 @@
    "wa_post_visto": "5511966146757"
   },
   "6052485978480167197": {
+   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 1,
    "conferido_radiocol": "2026-12-04",
@@ -95499,7 +95588,7 @@
      "5564992104410"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-12-04",
    "history": [
     {
@@ -95920,7 +96009,7 @@
      "5524981105360"
     ]
    },
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -97719,10 +97808,23 @@
   },
   "6179890269073892103": {
    "contact_alerted": "5532998311001",
+   "contact_auto": [
+    "5532999181483",
+    "5532998311001",
+    "w"
+   ],
+   "contact_auto_em": "2026-12-05",
+   "contact_overrides": [
+    [
+     "5532999181483",
+     "5532998311001",
+     "w"
+    ]
+   ],
    "contact_suggestion": {
     "kind": "whatsapp",
     "post": "5532999181483",
-    "score": 0.85,
+    "score": 0.95,
     "since": "2026-12-05",
     "site": "5532998311001",
     "url": "https://www.radiocidadejf.com.br/"
@@ -97978,6 +98080,8 @@
    "wayback_tried": "2026-11-16"
   },
   "6209435828702616617": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "contacts": {
     "telefone": [
      "554936431019"
@@ -97986,7 +98090,7 @@
      "5549991411019"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-04",
    "id": "6209435828702616617",
    "labels": [
@@ -98008,20 +98112,15 @@
    ],
    "post_stream": "https://audio01.viaflux.com:5455/live",
    "post_updated": "2026-12-04T14:01:39.642-03:00",
-   "reason": "toca no Radiocol (conferido no navegador do robô antes de trocar)",
+   "reason": "sem conexão (SSLError)",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "https://www.peperi.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://audio01.viaflux.com:5455/live",
-   "suggestion": {
-    "score": 0.95,
-    "source": "radios.com.br: Rádio Cedro FM 90.7 (São José do Cedro/SC, 90.7 FM) — cidade, UF e frequência conferem",
-    "url": "http://audio01.viaflux.com.br:5555/live?1796462324749"
-   },
    "title": "Ouvir a Rádio Cedro FM 90,7 de São José do Cedro SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/04/ouvir-radio-cedro-fm-907-de-sao-jose-do.html",
    "wa_post_visto": "5549991411019"
@@ -101255,7 +101354,7 @@
     "União"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "União",
     "pi"
@@ -101266,14 +101365,14 @@
    ],
    "post_stream": "https://stm4.srvif.com:8686/stream",
    "post_updated": "2026-11-26T15:53:17.693-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "reason": "ok",
    "search_tried": "2026-11-24",
    "site_checked": "2026-12-05",
    "sites": [
     "https://www.radiovaledoparnaibafm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stm4.srvif.com:8686/stream",
    "title": "Ouvir a Rádio Vale do Parnaíba FM 87,9 de União PI Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/07/ouvir-radio-vale-do-parnaiba-fm-879-de-uniao-pi-ao-vivo.html",
@@ -101437,7 +101536,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "6359110435420445190",
@@ -101447,7 +101546,7 @@
     "Rede-Legislativa"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Cuiabá",
     "mt"
@@ -101458,14 +101557,14 @@
    ],
    "post_stream": "https://radio.al.mt.gov.br/",
    "post_updated": "2021-03-20T19:09:05.002-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "https://www.al.mt.gov.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://radio.al.mt.gov.br/",
    "title": "Ouvir a Rádio Assembleia FM 89,5 de Cuiabá MT Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/10/ouvir-radio-assembleia-fm-895-de-cuiaba.html"
@@ -102047,7 +102146,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "id": "6406249943010976759",
    "labels": [
@@ -102815,7 +102914,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 55,
+   "fail_count": 56,
    "first_seen": "2026-11-16",
    "id": "6443651846174780086",
    "labels": [
@@ -103122,7 +103221,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 8,
+   "fail_count": 9,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -103220,7 +103319,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 12,
+   "fail_count": 13,
    "first_seen": "2026-11-16",
    "id": "6465114192031013126",
    "labels": [
@@ -108991,7 +109090,7 @@
      "555537443500"
     ]
    },
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "id": "6818692243742590997",
    "labels": [
@@ -109193,7 +109292,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 8,
+   "fail_count": 9,
    "first_seen": "2026-12-02",
    "id": "6836100052458498461",
    "labels": [
@@ -110168,7 +110267,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 12,
+   "fail_count": 13,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -110436,9 +110535,17 @@
      "note": "",
      "source": "radios.com.br: Rádio Atalaia 1170 AM (Curitiba/PR, 1170 AM) — cidade, UF e frequência conferem",
      "to": "http://stm1.brstream.com.br:7060/stream?1796462419137"
+    },
+    {
+     "date": "2026-12-05",
+     "from": "http://stm1.brstream.com.br:7060/stream?1796462419137",
+     "note": "",
+     "source": "https automático",
+     "to": "https://stm1.brstream.com.br:7060/stream?1796462419137"
     }
    ],
-   "http_only": true,
+   "http_only": false,
+   "https_tried": "2026-12-05",
    "id": "6909126917446337227",
    "labels": [
     "Curitiba",
@@ -110458,16 +110565,16 @@
    ],
    "post_stream": "https://44398c.ha.azioncdn.net/primary/marumbyfm.sdp/playlist.m3u8",
    "post_updated": "2026-12-04T15:04:11.260-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "site_fora": "domínio não existe mais",
    "sites": [
     "https://www.radioatalaiacuritiba.com.br/"
    ],
-   "source": "radios.com.br: Rádio Atalaia 1170 AM (Curitiba/PR, 1170 AM) — cidade, UF e frequência conferem",
+   "source": "https automático",
    "status": "ok",
-   "stream": "http://stm1.brstream.com.br:7060/stream?1796462419137",
+   "stream": "https://stm1.brstream.com.br:7060/stream?1796462419137",
    "title": "Ouvir a Rádio Atalaia AM 1170 de Curitiba PR",
    "url": "https://www.radiocol.com.br/2014/12/ouvir-radio-atalaia-am-1170-de-curitiba.html"
   },
@@ -110896,7 +111003,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "6936635965499050118",
@@ -110907,7 +111014,7 @@
     "RN"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Nova Cruz",
     "rn"
@@ -110918,14 +111025,14 @@
    ],
    "post_stream": "https://stream1.svrdedicado.org/8040/;",
    "post_updated": "2021-01-14T21:46:23.659-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "http://www.radioagrestefm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8040/;",
    "title": "Ouvir a Rádio Agreste 107 FM 107.5 de Nova Cruz RN Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/11/ouvir-radio-agreste-107-fm-1075-de-nova.html"
@@ -111002,6 +111109,8 @@
    "wayback_tried": "2026-11-16"
   },
   "6937315998638509299": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "contacts": {
     "telefone": [
      "554532413502"
@@ -111010,7 +111119,7 @@
      "5545999404987"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "6937315998638509299",
@@ -111032,12 +111141,14 @@
    ],
    "post_stream": "https://wms5.webradios.com.br:18962/8962",
    "post_updated": "2021-10-21T21:39:20.211-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
    "sites": [
     "https://www.radiocrystalfm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://wms5.webradios.com.br:18962/8962",
    "title": "Ouvir a Rádio Crystal FM 100,1 de Cafelândia PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/07/ouvir-radio-crystal-fm-1001-de.html",
@@ -111224,7 +111335,7 @@
     "Ubajara"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Ubajara",
     "ce"
@@ -111237,7 +111348,7 @@
    ],
    "post_stream": "https://cc6.streammaximum.com:20025/;stream/1",
    "post_updated": "2026-11-26T15:39:43.681-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_fora": "domínio não existe mais",
@@ -111247,7 +111358,7 @@
     "http://www.fmgospel.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://cc6.streammaximum.com:20025/;stream/1",
    "title": "Ouvir a Rádio Gospel FM 93,7 de Ubajara CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/08/ouvir-radio-gospel-fm-937-de-ubajara-ce.html",
@@ -111422,7 +111533,7 @@
      "5546999046031"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "6960166902161169355",
    "labels": [
@@ -111768,7 +111879,7 @@
    ],
    "post_stream": "http://stm21.srvstm.com:7636/;",
    "post_updated": "2026-12-02T09:43:10.441-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
@@ -112332,7 +112443,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -112352,7 +112463,7 @@
     "SC"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Florianópolis",
     "sc"
@@ -112363,7 +112474,7 @@
    ],
    "post_stream": "https://hts07.brascast.com:13492/live",
    "post_updated": "2026-11-26T16:31:40.695-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_fora": "HTTP 403",
@@ -112372,13 +112483,8 @@
     "https://sarabrasilfm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://hts07.brascast.com:13492/live",
-   "suggestion": {
-    "score": 0.95,
-    "source": "radios.com.br: Rádio Sara Brasil FM 89.1 (Florianópolis/SC, 89.1 FM) — cidade, UF e frequência conferem",
-    "url": "http://manifest.prod.boltdns.net/manifest/v1/hls/v4/clear/1183701590001/ef350af5-4f91-4f51-ad3d-a6be1ede76bf/10s/master.m3u8?fastly_token=NmIzOGMwMTZfZWVmNTIzYjI3MWI0N2JjMzNhOTA5NTMzZTk5Zjg2MmQ2N2JiOWYxYmE2YzI2NjY3ZjEyNjljYzdhZmI5OWQ0Zg%3D%3D"
-   },
    "title": "Ouvir a Rádio Sara Brasil FM 89,1 de Florianópolis SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/02/ouvir-radio-sara-brasil-891-de.html",
    "wa_post_visto": "5548984780905"
@@ -117369,6 +117475,7 @@
    "url": "https://www.radiocol.com.br/2012/02/ouvir-radio-mix-fm-955-litoral-de-sc-ao.html"
   },
   "7285339975770773108": {
+   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
    "contacts": {
@@ -117377,7 +117484,7 @@
      "556239458900"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "7285339975770773108",
@@ -117419,7 +117526,7 @@
    "contact_suggestion": {
     "kind": "whatsapp",
     "post": "5531998968514",
-    "score": 0.6,
+    "score": 0.7,
     "since": "2026-12-05",
     "site": "553138523412",
     "url": "http://www.global106.com.br/"
@@ -117860,7 +117967,7 @@
      "5511965868961"
     ]
    },
-   "fail_count": 55,
+   "fail_count": 56,
    "first_seen": "2026-11-16",
    "id": "7315816999287431781",
    "labels": [
@@ -119364,7 +119471,7 @@
      "5599992094627"
     ]
    },
-   "fail_count": 55,
+   "fail_count": 56,
    "first_seen": "2026-11-16",
    "id": "7417166761972967516",
    "labels": [
@@ -119525,8 +119632,8 @@
    "url": "https://www.radiocol.com.br/2020/06/ouvir-radio-alpha-fm-1017-de-sao-paulo-sp-ao-vivo.html"
   },
   "7422785676767370925": {
-   "busca_vazia_em": "2026-12-05",
-   "buscas_vazias": 2,
+   "conferido_radiocol": "2026-12-05",
+   "confianca": 0.9,
    "contacts": {
     "telefone": [
      "9335233822"
@@ -119535,8 +119642,17 @@
      "5593992241610"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "from": "https://casthttps.suaradionanet.net/10733/stream",
+     "note": "",
+     "source": "site oficial (radioguarany.com) [navegador]",
+     "to": "https://casthttps1.suaradionanet.net/13388/stream"
+    }
+   ],
    "http_only": false,
    "id": "7422785676767370925",
    "labels": [
@@ -119546,7 +119662,7 @@
     "Santarém"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Santarém",
     "pa"
@@ -119557,16 +119673,16 @@
    ],
    "post_stream": "https://casthttps.suaradionanet.net/10733/stream",
    "post_updated": "2020-10-11T21:54:20.958-03:00",
-   "reason": "HTTP 404",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "site_fora": "sem conexão",
    "sites": [
     "https://radioguarany.com/"
    ],
-   "source": "post",
-   "status": "off",
-   "stream": "https://casthttps.suaradionanet.net/10733/stream",
+   "source": "site oficial (radioguarany.com) [navegador]",
+   "status": "ok",
+   "stream": "https://casthttps1.suaradionanet.net/13388/stream",
    "title": "Ouvir a Rádio Guarany FM 100,3 de Santarém PA Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/06/ouvir-radio-guarany-fm-1003-de-santarem.html",
    "wa_post_visto": "5593992241610"
@@ -122028,7 +122144,7 @@
    ],
    "post_stream": "https://player-ssl.kshost.com.br:11328/live",
    "post_updated": "2021-04-27T21:57:52.659-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-11-30",
    "site_fora": "domínio não existe mais",
@@ -122338,7 +122454,7 @@
      "5592984673587"
     ]
    },
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -122675,7 +122791,7 @@
     ]
    },
    "editado_em": "2026-11-28",
-   "fail_count": 18,
+   "fail_count": 19,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -124045,7 +124161,7 @@
      "5599991685235"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -124071,7 +124187,7 @@
     "Popular"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Imperatriz",
     "ma"
@@ -124084,7 +124200,7 @@
    ],
    "post_stream": "https://servidor23-3.brlogic.com:7028/live",
    "post_updated": "2026-11-26T15:32:00.982-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-02",
    "site_tried": "2026-11-24",
@@ -124092,7 +124208,7 @@
     "http://www.fmnativa.com.br/"
    ],
    "source": "tudoradio: Rádio Nativa FM (Imperatriz/MA, 99.5 FM) — cidade, UF e frequência conferem",
-   "status": "off",
+   "status": "ok",
    "stream": "https://servidor23-3.brlogic.com:7028/live",
    "title": "Ouvir a Rádio Nativa FM 99,5 de Imperatriz MA Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/06/ouvir-radio-nativa-fm-995-de-imperatriz.html",
@@ -124794,7 +124910,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 55,
+   "fail_count": 56,
    "first_seen": "2026-11-16",
    "id": "7686327197451730790",
    "labels": [
@@ -125949,7 +126065,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "7777491083334334806",
    "labels": [
@@ -125990,7 +126106,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 12,
+   "fail_count": 13,
    "first_seen": "2026-11-16",
    "id": "7779524691230926909",
    "labels": [
@@ -129085,6 +129201,7 @@
    "wa_post_visto": "5555984353727"
   },
   "797714349775119686": {
+   "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-05",
    "buscas_vazias": 2,
    "contact_alerted": "554733221660",
@@ -129104,7 +129221,7 @@
      "47992518106"
     ]
    },
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "797714349775119686",
@@ -130375,8 +130492,8 @@
    "url": "https://www.radiocol.com.br/2026/11/ouvir-radio-mix-fm-903-de-santos-sp.html"
   },
   "8062814539334107182": {
-   "busca_vazia_em": "2026-12-04",
-   "buscas_vazias": 3,
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 4,
    "contacts": {
     "telefone": [
      "558632761734"
@@ -130385,7 +130502,7 @@
      "5586995961077"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -130416,14 +130533,14 @@
    ],
    "post_stream": "https://player.stmip.net/01/9256",
    "post_updated": "2021-01-11T22:22:47.722-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-04",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
    "site_checked": "2026-12-03",
    "sites": [
     "http://www.fmitamaraty.com.br/"
    ],
    "source": "site oficial (www.fmitamaraty.com.br)",
-   "status": "ok",
+   "status": "off",
    "stream": "https://cast.radiograma.com.br:8015/fmitamaraty",
    "title": "Ouvir a Rádio FM Itamaraty 107,7 de Piripiri PI Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/04/ouvir-radio-fm-itamaraty-1077-de.html",
@@ -132218,7 +132335,7 @@
     ]
    },
    "editado_em": "2026-11-25",
-   "fail_count": 27,
+   "fail_count": 28,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -132589,7 +132706,7 @@
     "whatsapp": []
    },
    "editado_em": "2026-11-26",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -135080,7 +135197,7 @@
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "83153710818591212",
    "labels": [
@@ -136440,7 +136557,7 @@
     ],
     "whatsapp": []
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "8373950294308722554",
    "labels": [
@@ -137107,12 +137224,14 @@
    "wa_post_visto": "556436511495"
   },
   "8406264731716168496": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "conferido_radiocol": "2026-11-28",
    "contacts": {
     "telefone": [],
     "whatsapp": []
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -137143,11 +137262,11 @@
    ],
    "post_stream": "http://www.unimontes.br/radio/",
    "post_updated": "2026-12-02T09:44:00.914-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-28",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
    "sites": [],
    "source": "sucessora: tudoradio: Rádio Universitária Unimontes FM (Montes Claros/MG, 101.1 FM) — cidade, UF e frequência conferem",
-   "status": "ok",
+   "status": "off",
    "stream": "https://s25.maxcast.com.br:8100/live",
    "sucessora": {
     "antigo": "Rádio Unimontes FM 101,1",
@@ -137238,7 +137357,7 @@
      "5596991063552"
     ]
    },
-   "fail_count": 9,
+   "fail_count": 10,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "8410716446118009258",
@@ -137749,7 +137868,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -137769,7 +137888,7 @@
     "Uberlândia"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-04",
+   "last_ok": "2026-12-05",
    "loc": [
     "Araguari",
     "mg"
@@ -137780,14 +137899,14 @@
    ],
    "post_stream": "https://stream1.svrdedicado.org/8212/stream",
    "post_updated": "2026-12-03T20:06:34.162-03:00",
-   "reason": "tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
     "http://radiobonsventos.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stream1.svrdedicado.org/8212/stream",
    "title": "Ouvir a Rádio Bons Ventos FM 89,7 de Araguari MG",
    "url": "https://www.radiocol.com.br/2019/06/ouvir-radio-bons-ventos-fm-897-de-araguari-mg-online.html",
@@ -138519,7 +138638,7 @@
      "5554996250121"
     ]
    },
-   "fail_count": 12,
+   "fail_count": 13,
    "first_seen": "2026-11-16",
    "id": "8494596670039223888",
    "labels": [
@@ -140124,7 +140243,7 @@
      "5549984212992"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "8576136459063952971",
    "labels": [
@@ -140377,7 +140496,7 @@
    "contact_suggestion": {
     "kind": "whatsapp",
     "post": "5514991236643",
-    "score": 0.95,
+    "score": 1.0,
     "since": "2026-12-05",
     "site": "5514996659890",
     "url": "https://www.criativafm.com/"
@@ -140606,7 +140725,7 @@
      "5562981958108"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "8595974787591774716",
    "labels": [
@@ -142604,7 +142723,6 @@
    "wayback_tried": "2026-11-16"
   },
   "8717838264075865515": {
-   "alerted": "2026-12-03",
    "contact_alerted": "5588992513177",
    "contact_auto_em": "2026-11-18",
    "contacts": {
@@ -142616,7 +142734,7 @@
     ]
    },
    "editado_em": "2026-11-21",
-   "fail_count": 6,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -142635,7 +142753,7 @@
     "São Benedito"
    ],
    "last_check": "2026-12-05",
-   "last_ok": "2026-12-03",
+   "last_ok": "2026-12-05",
    "loc": [
     "São Benedito",
     "ce"
@@ -142646,14 +142764,14 @@
    ],
    "post_stream": "https://cast.radiograma.com.br:8025/ibiapabafm",
    "post_updated": "2026-11-20T20:57:33.329-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-03",
    "site_checked": "2026-12-01",
    "sites": [
     "https://www.ibiapabafm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast.radiograma.com.br:8025/ibiapabafm",
    "title": "Ouvir a Rádio Ibiapaba FM 101,5 de São Benedito CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/08/ouvir-radio-ibiapaba-fm-1015-de-sao.html",
@@ -144315,6 +144433,8 @@
    "url": "https://www.radiocol.com.br/2019/08/ouvir-radio-nativa-fm-885-de-olimpia-sp-online.html"
   },
   "8808497772980275190": {
+   "busca_vazia_em": "2026-12-05",
+   "buscas_vazias": 1,
    "conferido_radiocol": "2026-11-24",
    "confianca": 0.95,
    "contacts": {
@@ -144323,7 +144443,7 @@
      "5541984010001"
     ]
    },
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -144355,14 +144475,14 @@
    ],
    "post_stream": "https://live.paineldj.com.br/proxy/tcascavel?mp=/live",
    "post_updated": "2021-08-29T21:11:17.185-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-24",
-   "site_checked": "2026-11-23",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-05",
+   "site_checked": "2026-12-05",
    "sites": [
     "https://radiot.fm/"
    ],
    "source": "tudoradio: Rádio T FM (Cascavel/PR, 93.1 FM) — cidade, UF e frequência conferem",
-   "status": "ok",
+   "status": "off",
    "stream": "https://ice.fabricahost.com.br/radiotcascavel",
    "title": "Ouvir a Rádio T FM 93,1 de Cascavel PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/04/ouvir-radio-t-fm-931-de-cascavel-pr-ao.html",
@@ -146063,13 +146183,13 @@
    ],
    "post_stream": "https://r15.ciclano.io/proxy/radiopr2/stream",
    "post_updated": "2026-11-27T18:17:22.230-03:00",
-   "reason": "ok",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 403",
    "site_checked": "2026-11-29",
    "sites": [
     "http://www.radiopratafm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://r15.ciclano.io/proxy/radiopr2/stream",
    "title": "Ouvir a Rádio Prata FM 104,9 de Águas da Prata SP Ao vivo e Online",
    "url": "https://www.radiocol.com.br/2012/11/ouvir-radio-prata-fm-1049-de-aguas-da.html",
@@ -147758,6 +147878,7 @@
    "wa_post_visto": "5531984546008"
   },
   "9050468833978423247": {
+   "alerted": "2026-12-05",
    "conferido_radiocol": "2026-11-25",
    "contacts": {
     "telefone": [],
@@ -147766,7 +147887,7 @@
     ]
    },
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -150145,7 +150266,7 @@
      "5562996144709"
     ]
    },
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-04",
    "id": "9152143234142569966",
    "labels": [
@@ -152213,6 +152334,8 @@
    "wa_post_visto": "554133321075"
   },
   "94018619012388938": {
+   "conferido_radiocol": "2026-12-05",
+   "confianca": 0.9,
    "contacts": {
     "telefone": [
      "554632521584"
@@ -152221,6 +152344,16 @@
    },
    "fail_count": 0,
    "first_seen": "2026-12-04",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "from": "https://audio01.viaflux.com.br:9450/radio.aac",
+     "note": "",
+     "source": "site oficial (clevelandfm.com.br) — tocou no navegador [navegador]",
+     "to": "https://audio01.viaflux.com:9450/radio.aac"
+    }
+   ],
+   "http_only": false,
    "id": "94018619012388938",
    "labels": [
     "Clevelândia",
@@ -152229,6 +152362,7 @@
     "PR"
    ],
    "last_check": "2026-12-05",
+   "last_ok": "2026-12-05",
    "loc": [
     "Clevelândia",
     "pr"
@@ -152239,20 +152373,15 @@
    ],
    "post_stream": "https://audio01.viaflux.com.br:9450/radio.aac",
    "post_updated": "2026-12-04T14:01:31.614-03:00",
-   "reason": "toca no Radiocol (conferido no navegador do robô antes de trocar)",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-04",
    "sites": [
     "http://www.clevelandfm.com.br/"
    ],
-   "source": "post",
+   "source": "site oficial (clevelandfm.com.br) — tocou no navegador [navegador]",
    "status": "ok",
-   "stream": "https://audio01.viaflux.com.br:9450/radio.aac",
-   "suggestion": {
-    "score": 0.9,
-    "source": "site oficial (clevelandfm.com.br) — tocou no navegador [navegador]",
-    "url": "https://audio01.viaflux.com:9450/radio.aac"
-   },
+   "stream": "https://audio01.viaflux.com:9450/radio.aac",
    "title": "Ouvir a Rádio Cleveland FM 90,5 de Clevelândia PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/04/ouvir-radio-cleveland-fm-905-de.html"
   },
@@ -152438,7 +152567,7 @@
    ],
    "post_stream": "https://a.cdni.live/radioatividade/radioatividade/playlist.m3u8",
    "post_updated": "2026-11-12T14:04:48.129-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-05",
    "site_checked": "2026-12-05",
    "sites": [
@@ -153061,5 +153190,5 @@
   }
  },
  "site": "https://www.radiocol.com.br",
- "updated": "2026-12-05 06:24"
+ "updated": "2026-12-05 15:15"
 }
