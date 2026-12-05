@@ -16,7 +16,7 @@ from .extract import (mesmo_blog, nome_da_radio, nome_exibicao, parece_stream, f
                       extract_location, extract_streams, norm, parece_video, stream_score)
 from .extras import check_old_urls, contact_pairs, contatos_da_emissora, register_old_url, scan_site_whatsapp
 from . import radioscombr, tudoradio
-from .finder import Finder, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok
+from .finder import Finder, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok, variacoes_em_outro_servidor
 from .notify import build_report, send_email, write_public
 
 BRT = timezone(timedelta(hours=-3))
@@ -280,6 +280,11 @@ def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n):
     if "(OSError)" in r:
         return True
     return "ConnectionRefused" in r and host_n.get(h, 0) >= 3
+
+
+def so_tempo_esgotado(rec):
+    """Não testável daqui porque o servidor só esgota o tempo (bloqueio de acesso estrangeiro)."""
+    return rec.get("status") == "bloqueio" and "tempo esgotado" in (rec.get("reason") or "")
 
 
 def precisa_reconferir(rec, hoje):
@@ -1213,19 +1218,24 @@ async def main():
         ids_busca = {id(r) for r in search}
         diaria = [r for r in posts_state.values() if r.get("status") in ("off", "bloqueio") and r.get("stream")
                   and not protegido(r) and id(r) not in ids_busca
-                  # servidor que só esgota o tempo: as variações no mesmo servidor também esgotariam (fica na semanal)
-                  and not (r.get("status") == "bloqueio" and "tempo esgotado" in (r.get("reason") or ""))]
+                  # servidor que só esgota o tempo: as variações no mesmo servidor também esgotariam (fica na
+                  # semanal) — mas a migração para OUTRO servidor (StreamTheWorld numerado -> redirecionador, CDN
+                  # novo do provedor) é testada todo dia, só nesses outros servidores
+                  and not (so_tempo_esgotado(r) and not variacoes_em_outro_servidor(r["stream"]))]
 
         async def so_variacoes(rec):
             # endereço https não vira http (o player do site bloquearia o áudio — "conteúdo misto")
             if rec.get("status") == "bloqueio" and rec["stream"].startswith("https"):
                 rec["_need_https"] = True
+            if so_tempo_esgotado(rec):
+                rec["_so_outro_host"] = True
             async with sem:
                 try:
                     found = await finder.from_variants(rec)
                 except Exception:
                     found = None
             rec.pop("_need_https", None)
+            rec.pop("_so_outro_host", None)
             if found and found["confidence"] == "high" and await pode_trocar(rec, found["url"]):
                 await aplicar_achado(rec, found)
                 return True

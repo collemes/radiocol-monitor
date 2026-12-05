@@ -288,9 +288,16 @@ def variants(url: str, _interno=False):
     # Rede Novo Tempo: o Wowza antigo stream.novotempo.com/radio/NOME/playlist.m3u8 saiu do ar; as emissoras
     # tocam em streamradio.novotempo.com/CDN-RADIO-PT/smil:NOME.smil/playlist.m3u8 com o MESMO nome da praça
     # (rntRioRJ, rntCuritibaPR…: o nome traz cidade e UF, então nunca cai em outra cidade).
-    mn = re.match(r"^/radio/([A-Za-z0-9_-]{4,})/(?:playlist|chunklist[^/]*)\.m3u8$", path)
-    if host == "stream.novotempo.com" and mn:
+    # O endereço intermediário stream.live.novotempo.com/radio/smil:NOME.smil/… (sem DNS desde dez/2026) vai para o
+    # mesmo lugar, com o mesmo NOME (rntBelemPA… ou radionovotempo, a programação nacional da rede).
+    mn = re.match(r"^/radio/(?:smil:)?([A-Za-z0-9_-]{4,})(?:\.smil)?/(?:playlist|chunklist[^/]*)\.m3u8$", path)
+    if host in ("stream.novotempo.com", "stream.live.novotempo.com") and mn:
         out.append(f"https://streamradio.novotempo.com/CDN-RADIO-PT/smil:{mn.group(1)}.smil/playlist.m3u8")
+    # UPX: o Shoutcast/Icecast sh.upx.com.br:PORTA passou para sc1s.cdn.upx.com com a MESMA porta própria da rádio
+    # (o dono e os diretórios já trocaram assim Jovem Pan Presidente Prudente :8022 e Ribeirão Preto :8130). Mesma
+    # porta no mesmo servidor renomeado = mesma conta. Só sh (sh2 e o proxy /proxy/HASH não têm correspondência).
+    if host == "sh.upx.com.br" and p.port not in (None, 80, 443):
+        out.append(f"https://sc1s.cdn.upx.com:{p.port}/stream")
     # AzuraCast antigo /radio/PORTA/ponto -> com extensão
     if re.match(r"^/radio/\d+/[^/.]+$", path):
         out += [base + ".mp3", base + ".aac"]
@@ -309,6 +316,20 @@ def variants(url: str, _interno=False):
             res.append(v)
     # https primeiro (toca no site sem bloqueio de "conteúdo misto")
     return sorted(res, key=lambda v: 0 if v.startswith("https") else 1)
+
+
+def _host(url):
+    try:
+        return (urlsplit(url or "").hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def variacoes_em_outro_servidor(url: str):
+    """Variações do endereço que apontam para OUTRO servidor (migração de provedor/CDN com o mesmo ponto:
+    nó numerado do StreamTheWorld -> redirecionador, Novo Tempo, UPX, Fábrica Host -> Wisestream, origem do proxy…)."""
+    h = _host(url)
+    return [v for v in variants(url) if _host(v) and _host(v) != h]
 
 
 def similarity(post_title: str, station_name: str) -> float:
@@ -429,17 +450,23 @@ class Finder:
             cands += [(sem_tls, "variação do endereço: o mesmo em http (certificado https com defeito)")]
             cands += [(v, "variação do endereço") for v in variants(sem_tls) if not v.startswith("https")]
         seen = set()
+        so_outro = rec.get("_so_outro_host")
+        host_atual = _host(rec.get("stream"))
         for u, src in cands:
             if u in seen or u == rec.get("stream"):
                 continue
             if rec.get("_need_https") and not u.startswith("https"):
                 continue
+            if so_outro and _host(u) == host_atual:
+                continue        # servidor que só esgota o tempo: no mesmo servidor também esgotaria
             seen.add(u)
             r = await self.c.check(u)
             if audio_ok(u, r):
                 if SHOUT_HTTPS_RE.match(u):
                     src = "Shoutcast em https (mesmo servidor e porta)"
                 return {"url": u, "source": src, "confidence": "high", "score": 1.0}
+        if so_outro:
+            return None
         achado = await self.from_kshost_porta(rec)
         if achado:
             return achado

@@ -773,4 +773,50 @@ _casos = [
 if [a for a, _ in _casos] != [b for _, b in _casos]:
     bad += 1; print("FALHOU bloqueio estrangeiro (OSError)", _casos)
 
+# ----- regras novas (2026-12-05): Novo Tempo em stream.live, UPX sh -> sc1s, bloqueio por tempo esgotado
+v = finder.variants("https://stream.live.novotempo.com/radio/smil:rntBelemPA.smil/playlist.m3u8")
+v2 = finder.variants("https://stream.live.novotempo.com/radio/smil:radionovotempo.smil/chunklist_b96000_slpor.m3u8")
+if "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:rntBelemPA.smil/playlist.m3u8" not in v \
+        or any("rntRioRJ" in x or "radionovotempo" in x for x in v) \
+        or "https://streamradio.novotempo.com/CDN-RADIO-PT/smil:radionovotempo.smil/playlist.m3u8" not in v2:
+    bad += 1; print("FALHOU Novo Tempo stream.live.novotempo.com -> streamradio (mesmo nome)", v, v2)
+if any("streamradio.novotempo" in x for x in finder.variants("https://outro.com/radio/smil:rntBelemPA.smil/playlist.m3u8")):
+    bad += 1; print("FALHOU: regra Novo Tempo (stream.live) não vale para outro servidor")
+if "https://sc1s.cdn.upx.com:8246/stream" not in finder.variants("http://sh.upx.com.br:8246/stream") \
+        or "https://sc1s.cdn.upx.com:8022/stream" not in finder.variants("http://sh.upx.com.br:8022/;stream.mp3"):
+    bad += 1; print("FALHOU UPX sh.upx.com.br:PORTA -> sc1s.cdn.upx.com:PORTA")
+if any("cdn.upx.com" in x for x in finder.variants("http://sh.upx.com.br/proxy/fd7e?mp=/;stream.mp3")
+       + finder.variants("http://sh2.upx.com.br:8246/stream") + finder.variants("http://sh.outro.com.br:8246/stream")):
+    bad += 1; print("FALHOU: UPX só sh.upx.com.br com porta própria")
+if finder.variacoes_em_outro_servidor("https://s.x.com.br:8000/stream") \
+        or not finder.variacoes_em_outro_servidor("http://stream.novotempo.com/radio/rntCampinasSP/playlist.m3u8"):
+    bad += 1; print("FALHOU variações em outro servidor")
+_bl = {"status": "bloqueio", "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado"}
+if not _run.so_tempo_esgotado(_bl) or _run.so_tempo_esgotado(dict(_bl, reason="… — HTTP 403")) \
+        or _run.so_tempo_esgotado(dict(_bl, status="off")):
+    bad += 1; print("FALHOU so_tempo_esgotado")
+
+
+async def _so_outro_host():
+    global bad
+    testados = []
+
+    class _C:
+        async def check(self, u):
+            testados.append(u)
+            return type("R", (), {"ok": "streamradio" in u, "reason": "ok", "content_type": "", "url": u})()
+    f = finder.Finder.__new__(finder.Finder)
+    f.c = _C()
+    rec = {"stream": "http://stream.novotempo.com/radio/rntCampinasSP/playlist.m3u8", "_so_outro_host": True,
+           "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado"}
+    r = await f.from_variants(rec)
+    if not r or "streamradio.novotempo.com" not in r["url"] or any("//stream.novotempo.com" in u for u in testados):
+        bad += 1; print("FALHOU: bloqueio por tempo esgotado só testa variação em outro servidor", r, testados)
+    testados.clear()
+    r = await f.from_variants({"stream": "https://s.x.com.br:8000/stream", "_so_outro_host": True, "reason": "x"})
+    if r or testados:
+        bad += 1; print("FALHOU: sem variação em outro servidor não testa nada", r, testados)
+
+asyncio.run(_so_outro_host())
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
