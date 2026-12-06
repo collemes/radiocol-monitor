@@ -796,6 +796,34 @@ if not _run.so_tempo_esgotado(_bl) or _run.so_tempo_esgotado(dict(_bl, reason="�
         or _run.so_tempo_esgotado(dict(_bl, status="off")):
     bad += 1; print("FALHOU so_tempo_esgotado")
 
+# ----- regras novas (2026-12-06): XCast stmNN -> ssl, DG Rádios -> DG Host, CBN Amazônia -> stream2
+v = finder.variants("https://stm1.xcast.com.br:8254/stream")
+if "https://ssl.xcast.com.br:8254/stream" not in v \
+        or "https://ssl.xcast.com.br:13164/stream" not in finder.variants("http://stm46.xcast.com.br:13164/;") \
+        or "https://ssl.xcast.com.br:13164/;" not in finder.variants("http://stm46.xcast.com.br:13164/;"):
+    bad += 1; print("FALHOU XCast stmNN.xcast.com.br:PORTA -> ssl.xcast.com.br:PORTA", v)
+if any("ssl.xcast" in x for x in finder.variants("https://stm1.outro.com.br:8254/stream")
+       + finder.variants("https://stm1.xcast.com.br/stream")
+       + finder.variants("https://painel.xcast.com.br:8254/stream")):
+    bad += 1; print("FALHOU: XCast só stmNN.xcast.com.br com porta própria")
+if not any("ssl.xcast.com.br:9082" in x for x in finder.variants(
+        "https://cdn.radioscast.com.br/bs/proxy/stream.php?ip=stm12.xcast.com.br&port=9082&mount=/stream")):
+    bad += 1; print("FALHOU: XCast na origem do proxy de player")
+if "https://stream03.dghost.com.br:8030/cancellaam" not in finder.variants(
+            "https://live03.dgradios.com/station/8030/cancellaam"):
+    bad += 1; print("FALHOU DG Rádios liveNN/station/PORTA/PONTO -> streamNN.dghost.com.br:PORTA/PONTO")
+if any("dghost" in x for x in finder.variants("https://live03.outro.com/station/8030/cancellaam")
+       + finder.variants("https://live03.dgradios.com/radio/8030/cancellaam")):
+    bad += 1; print("FALHOU: regra DG Rádios só no proxy /station/ do dgradios")
+v = finder.variants("https://stream.cbnamazonia.com/cbn/mao.m3u8")
+if "https://stream2.cbnamazonia.com.br/cbn-mao" not in v or any("cbn-mcp" in x or "cbn-rbo" in x for x in v):
+    bad += 1; print("FALHOU CBN Amazônia /cbn/PRACA.m3u8 -> stream2 …/cbn-PRACA (mesma praça)", v)
+if any("stream2.cbnamazonia" in x for x in finder.variants("https://stream.outro.com/cbn/mao.m3u8")
+       + finder.variants("https://stream.cbnamazonia.com/cbn/manaus/live.m3u8")):
+    bad += 1; print("FALHOU: regra CBN Amazônia só no servidor antigo e com código de praça")
+if not finder.variacoes_em_outro_servidor("https://stream.cbnamazonia.com/cbn/mcp.m3u8"):
+    bad += 1; print("FALHOU: CBN Amazônia (tempo esgotado) precisa entrar no teste diário de migração")
+
 
 async def _so_outro_host():
     global bad

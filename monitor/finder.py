@@ -298,6 +298,26 @@ def variants(url: str, _interno=False):
     # porta no mesmo servidor renomeado = mesma conta. Só sh (sh2 e o proxy /proxy/HASH não têm correspondência).
     if host == "sh.upx.com.br" and p.port not in (None, 80, 443):
         out.append(f"https://sc1s.cdn.upx.com:{p.port}/stream")
+    # XCast: stmNN.xcast.com.br:PORTA tem a frente SSL ssl.xcast.com.br na MESMA porta. A porta é única no provedor
+    # (143 portas nos posts/diretórios: a mesma porta nunca aparece em dois stmNN; em ssl+stmNN é sempre a mesma
+    # rádio — tudoradio/radios.com.br já listam a Web Rádio Atividade em ssl.xcast.com.br:8254). Só stmNN -> ssl.
+    if re.match(r"^stm\d{1,3}\.xcast\.com\.br$", host) and p.port not in (None, 80, 443):
+        cam = p.path or "/"
+        out.append(f"https://ssl.xcast.com.br:{p.port}{cam}" + (f"?{p.query}" if p.query else ""))
+        if cam.lower() != "/stream" and (cam.lower() in PONTOS_GENERICOS or PONTO_COMPOSTO_RE.match(cam)):
+            out.append(f"https://ssl.xcast.com.br:{p.port}/stream")
+    # DG Rádios/DG Host: o proxy liveNN.dgradios.com/station/PORTA/PONTO virou streamNN.dghost.com.br:PORTA/PONTO
+    # (mesmo número de servidor, porta e ponto; o dono já trocou assim a Cancella FM :8130 e os diretórios listam
+    # Sucesso Salvador :8100 e Cancella AM :8030 no endereço novo).
+    mdg = re.match(r"^/station/(\d{4,5})/([A-Za-z0-9_.-]+)/?$", p.path or "")
+    mdh = re.match(r"^live(\d{1,3})\.dgradios\.com$", host)
+    if mdh and mdg:
+        out.append(f"https://stream{mdh.group(1)}.dghost.com.br:{mdg.group(1)}/{mdg.group(2)}")
+    # CBN Amazônia: stream.cbnamazonia.com/cbn/PRACA.m3u8 -> stream2.cbnamazonia.com.br/cbn-PRACA com o MESMO código
+    # da praça (mao, mcp, rbo, blm, pvh: tudoradio e radios.com.br já usam o endereço novo). Nunca outra praça.
+    mcbn = re.match(r"^/cbn/([a-z]{3})\.m3u8$", p.path or "", re.I)
+    if host == "stream.cbnamazonia.com" and mcbn:
+        out.append(f"https://stream2.cbnamazonia.com.br/cbn-{mcbn.group(1).lower()}")
     # AzuraCast antigo /radio/PORTA/ponto -> com extensão
     if re.match(r"^/radio/\d+/[^/.]+$", path):
         out += [base + ".mp3", base + ".aac"]
