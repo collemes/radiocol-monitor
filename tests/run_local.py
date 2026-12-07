@@ -362,7 +362,8 @@ if "https://stream02.ouveai.com.br/8010/;" not in v:
 v = finder.variants("https://player.srvstm.com/proxy/6798%20/;")
 if "https://player.srvstm.com/proxy/6798/;" not in v:
     bad += 1; print("FALHOU espaço no endereço", v)
-if finder.variants("https://ice.fabricahost.com.br/arenafm2") != ["https://play.wisestream.io/arenafm2"]:  # só a migração do provedor
+if finder.variants("https://ice.fabricahost.com.br/arenafm2") != ["https://play.wisestream.io/arenafm2",
+                                                                  "https://ice-br.fabricahost.com.br/play/arenafm2"]:  # só a migração do provedor
     bad += 1; print("FALHOU: Icecast compartilhado sem porta não deve gerar variações de Shoutcast")
 # ----- regras novas (2026-11-19)
 v = finder.variants("http://servidor21.dnip.com.br:9940/;")
@@ -620,6 +621,14 @@ if "https://play.wisestream.io/maximafmpr" not in finder.variants("https://ice.f
 if any("wisestream" in x for x in finder.variants("https://ice.fabricahost.com.br/live")
        + finder.variants("https://ice.fabricahost.com.br/radio/abc") + finder.variants("https://outro.com.br/maximafmpr")):
     bad += 1; print("FALHOU: wisestream só com nome próprio no ice.fabricahost")
+# ----- regra nova (2026-12-07): Fábrica Host ice <-> ice-br/play com o MESMO nome de ponto
+if "https://ice-br.fabricahost.com.br/play/sucessocanapolis" not in finder.variants("https://ice.fabricahost.com.br/sucessocanapolis") \
+        or "https://ice.fabricahost.com.br/radioviolafoz" not in finder.variants("https://ice-br.fabricahost.com.br/play/radioviolafoz"):
+    bad += 1; print("FALHOU ice.fabricahost <-> ice-br.fabricahost/play")
+if any("ice-br" in x for x in finder.variants("https://ice.fabricahost.com.br/live")) or \
+        any("ice.fabricahost.com.br/" in x for x in finder.variants("https://ice-br.fabricahost.com.br/play/radio")
+            + finder.variants("https://ice-br.fabricahost.com.br/outro/radiox")):
+    bad += 1; print("FALHOU: ice <-> ice-br só com nome próprio e no caminho /play/NOME")
 
 
 async def _kshost_porta():
@@ -846,5 +855,62 @@ async def _so_outro_host():
         bad += 1; print("FALHOU: sem variação em outro servidor não testa nada", r, testados)
 
 asyncio.run(_so_outro_host())
+
+
+async def _catalogo_provedor():
+    """Servidor antigo sem DNS (audio8.cmaudioevideo.com) -> catálogo AzuraCast dos servidores novos do provedor."""
+    global bad
+    testados = []
+
+    class _C:
+        async def check(self, u):
+            testados.append(u)
+            return type("R", (), {"ok": True, "reason": "ok", "content_type": "", "url": u})()
+    f = finder.Finder.__new__(finder.Finder)
+    f.c = _C()
+    catalogo = {
+        "https://azura4.cmaudioevideo.com": [
+            ("https://azura4.cmaudioevideo.com:8110/radio.mp3", finder.norm("Nossa Rádio 96,7 FM Caibi")),
+            ("https://azura4.cmaudioevideo.com:8270/radio.mp3", finder.norm("Tropical FM 97,7 São Carlos")),
+            ("https://azura4.cmaudioevideo.com:8280/radio.mp3", finder.norm("Nossa Rádio 104 FM São Carlos")),
+            ("https://azura4.cmaudioevideo.com:8290/radio.mp3", finder.norm("Nossa Rádio 88,9 Irineópolis")),
+        ],
+        "https://azura5.cmaudioevideo.com": [
+            ("https://azura5.cmaudioevideo.com:8010/radio.mp3", finder.norm("Nossa Rádio 88,9 Horizontina")),
+        ],
+    }
+
+    async def _lista(url):
+        b = url.split("/radio/")[0]
+        return catalogo.get(b, [])
+    f._lista_servidor = _lista
+    base = {"reason": "sem conexão (gaierror)"}
+    r = await f.from_catalogo_provedor(dict(base, stream="https://audio8.cmaudioevideo.com:10181/stream",
+                                            loc=["Irineópolis", "sc"],
+                                            title="Ouvir a Nossa Rádio FM 88,9 de Irineópolis SC Ao Vivo"))
+    if not r or r["url"] != "https://azura4.cmaudioevideo.com:8290/radio.mp3" or r["confidence"] != "high":
+        bad += 1; print("FALHOU catálogo do provedor: cidade e frequência -> aplica", r)
+    # São Carlos tem duas emissoras no catálogo; o post sem frequência decimal (104 FM) só vira sugestão
+    r = await f.from_catalogo_provedor(dict(base, stream="https://audio8.cmaudioevideo.com:10141/stream",
+                                            loc=["São Carlos", "sc"],
+                                            title="Ouvir a Nossa Rádio 104 FM de São Carlos SC Ao Vivo"))
+    if not r or r["confidence"] == "high":
+        bad += 1; print("FALHOU catálogo do provedor: só cidade (duas emissoras) não aplica sozinho", r)
+    # cidade que não está no catálogo: nada (nunca outra praça)
+    r = await f.from_catalogo_provedor(dict(base, stream="https://audio8.cmaudioevideo.com:10207/stream",
+                                            loc=["Passos Maia", "sc"],
+                                            title="Ouvir a Nossa Rádio FM 100,7 de Passos Maia SC Ao Vivo"))
+    if r:
+        bad += 1; print("FALHOU catálogo do provedor: cidade ausente não pode achar nada", r)
+    # sem ser 'sem DNS' ou em outro provedor: não consulta
+    testados.clear()
+    r1 = await f.from_catalogo_provedor(dict(stream="https://audio8.cmaudioevideo.com:10181/stream", reason="HTTP 404",
+                                             loc=["Irineópolis", "sc"], title="Nossa Rádio FM 88,9 de Irineópolis"))
+    r2 = await f.from_catalogo_provedor(dict(base, stream="https://outro.com.br:10181/stream",
+                                             loc=["Irineópolis", "sc"], title="Nossa Rádio FM 88,9 de Irineópolis"))
+    if r1 or r2 or testados:
+        bad += 1; print("FALHOU catálogo do provedor: só servidor sem DNS do provedor conhecido", r1, r2)
+
+asyncio.run(_catalogo_provedor())
 
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
