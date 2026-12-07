@@ -140,6 +140,14 @@ def audio_ok(url: str, res) -> bool:
 
 # servidores do KSHost que passaram para o domínio brascast.com (mesma numeração htsNN, mesmas portas)
 KSHOST_PROXY = ("player-ssl.kshost.com.br",)
+# Provedor que desligou o servidor antigo (sem DNS) e passou as rádios para servidores AzuraCast novos, com outra
+# porta e outro ponto: o catálogo (/api/stations) dos servidores novos diz qual emissora é de qual cidade.
+# CM Áudio e Vídeo: audioN.cmaudioevideo.com (sem DNS desde nov/2026) -> azura1..6.cmaudioevideo.com (o dono e
+# os diretórios já trocaram assim 15+ posts: Nossa Rádio Caibi, Clock FM, Mauá FM, Lidersom…).
+PROVEDOR_CATALOGOS = (
+    (re.compile(r"^audio\d{1,2}\.cmaudioevideo\.com$"),
+     tuple(f"https://azura{n}.cmaudioevideo.com" for n in range(1, 7))),
+)
 BRASCAST_SERVIDORES = [f"hts{n:02d}" for n in range(1, 13)]
 
 
@@ -285,6 +293,12 @@ def variants(url: str, _interno=False):
     mw = re.match(r"^/([A-Za-z0-9_-]{4,})/?$", path)
     if host == "ice.fabricahost.com.br" and mw and mw.group(1).lower() not in PONTOS_GENERICOS_NOMES:
         out.append(f"https://play.wisestream.io/{mw.group(1)}")
+        # ...e a frente nacional do MESMO provedor, ice-br.fabricahost.com.br/play/NOME, com o MESMO nome de ponto
+        # (a Viola FM de Foz está nos dois endereços com o mesmo nome; 23 posts/diretórios já usam o ice-br)
+        out.append(f"https://ice-br.fabricahost.com.br/play/{mw.group(1)}")
+    mib = re.match(r"^/play/([A-Za-z0-9_-]{4,})/?$", path)
+    if host == "ice-br.fabricahost.com.br" and mib and mib.group(1).lower() not in PONTOS_GENERICOS_NOMES:
+        out.append(f"https://ice.fabricahost.com.br/{mib.group(1)}")
     # Rede Novo Tempo: o Wowza antigo stream.novotempo.com/radio/NOME/playlist.m3u8 saiu do ar; as emissoras
     # tocam em streamradio.novotempo.com/CDN-RADIO-PT/smil:NOME.smil/playlist.m3u8 com o MESMO nome da praça
     # (rntRioRJ, rntCuritibaPR…: o nome traz cidade e UF, então nunca cai em outra cidade).
@@ -490,7 +504,54 @@ class Finder:
         achado = await self.from_kshost_porta(rec)
         if achado:
             return achado
+        achado = await self.from_catalogo_provedor(rec)
+        if achado:
+            return achado
         return await self.from_mesma_conta(rec)
+
+    async def from_catalogo_provedor(self, rec):
+        """Servidor antigo do provedor sem DNS (gaierror) -> a MESMA rádio no catálogo AzuraCast dos servidores novos
+        do provedor (PROVEDOR_CATALOGOS). Só a emissora cuja ficha (nome/apelido/descrição/endereço) tem a CIDADE do
+        post; com frequência no título, a frequência também tem de conferir para aplicar sozinho. Mais de uma
+        emissora possível, ou só cidade sem frequência: vira sugestão (nunca troca por rádio de outra praça)."""
+        url = rec.get("stream") or ""
+        if "gaierror" not in (rec.get("reason") or ""):
+            return None
+        host = _host(url)
+        bases = next((b for rx, b in PROVEDOR_CATALOGOS if rx.match(host)), None)
+        loc = rec.get("loc") or []
+        compacto = lambda t: re.sub(r"[^a-z0-9]", "", norm(t))
+        cidade = compacto(loc[0]) if loc and loc[0] else ""
+        if not bases or len(cidade) < 4:
+            return None
+        f = frequency(rec.get("title", ""))
+        if f and "." in f:
+            fx = re.compile(r"(?<!\d)" + f.split(".")[0] + r"[.,_ ]?" + f.split(".")[1] + r"(?!\d)")
+        elif f:
+            fx = re.compile(r"(?<!\d)" + f + r"(?!\d)")                      # AM: 1160
+        emissoras = {}                       # (servidor, ficha) -> endereços da emissora
+        for lista in await asyncio.gather(*(self._lista_servidor(b + "/radio/") for b in bases)):
+            for u, ctx in lista:
+                emissoras.setdefault((_host(u), ctx), []).append(u)
+        da_cidade, certas = [], []
+        for (_, ctx), urls in emissoras.items():
+            caminhos = [urlsplit(u).path for u in urls]        # o nome do servidor/porta não conta
+            if not any(cidade in compacto(c) + " " + compacto(ctx) for c in caminhos):
+                continue                     # a cidade do post não está na ficha: outra praça
+            da_cidade.append(urls)
+            if f and any(fx.search(norm(c) + " " + ctx) for c in caminhos):
+                certas.append(urls)
+        alta = len(certas) == 1              # uma só emissora com a cidade E a frequência do post
+        for urls in (certas or da_cidade)[:3]:
+            urls = sorted(dict.fromkeys(urls), key=lambda v: 0 if v.startswith("https") else 1)
+            if rec.get("_need_https"):
+                urls = [u for u in urls if u.startswith("https")]
+            for u in urls[:3]:
+                if u != url and (await self.c.check(u)).ok:
+                    return {"url": u, "source": f"servidor novo do provedor ({_host(u)}: catálogo AzuraCast, "
+                                                "cidade" + (" e frequência conferem)" if alta else " confere)"),
+                            "confidence": "high" if alta else "suggest", "score": 0.95 if alta else 0.6}
+        return None
 
     async def from_kshost_porta(self, rec):
         """player-ssl.kshost.com.br:PORTA (proxy sem DNS) -> htsNN.brascast.com:PORTA. O proxy escolhia o servidor
