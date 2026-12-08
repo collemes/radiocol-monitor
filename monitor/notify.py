@@ -32,6 +32,8 @@ def public_entry(rec):
     if rec.get("http_only"):
         e["h"] = 1
     suc = rec.get("sucessora")
+    if suc and suc.get("mesma"):
+        suc = None                           # mesma rádio com o nome escrito de outro jeito: sem cartão
     if suc:
         # rádio encerrada: outra emissora na mesma frequência — o tema troca o nome no título e mostra o card
         e["x"] = {k2: suc[k1] for k1, k2 in (("antigo", "a"), ("nome", "t"), ("site", "s"), ("whatsapp", "w"),
@@ -234,7 +236,8 @@ def build_report(posts, events, today, old_urls=None):
     do_rcb = [r for r in recs if (r.get("source") or "").startswith("radios.com.br") and r.get("status") != "ignorado"]
     sites_novos = [r for r in recs if r.get("site_novo") and r.get("status") != "ignorado"]
     desativadas = [r for r in recs if r.get("status") in ("off", "sem_link") and r.get("buscas_vazias", 0) >= 2]
-    sucessoras = sorted([r for r in recs if r.get("sucessora")], key=lambda r: r.get("title", ""))
+    sucessoras = sorted([r for r in recs if r.get("sucessora") and not r["sucessora"].get("mesma")],
+                        key=lambda r: r.get("title", ""))
     http_only = [r for r in recs if r.get("status") == "ok" and r.get("http_only")]
     iframes = [r for r in recs if r.get("iframe")]
     iframe_ok = [r for r in iframes if r.get("status") == "ok" and not r.get("http_only")]

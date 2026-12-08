@@ -378,6 +378,8 @@ async def montar_sucessora(session, finder, rec, found, motivo):
            "antigo": nome_da_radio(rec.get("title", ""), cidade),
            "site": site, "whatsapp": whats, "telefone": tel, "em": today(), "motivo": motivo}
     rec["sucessora"] = {k: v for k, v in suc.items() if v}
+    if mesma_emissora_suc(rec):
+        rec["sucessora"]["mesma"] = True     # a rádio é a mesma: sem cartão de "outra emissora" e fora da revisão
     change(rec, found["url"], "sucessora: " + fonte, motivo + ": emissora nova na mesma frequência")
     rec.update(status="ok", fail_count=0, last_ok=today(), http_only=found["url"].startswith("http://"),
                reason=motivo + " — nova emissora na mesma frequência (revisar)")
@@ -398,9 +400,30 @@ def outra_emissora(rec, found):
     nome = re.sub(r"\b(?:link|stream)\s*\d*\b", " ", nome, flags=re.I)
     from .tudoradio import palavras_nome
     a = palavras_nome(nome_da_radio(rec.get("title", ""), cidade), cidade)
-    if not a or not palavras_nome(nome, cidade):
+    b = palavras_nome(nome, cidade)
+    if not a or not b:
         return False                         # nome curto/genérico ("BH FM", "104"): não dá para afirmar que é outra
+    if a <= b or b <= a:
+        return False                         # mesma rádio com o nome escrito de outro jeito ("CBN Asa Branca" x "CBN")
     return not mesmo_nome(nome_da_radio(rec.get("title", ""), cidade), nome, cidade)
+
+
+def mesma_emissora_suc(rec):
+    """A 'emissora nova' guardada no post é, na verdade, a mesma rádio (nome escrito de outro jeito)?"""
+    from .tudoradio import mesmo_nome, palavras_nome
+    suc = rec.get("sucessora") or {}
+    if not suc.get("nome") or not frequency(rec.get("title", "")):
+        return False
+    cidade = (rec.get("loc") or [""])[0] or ""
+    nome = nome_exibicao(suc["nome"], None, None, cidade)
+    antigo = nome_da_radio(rec.get("title", ""), cidade)
+    a, b = palavras_nome(antigo, cidade), palavras_nome(nome, cidade)
+    if not a or not b:
+        # nome só de número ("89 FM", "106 FM"): mesma rádio se o número do nome também é igual
+        na = re.findall(r"\b(\d{2,3})\s*fm\b", norm(antigo)) or re.findall(r"^\D*(\d{2,3})\b", norm(antigo))
+        nb = re.findall(r"\b(\d{2,3})\s*fm\b", norm(nome)) or re.findall(r"^\D*(\d{2,3})\b", norm(nome))
+        return bool(na and nb and na[0] == nb[0] and not a and not b)
+    return a <= b or b <= a or mesmo_nome(antigo, nome, cidade)
 
 
 async def buscar_sucessoras(session, finder, posts_state, ov_for, events, log=print):
@@ -486,6 +509,14 @@ async def main():
         state["mutirao"] = config.MUTIRAO
         log(f"Mutirão {config.MUTIRAO}: filas de busca zeradas ({n_m} marcações) — todos os posts sem áudio "
             "serão procurados de novo nas próximas execuções")
+    if not state.get("migr_mesma_emissora"):
+        n_s = 0
+        for _r in posts_state.values():
+            if _r.get("sucessora") and not _r["sucessora"].get("mesma") and mesma_emissora_suc(_r):
+                _r["sucessora"]["mesma"] = True
+                n_s += 1
+        state["migr_mesma_emissora"] = today()
+        log(f"{n_s} posts marcados como 'outra emissora' eram a mesma rádio: cartão retirado")
     if not state.get("migr_outra_emissora"):
         # trocas antigas que puseram OUTRA emissora no post sem o cartão: refazer pelo caminho de "emissora nova"
         n_c = 0
