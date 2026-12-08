@@ -913,4 +913,95 @@ async def _catalogo_provedor():
 
 asyncio.run(_catalogo_provedor())
 
+# ----- regra nova (2026-12-08): erro TLS com o código no motivo; renegociação legada (RFC 5746) testa de novo
+async def _ssl_motivo_e_legado():
+    global bad
+    import ssl as _ssl
+    import socket
+    from types import SimpleNamespace
+    from monitor.checker import Checker, precisa_ssl_legado, ssl_motivo
+
+    def porta_livre():
+        with socket.socket() as so:
+            so.bind(("127.0.0.1", 0))
+            return so.getsockname()[1]
+
+    async def mp3(req):                      # transmissão ao vivo: sem tamanho fechado
+        resp = web.StreamResponse(headers={"Content-Type": "audio/mpeg", "icy-name": "teste"})
+        await resp.prepare(req)
+        await resp.write(AUDIO)
+        return resp
+    app = web.Application()
+    app.router.add_get("/live", mp3)
+    run_ = web.AppRunner(app)
+    await run_.setup()
+    p_http, p_tls = porta_livre(), porta_livre()
+    await web.TCPSite(run_, "127.0.0.1", p_http).start()
+    sctx = _ssl.create_default_context(_ssl.Purpose.CLIENT_AUTH)
+    sctx.load_cert_chain(CERT, KEY)
+    await web.TCPSite(run_, "127.0.0.1", p_tls, ssl_context=sctx).start()
+    try:
+        async with aiohttp.ClientSession() as s:
+            c = Checker(s)
+            r1 = await c.check(f"https://127.0.0.1:{p_http}/live")        # porta que não fala https
+            r2 = await c.check(f"https://localhost:{p_tls}/live")          # certificado de outro nome
+            r3 = await c.check(f"https://127.0.0.1:{p_tls}/live")          # certificado bom: toca
+    finally:
+        await run_.cleanup()
+    print("motivos TLS:", r1.reason, "|", r2.reason, "|", r3.reason)
+    if r1.ok or not r1.reason.startswith("sem conexão (SSL") or ": " not in r1.reason or "Reset" in r1.reason:
+        bad += 1; print("FALHOU: erro TLS deve trazer o código (sem conexão (SSLError: …))", r1)
+    if r2.ok or not r2.reason.startswith("certificado SSL inválido (") or not r3.ok:
+        bad += 1; print("FALHOU: certificado recusado deve trazer o motivo; certificado bom toca", r2, r3)
+    # o motivo continua reconhecido pelas regras de "https com defeito -> http" e de queda passageira
+    if not finder.SSL_FALHA_RE.search(r1.reason) or not finder.SSL_FALHA_RE.search(r2.reason) \
+            or not run.QUEDA_PASSAGEIRA_RE.search(r1.reason):
+        bad += 1; print("FALHOU: motivo novo do TLS deixou de casar com as regras antigas", r1.reason, r2.reason)
+    e_leg = _ssl.SSLError(1, "unsafe legacy renegotiation disabled")
+    e_leg.reason = "UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+    e_ver = _ssl.SSLError(1, "wrong version number")
+    e_ver.reason = "WRONG_VERSION_NUMBER"
+    if not precisa_ssl_legado(e_leg) or precisa_ssl_legado(e_ver) or ssl_motivo(e_ver) != "WRONG_VERSION_NUMBER":
+        bad += 1; print("FALHOU: só a renegociação legada repete o teste")
+
+    # servidor sem renegociação segura: 1ª tentativa recusada pelo OpenSSL 3; repete UMA vez com o contexto legado
+    chamadas = []
+
+    class _Resp:
+        status = 200
+        headers = {"Content-Type": "audio/mpeg"}
+        url = "https://velho.exemplo.com.br:8000/live"
+
+        def __init__(self):
+            self.content = SimpleNamespace(iter_chunked=self._chunks)
+
+        async def _chunks(self, n):
+            yield AUDIO
+
+    class _CM:
+        def __init__(self, kw):
+            self.kw = kw
+
+        async def __aenter__(self):
+            chamadas.append(self.kw.get("ssl"))
+            if self.kw.get("ssl") is True:
+                raise aiohttp.ClientConnectorSSLError(
+                    SimpleNamespace(host="velho.exemplo.com.br", port=8000, ssl=True), e_leg)
+            return _Resp()
+
+        async def __aexit__(self, *a):
+            return False
+
+    class _Sess:
+        def get(self, url, **kw):
+            return _CM(kw)
+    c = Checker(_Sess())
+    r = await c.check("https://velho.exemplo.com.br:8000/live")
+    print("renegociação legada:", r.reason, [type(x).__name__ for x in chamadas])
+    if not r.ok or len(chamadas) != 2 or not isinstance(chamadas[1], _ssl.SSLContext) \
+            or chamadas[1].verify_mode != _ssl.CERT_REQUIRED:
+        bad += 1; print("FALHOU: renegociação legada deve tocar na 2ª tentativa, com certificado verificado", r, chamadas)
+
+asyncio.run(_ssl_motivo_e_legado())
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")

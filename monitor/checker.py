@@ -14,6 +14,39 @@ from .extract import parece_stream, parece_video
 PLAYLIST_CT = ("mpegurl", "x-scpls", "pls+xml")
 AUDIO_CT = ("audio/", "application/ogg", "video/mp2t", "application/octet-stream", "video/mp4")
 
+# Servidor https antigo sem a extensão de renegociação segura (RFC 5746): o OpenSSL 3 do robô recusa
+# (UNSAFE_LEGACY_RENEGOTIATION_DISABLED), mas Chrome e Firefox conectam normalmente — o áudio TOCA no site.
+# Só nesse caso o robô repete o teste aceitando a conexão legada (o certificado continua sendo verificado).
+SSL_LEGADO_MOTIVOS = ("UNSAFE_LEGACY_RENEGOTIATION_DISABLED",)
+
+
+def _ctx_legado():
+    ctx = ssl.create_default_context()
+    ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+    return ctx
+
+
+def ssl_motivo(err) -> str:
+    """Código curto do erro TLS (WRONG_VERSION_NUMBER, UNEXPECTED_EOF_WHILE_READING…) para o relatório e para
+    o diagnóstico do dia seguinte. Só letras maiúsculas, dígitos e "_" (nunca casa com "Reset"/"Disconnected",
+    que o robô usa para reconhecer bloqueio estrangeiro)."""
+    r = getattr(err, "reason", None) or ""
+    if not r and isinstance(err, ssl.SSLEOFError):
+        r = "EOF"
+    r = re.sub(r"[^A-Z0-9_]", "", str(r).upper().replace(" ", "_"))
+    return r[:40]
+
+
+def precisa_ssl_legado(err) -> bool:
+    return isinstance(err, ssl.SSLError) and ssl_motivo(err) in SSL_LEGADO_MOTIVOS
+
+
+def cert_motivo(err) -> str:
+    """Motivo curto do certificado recusado (cadeia incompleta, vencido, nome diferente, autoassinado)."""
+    ce = getattr(err, "certificate_error", None) or err
+    m = getattr(ce, "verify_message", None) or ""
+    return re.sub(r"[^\w ,.:'-]", "", str(m))[:60]
+
 
 @dataclass
 class Result:
@@ -113,6 +146,21 @@ class Checker:
         self.sem = asyncio.Semaphore(config.CONCURRENCY)
         self.host_sems = defaultdict(lambda: asyncio.Semaphore(config.PER_HOST))
         self.cache = {}
+        self.ssl_legado = set()          # host:porta que só conecta sem renegociação segura (ver SSL_LEGADO_MOTIVOS)
+        self._ctx_leg = None
+
+    def _ssl(self, url):
+        """Contexto TLS para o endereço: o padrão (True) ou o legado, se o servidor já precisou dele."""
+        try:
+            p = urlparse(url)
+            chave = f"{p.hostname}:{p.port or 443}"
+        except ValueError:
+            return True
+        if p.scheme != "https" or chave not in self.ssl_legado:
+            return True
+        if self._ctx_leg is None:
+            self._ctx_leg = _ctx_legado()
+        return self._ctx_leg
 
     async def check(self, url: str) -> Result:
         if not url:
@@ -149,7 +197,7 @@ class Checker:
                    "Referer": config.SITE_URL + "/"}  # como o player do site faria
         try:
             async with self.s.get(url, headers=headers, timeout=timeout, allow_redirects=True,
-                                  max_redirects=6) as resp:
+                                  max_redirects=6, ssl=self._ssl(url)) as resp:
                 ct = (resp.headers.get("Content-Type") or "").lower()
                 final = str(resp.url)
                 if resp.status >= 400:
@@ -164,10 +212,20 @@ class Checker:
                     return Result(False, "arquivo de áudio de tamanho fechado (música/prévia), não é transmissão ao vivo",
                                   final, ct)
                 data = await asyncio.wait_for(_read_some(resp, 32 * 1024), config.READ_TIMEOUT)
-        except aiohttp.ClientConnectorCertificateError:
-            return Result(False, "certificado SSL inválido", url)
+        except aiohttp.ClientConnectorCertificateError as e:
+            m = cert_motivo(e)
+            return Result(False, "certificado SSL inválido" + (f" ({m})" if m else ""), url)
         except aiohttp.ClientConnectorError as e:
-            return Result(False, f"sem conexão ({e.os_error.__class__.__name__})", url)
+            oe = e.os_error
+            if precisa_ssl_legado(oe):
+                p = urlparse(url)
+                chave = f"{p.hostname}:{p.port or 443}"
+                if chave not in self.ssl_legado:
+                    self.ssl_legado.add(chave)
+                    return await self._check(url, depth)
+            if isinstance(oe, ssl.SSLError) and ssl_motivo(oe):
+                return Result(False, f"sem conexão ({oe.__class__.__name__}: {ssl_motivo(oe)})", url)
+            return Result(False, f"sem conexão ({oe.__class__.__name__})", url)
         except (aiohttp.ClientResponseError, aiohttp.ServerDisconnectedError,
                 aiohttp.ClientPayloadError) as e:
             # Shoutcast v1 responde "ICY 200 OK", que não é HTTP padrão
@@ -205,7 +263,7 @@ class Checker:
             # HLS: basta o primeiro segmento responder
             seg = urls[-1]
             try:
-                async with self.s.get(seg, headers={"User-Agent": config.USER_AGENT},
+                async with self.s.get(seg, headers={"User-Agent": config.USER_AGENT}, ssl=self._ssl(seg),
                                       timeout=aiohttp.ClientTimeout(total=config.READ_TIMEOUT + 5)) as r:
                     if r.status >= 400:
                         return Result(False, f"segmento HLS HTTP {r.status}", url)
@@ -232,7 +290,8 @@ class Checker:
         port = p.port or (443 if tls else 80)
         path = (p.path or "/") + (("?" + p.query) if p.query else "")
         try:
-            ctx = ssl.create_default_context() if tls else None
+            leg = self._ssl(url)
+            ctx = (leg if isinstance(leg, ssl.SSLContext) else ssl.create_default_context()) if tls else None
             reader, writer = await asyncio.wait_for(
                 asyncio.open_connection(host, port, ssl=ctx), config.CONNECT_TIMEOUT)
             writer.write((f"GET {path} HTTP/1.0\r\nHost: {host}\r\nUser-Agent: {config.USER_AGENT}\r\n"
