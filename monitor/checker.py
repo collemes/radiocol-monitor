@@ -14,15 +14,26 @@ from .extract import parece_stream, parece_video
 PLAYLIST_CT = ("mpegurl", "x-scpls", "pls+xml")
 AUDIO_CT = ("audio/", "application/ogg", "video/mp2t", "application/octet-stream", "video/mp4")
 
-# Servidor https antigo sem a extensão de renegociação segura (RFC 5746): o OpenSSL 3 do robô recusa
-# (UNSAFE_LEGACY_RENEGOTIATION_DISABLED), mas Chrome e Firefox conectam normalmente — o áudio TOCA no site.
-# Só nesse caso o robô repete o teste aceitando a conexão legada (o certificado continua sendo verificado).
-SSL_LEGADO_MOTIVOS = ("UNSAFE_LEGACY_RENEGOTIATION_DISABLED",)
+# Servidor https antigo que o OpenSSL 3 do robô recusa, mas que Chrome e Firefox abrem normalmente (o áudio TOCA
+# no site):
+#  - sem a extensão de renegociação segura (RFC 5746): UNSAFE_LEGACY_RENEGOTIATION_DISABLED;
+#  - só com cifras de troca de chave RSA (AES128-GCM-SHA256, AES128-SHA…), que o Python tirou da lista padrão mas os
+#    navegadores ainda oferecem: o servidor responde SSLV3_ALERT_HANDSHAKE_FAILURE.
+# Só nesses casos o robô repete o teste UMA vez com o contexto "de navegador" (TLS 1.2 ou mais novo, as mesmas
+# cifras do Chrome e o certificado continua sendo verificado). Se ainda falhar, a rádio fica fora do ar.
+SSL_LEGADO_MOTIVOS = ("UNSAFE_LEGACY_RENEGOTIATION_DISABLED", "SSLV3_ALERT_HANDSHAKE_FAILURE")
+CIFRAS_NAVEGADOR = ("ECDHE+AESGCM:ECDHE+CHACHA20:ECDHE+AES:AES128-GCM-SHA256:AES256-GCM-SHA384:"
+                    "AES128-SHA:AES256-SHA:!aNULL:!eNULL:!PSK:!SRP:!DSS:@SECLEVEL=1")
 
 
 def _ctx_legado():
     ctx = ssl.create_default_context()
     ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2      # como o Chrome: TLS 1.0/1.1 continuam recusados
+    try:
+        ctx.set_ciphers(CIFRAS_NAVEGADOR)
+    except ssl.SSLError:
+        pass
     return ctx
 
 
