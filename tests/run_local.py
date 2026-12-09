@@ -1002,6 +1002,34 @@ async def _ssl_motivo_e_legado():
             or chamadas[1].verify_mode != _ssl.CERT_REQUIRED:
         bad += 1; print("FALHOU: renegociação legada deve tocar na 2ª tentativa, com certificado verificado", r, chamadas)
 
+    # servidor que só aceita cifras RSA (como o Chrome ainda aceita): SSLV3_ALERT_HANDSHAKE_FAILURE repete UMA vez com
+    # as cifras de navegador, TLS 1.2+ e certificado verificado; se falhar de novo, continua fora do ar com o código
+    from monitor.checker import _ctx_legado
+    e_hs = _ssl.SSLError(1, "sslv3 alert handshake failure")
+    e_hs.reason = "SSLV3_ALERT_HANDSHAKE_FAILURE"
+    if not precisa_ssl_legado(e_hs):
+        bad += 1; print("FALHOU: handshake failure deve repetir com cifras de navegador")
+    cx = _ctx_legado()
+    nomes = {x["name"] for x in cx.get_ciphers()}
+    if "AES128-GCM-SHA256" not in nomes or cx.minimum_version < _ssl.TLSVersion.TLSv1_2 \
+            or any("PSK" in n for n in nomes) or cx.verify_mode != _ssl.CERT_REQUIRED:
+        bad += 1; print("FALHOU: contexto de navegador deve ter cifras RSA, TLS 1.2+, sem PSK e com certificado", nomes)
+    chamadas2 = []
+
+    class _CMhs(_CM):
+        async def __aenter__(self):
+            chamadas2.append(self.kw.get("ssl"))
+            raise aiohttp.ClientConnectorSSLError(
+                SimpleNamespace(host="rsa.exemplo.com.br", port=8443, ssl=True), e_hs)
+
+    class _SessHs:
+        def get(self, url, **kw):
+            return _CMhs(kw)
+    r = await Checker(_SessHs()).check("https://rsa.exemplo.com.br:8443/live")
+    print("handshake failure persistente:", r.reason, len(chamadas2))
+    if r.ok or len(chamadas2) != 2 or "SSLV3_ALERT_HANDSHAKE_FAILURE" not in r.reason:
+        bad += 1; print("FALHOU: handshake failure: só 2 tentativas e motivo com o código", r, chamadas2)
+
 asyncio.run(_ssl_motivo_e_legado())
 
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
