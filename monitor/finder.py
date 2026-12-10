@@ -159,6 +159,20 @@ def pontos_kshost(path: str):
     return list(dict.fromkeys([ponto, "/live", "/stream"]))
 
 
+def stmip_player(host, p):
+    """(servidor, porta) do player do painel StmIP; [] se não for. "01" também é escrito "1" (1.stmip.net)."""
+    srv = porta = None
+    mh = re.match(r"^(\d{1,2})\.stmip\.net$", host)
+    if mh and re.match(r"^/player\.php$", p.path or "", re.I):
+        srv, porta = mh.group(1), dict(parse_qsl(p.query or "")).get("porta", "")
+    mp = re.match(r"^/(\d{1,2})/(\d{4,5})/?$", p.path or "")
+    if host == "player.stmip.net" and mp:
+        srv, porta = mp.groups()
+    if not srv or not re.fullmatch(r"\d{4,5}", porta or ""):
+        return []
+    return [(s, porta) for s in dict.fromkeys((srv, str(int(srv))))]
+
+
 def variants(url: str, _interno=False):
     out = []
     try:
@@ -198,6 +212,13 @@ def variants(url: str, _interno=False):
         if origem and origem != url:
             out.append(origem)
             out += [v for v in variants(origem, _interno=True) if v != url]
+    # StmIP: página do player do painel colada no lugar do áudio (NN.stmip.net/player.php?porta=PORTA ou
+    # player.stmip.net/NN/PORTA). O áudio é a porta própria da rádio no MESMO servidor NN (o site da Rádio Liberdade
+    # toca 13.stmip.net:10936/; do player.php?porta=10936; a Rádio Sim, 08.stmip.net:7116 do player.stmip.net/08/7116).
+    if not _interno:
+        for srv, porta in stmip_player(host, p):
+            raiz = f"https://{srv}.stmip.net:{porta}"
+            out += [raiz + "/;", raiz + "/stream", raiz + "/live", raiz + "/;stream/1"]
     # painel com proxy por nome (…/proxy/NOME?mp=/live): o ponto de montagem do painel mudou (/live <-> /stream)
     mm = re.search(r"([?&]mp=)(/[^&]*)", url)
     if re.match(r"^/proxy/[^/]+/?$", p.path or "") and mm:

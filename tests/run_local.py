@@ -1032,4 +1032,90 @@ async def _ssl_motivo_e_legado():
 
 asyncio.run(_ssl_motivo_e_legado())
 
+
+# ----- regra nova (2026-12-10): servidor https sem o certificado intermediário ("unable to get local issuer
+# certificate"): como o Chrome, o robô baixa o intermediário do AIA e testa de novo, verificando até a raiz.
+async def _aia_intermediario():
+    global bad
+    import datetime as _dt
+    import ssl as _ssl
+    from cryptography import x509 as _x
+    from cryptography.hazmat.primitives import hashes as _h, serialization as _se
+    from cryptography.hazmat.primitives.asymmetric import ec as _ec
+    from cryptography.x509.oid import NameOID as _N, AuthorityInformationAccessOID as _A
+    from monitor.checker import Checker, aia_ca_issuers
+    import ipaddress as _ip
+    PA, PT = 8771, 8772
+    agora = _dt.datetime.now(_dt.timezone.utc)
+
+    def cert(cn, chave, emissor, chave_emissor, ca, aia=None, ip=False):
+        b = (_x.CertificateBuilder().subject_name(_x.Name([_x.NameAttribute(_N.COMMON_NAME, cn)]))
+             .issuer_name(emissor).public_key(chave.public_key()).serial_number(_x.random_serial_number())
+             .not_valid_before(agora - _dt.timedelta(days=1)).not_valid_after(agora + _dt.timedelta(days=2))
+             .add_extension(_x.BasicConstraints(ca=ca, path_length=None), critical=True)
+             .add_extension(_x.SubjectKeyIdentifier.from_public_key(chave.public_key()), False)
+             .add_extension(_x.AuthorityKeyIdentifier.from_issuer_public_key(chave_emissor.public_key()), False))
+        if ca:
+            b = b.add_extension(_x.KeyUsage(False, False, False, False, False, True, True, False, False), True)
+        if aia:
+            b = b.add_extension(_x.AuthorityInformationAccess(
+                [_x.AccessDescription(_A.CA_ISSUERS, _x.UniformResourceIdentifier(aia))]), critical=False)
+        if ip:
+            b = b.add_extension(_x.SubjectAlternativeName([_x.IPAddress(_ip.ip_address("127.0.0.1"))]), False)
+        return b.sign(chave_emissor, _h.SHA256())
+    kr, ki, kf = (_ec.generate_private_key(_ec.SECP256R1()) for _ in range(3))
+    nr = _x.Name([_x.NameAttribute(_N.COMMON_NAME, "Raiz Teste")])
+    raiz = cert("Raiz Teste", kr, nr, kr, True)
+    inter = cert("Intermediario Teste", ki, nr, kr, True, aia=f"http://127.0.0.1:{PA}/raiz.cer")
+    folha = cert("127.0.0.1", kf, inter.subject, ki, False, aia=f"http://127.0.0.1:{PA}/inter.cer", ip=True)
+    der = lambda c: c.public_bytes(_se.Encoding.DER)
+    if aia_ca_issuers(der(folha)) != [f"http://127.0.0.1:{PA}/inter.cer"] or aia_ca_issuers(der(raiz)):
+        bad += 1; print("FALHOU: leitura do AIA do certificado")
+    fc, fk, fr = (os.path.join(TMP, n) for n in ("folha.pem", "folha.key", "raiz.pem"))
+    open(fc, "wb").write(folha.public_bytes(_se.Encoding.PEM))           # SÓ a folha, sem o intermediário
+    open(fk, "wb").write(kf.private_bytes(_se.Encoding.PEM, _se.PrivateFormat.PKCS8, _se.NoEncryption()))
+    open(fr, "wb").write(raiz.public_bytes(_se.Encoding.PEM))
+    baixados = []
+
+    async def cer(req):
+        baixados.append(req.path)
+        return web.Response(body=der(inter if req.path == "/inter.cer" else raiz),
+                            content_type="application/pkix-cert")
+    app_a = web.Application(); app_a.router.add_get("/{n}", cer)
+    app_t = web.Application(); app_t.router.add_get("/live", audio)
+    ra, rt = web.AppRunner(app_a), web.AppRunner(app_t)
+    await ra.setup(); await rt.setup()
+    sctx = _ssl.create_default_context(_ssl.Purpose.CLIENT_AUTH); sctx.load_cert_chain(fc, fk)
+    await web.TCPSite(ra, "127.0.0.1", PA).start()
+    await web.TCPSite(rt, "127.0.0.1", PT, ssl_context=sctx).start()
+    url = f"https://127.0.0.1:{PT}/live"
+    try:
+        async with aiohttp.ClientSession() as s:
+            c = Checker(s)
+            c.ctx_base = lambda: _ssl.create_default_context(cafile=fr)      # a "raiz do sistema" do teste
+            r = await c.check(url)
+            print("cadeia sem intermediário (raiz confiável):", r.reason, baixados)
+            if not r.ok or "/inter.cer" not in baixados:
+                bad += 1; print("FALHOU: intermediário do AIA deve completar a cadeia", r, baixados)
+            baixados.clear()
+            c2 = Checker(s)                                                   # raiz NÃO confiável: segue fora
+            r2 = await c2.check(url)
+            print("cadeia sem intermediário (raiz desconhecida):", r2.reason, baixados)
+            if r2.ok or "certificado SSL inválido" not in r2.reason or baixados.count("/inter.cer") != 1:
+                bad += 1; print("FALHOU: raiz baixada/cadeia parcial não pode valer; uma tentativa só", r2, baixados)
+    finally:
+        await ra.cleanup(); await rt.cleanup()
+
+asyncio.run(_aia_intermediario())
+
+# ----- regra nova (2026-12-10): player do painel StmIP no lugar do áudio -> porta própria no MESMO servidor
+_v = finder.variants("https://13.stmip.net/player.php?porta=9498")
+_v2 = finder.variants("https://player.stmip.net/01/9256")
+print("StmIP player:", _v[:2], _v2[:3])
+if "https://13.stmip.net:9498/;" not in _v or "https://13.stmip.net:9498/stream" not in _v \
+        or "https://01.stmip.net:9256/;" not in _v2 or "https://1.stmip.net:9256/stream" not in _v2 \
+        or any("stmip" in u for u in finder.variants("https://13.stmip.net/player.php?porta=abc")) \
+        or any(":9498" in u and "13.stmip" not in u for u in _v):
+    bad += 1; print("FALHOU: player StmIP -> mesma porta no mesmo servidor", _v, _v2)
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")

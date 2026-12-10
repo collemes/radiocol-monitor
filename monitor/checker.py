@@ -37,6 +37,57 @@ def _ctx_legado():
     return ctx
 
 
+# Servidor https que manda só o próprio certificado, sem o intermediário da autoridade ("unable to get local issuer
+# certificate", código 20 do OpenSSL). Chrome, Edge e Safari buscam o intermediário que falta no endereço indicado
+# dentro do próprio certificado (extensão AIA, "caIssuers") e o áudio TOCA no site; o Firefox já traz esses
+# intermediários embutidos. O robô faz o mesmo que o navegador: baixa o(s) intermediário(s) do AIA (até 3 níveis)
+# e repete o teste UMA vez. A cadeia continua sendo verificada até uma raiz confiável do sistema: raiz baixada
+# (autoassinada) nunca é aceita e a cadeia parcial (o intermediário baixado como âncora) fica desligada.
+CERT_SEM_INTERMEDIARIO = 20
+AIA_MAX_NIVEIS = 3
+
+
+def aia_ca_issuers(der: bytes):
+    """Endereços http(s) do intermediário (AIA caIssuers) dentro de um certificado DER; [] se não houver."""
+    try:
+        from cryptography import x509
+        from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+        cert = x509.load_der_x509_certificate(der)
+        aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+    except Exception:
+        return []
+    return [d.access_location.value for d in aia
+            if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS
+            and str(d.access_location.value).lower().startswith(("http://", "https://"))]
+
+
+def certs_baixados(body: bytes):
+    """Certificados (DER) de um arquivo baixado do AIA: DER, PEM ou PKCS#7 (.p7c)."""
+    try:
+        from cryptography import x509
+        from cryptography.hazmat.primitives.serialization import Encoding, pkcs7
+    except Exception:
+        return []
+    for carrega in (lambda b: [x509.load_der_x509_certificate(b)],
+                    x509.load_pem_x509_certificates,
+                    pkcs7.load_der_pkcs7_certificates,
+                    pkcs7.load_pem_pkcs7_certificates):
+        try:
+            return [c.public_bytes(Encoding.DER) for c in carrega(body)]
+        except Exception:
+            continue
+    return []
+
+
+def autoassinado(der: bytes) -> bool:
+    try:
+        from cryptography import x509
+        c = x509.load_der_x509_certificate(der)
+        return c.issuer == c.subject
+    except Exception:
+        return True                  # na dúvida, não usa
+
+
 def ssl_motivo(err) -> str:
     """Código curto do erro TLS (WRONG_VERSION_NUMBER, UNEXPECTED_EOF_WHILE_READING…) para o relatório e para
     o diagnóstico do dia seguinte. Só letras maiúsculas, dígitos e "_" (nunca casa com "Reset"/"Disconnected",
@@ -159,19 +210,66 @@ class Checker:
         self.cache = {}
         self.ssl_legado = set()          # host:porta que só conecta sem renegociação segura (ver SSL_LEGADO_MOTIVOS)
         self._ctx_leg = None
+        self.ssl_aia = {}                # host:porta -> intermediários (PEM) baixados do AIA (ver CERT_SEM_INTERMEDIARIO)
+        self._ctx_aia = {}
+        self.ctx_base = ssl.create_default_context      # os testes trocam pela raiz de teste
 
     def _ssl(self, url):
-        """Contexto TLS para o endereço: o padrão (True) ou o legado, se o servidor já precisou dele."""
+        """Contexto TLS para o endereço: o padrão (True), o legado, se o servidor já precisou dele, e/ou com os
+        intermediários que o servidor deixou de mandar."""
         try:
             p = urlparse(url)
             chave = f"{p.hostname}:{p.port or 443}"
         except ValueError:
             return True
-        if p.scheme != "https" or chave not in self.ssl_legado:
+        aia = self.ssl_aia.get(chave)
+        if p.scheme != "https" or (chave not in self.ssl_legado and not aia):
             return True
+        if aia:
+            leg = chave in self.ssl_legado
+            if (chave, leg) not in self._ctx_aia:
+                ctx = _ctx_legado() if leg else self.ctx_base()
+                ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_PARTIAL_CHAIN", 0)   # vai até a raiz do sistema
+                ctx.load_verify_locations(cadata=aia)
+                self._ctx_aia[(chave, leg)] = ctx
+            return self._ctx_aia[(chave, leg)]
         if self._ctx_leg is None:
             self._ctx_leg = _ctx_legado()
         return self._ctx_leg
+
+    async def _intermediarios_aia(self, url):
+        """Busca, como o navegador, o(s) intermediário(s) que o servidor não mandou. PEM ou "" se não achar."""
+        p = urlparse(url)
+        host, porta = p.hostname, p.port or 443
+        ctx0 = ssl.create_default_context()
+        ctx0.check_hostname = False
+        ctx0.verify_mode = ssl.CERT_NONE            # só para LER o certificado; o teste de verdade verifica tudo
+        try:
+            _, w = await asyncio.wait_for(asyncio.open_connection(host, porta, ssl=ctx0, server_hostname=host),
+                                          config.CONNECT_TIMEOUT)
+            der = w.get_extra_info("ssl_object").getpeercert(binary_form=True)
+            w.close()
+        except Exception:
+            return ""
+        pems = []
+        for _ in range(AIA_MAX_NIVEIS):
+            urls = aia_ca_issuers(der or b"")
+            if not urls:
+                break
+            try:
+                async with self.s.get(urls[0], headers={"User-Agent": config.USER_AGENT}, allow_redirects=True,
+                                      timeout=aiohttp.ClientTimeout(total=config.READ_TIMEOUT + 5)) as r:
+                    if r.status >= 400:
+                        break
+                    body = await r.content.read(256 * 1024)
+            except Exception:
+                break
+            novos = [c for c in certs_baixados(body) if not autoassinado(c)]   # raiz baixada nunca vira confiável
+            if not novos:
+                break
+            pems += [ssl.DER_cert_to_PEM_cert(c) for c in novos]
+            der = novos[0]
+        return "".join(pems)
 
     async def check(self, url: str) -> Result:
         if not url:
@@ -224,6 +322,16 @@ class Checker:
                                   final, ct)
                 data = await asyncio.wait_for(_read_some(resp, 32 * 1024), config.READ_TIMEOUT)
         except aiohttp.ClientConnectorCertificateError as e:
+            ce = getattr(e, "certificate_error", None)
+            if getattr(ce, "verify_code", None) == CERT_SEM_INTERMEDIARIO:
+                p = urlparse(url)
+                chave = f"{p.hostname}:{p.port or 443}"
+                if chave not in self.ssl_aia:
+                    self.ssl_aia[chave] = ""                 # uma tentativa só por servidor
+                    pem = await self._intermediarios_aia(url)
+                    if pem:
+                        self.ssl_aia[chave] = pem
+                        return await self._check(url, depth)
             m = cert_motivo(e)
             return Result(False, "certificado SSL inválido" + (f" ({m})" if m else ""), url)
         except aiohttp.ClientConnectorError as e:
