@@ -82,6 +82,13 @@ def write_public(posts):
         shards[shard_of(p, config.SHARDS)][p] = e
     for i, sh in enumerate(shards):
         _dump(os.path.join(config.PUBLIC_DIR, "r", f"{i:02d}.json"), sh)
+    # IDs das rádios sem áudio (falha confirmada ou post sem endereço de áudio):
+    # o Dial usa a lista para o filtro "Só rádios no ar"
+    fora = sorted(pid for pid, r in posts.items()
+                  if r.get("path") and r.get("status") != "ignorado"
+                  and ((r.get("status") == "off" and r.get("fail_count", 0) >= 3)
+                       or r.get("status") == "sem_link"))
+    _dump(os.path.join(config.PUBLIC_DIR, "r", "down.json"), fora)
     nojekyll = os.path.join(config.PUBLIC_DIR, ".nojekyll")
     if not os.path.exists(nojekyll):
         open(nojekyll, "w").close()
