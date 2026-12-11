@@ -645,6 +645,31 @@ async def _kshost_porta():
     f.c = _Chk({"https://hts07.brascast.com:13492/live"})
     if await f.from_kshost_porta({"stream": "https://player-br.outro.com.br:13492/live"}):
         bad += 1; print("FALHOU: só o proxy player-ssl.kshost")
+    # regra nova (2026-12-11): frentes SSL por porta da HD Rádios (ssl -> svNN) e StreamProArte (ssl -> stmN)
+    f.c = _Chk({"https://sv12.hdradios.net:7040/stream"})
+    r = await f.from_kshost_porta({"stream": "https://ssl.hdradios.net:7040/"})
+    if not r or r["url"] != "https://sv12.hdradios.net:7040/stream" or "HD Rádios" not in r["source"]:
+        bad += 1; print("FALHOU ssl.hdradios -> svNN.hdradios com a mesma porta", r)
+    f.c = _Chk({"https://stm2.streamproarte.com.br:7374/stream"})
+    r = await f.from_kshost_porta({"stream": "https://ssl.streamproarte.com.br:7374/stream"})
+    if not r or r["url"] != "https://stm2.streamproarte.com.br:7374/stream":
+        bad += 1; print("FALHOU ssl.streamproarte -> stmN com a mesma porta", r)
+    # dois servidores na mesma porta: dúvida, não troca
+    f.c = _Chk({"https://sv12.hdradios.net:7040/stream", "https://sv14.hdradios.net:7040/live"})
+    if await f.from_kshost_porta({"stream": "https://ssl.hdradios.net:7040/"}):
+        bad += 1; print("FALHOU: hdradios com dois servidores tocando na mesma porta não pode trocar")
+    # ponto com nome próprio, sem porta própria ou outro host: não entra
+    f.c = _Chk({"https://sv12.hdradios.net:7040/radiox", "https://sv12.hdradios.net:7040/stream"})
+    for u in ("https://ssl.hdradios.net:7040/radiox", "https://ssl.hdradios.net/stream",
+              "https://sv12.hdradios.net:7040/live", "https://player.hdradios.net/proxy/7040/stream"):
+        if await f.from_kshost_porta({"stream": u}) or finder.frente_ssl(u):
+            bad += 1; print("FALHOU: frente SSL só com ssl.hdradios:PORTA e ponto genérico", u)
+    # quem só esgota o tempo (bloqueio fora do Brasil) também tenta a frente SSL (servidor é outro host)
+    f.c = _Chk({"https://sv13.hdradios.net:7596/stream"})
+    r = await f.from_variants({"stream": "https://ssl.hdradios.net:7596/;", "_so_outro_host": True,
+                               "_need_https": True})
+    if not r or r["url"] != "https://sv13.hdradios.net:7596/stream":
+        bad += 1; print("FALHOU: bloqueio por tempo esgotado deve testar a frente SSL", r)
 
 asyncio.run(_kshost_porta())
 

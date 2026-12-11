@@ -16,7 +16,7 @@ from .extract import (mesmo_blog, nome_da_radio, nome_exibicao, parece_stream, f
                       extract_location, extract_streams, norm, parece_video, stream_score)
 from .extras import check_old_urls, contact_pairs, contatos_da_emissora, register_old_url, scan_site_whatsapp
 from . import radioscombr, tudoradio
-from .finder import Finder, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok, variacoes_em_outro_servidor
+from .finder import Finder, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok, variacoes_em_outro_servidor, frente_ssl
 from .notify import build_report, send_email, write_public
 
 BRT = timezone(timedelta(hours=-3))
@@ -1252,7 +1252,8 @@ async def main():
                   # servidor que só esgota o tempo: as variações no mesmo servidor também esgotariam (fica na
                   # semanal) — mas a migração para OUTRO servidor (StreamTheWorld numerado -> redirecionador, CDN
                   # novo do provedor) é testada todo dia, só nesses outros servidores
-                  and not (so_tempo_esgotado(r) and not variacoes_em_outro_servidor(r["stream"]))]
+                  and not (so_tempo_esgotado(r) and not variacoes_em_outro_servidor(r["stream"])
+                           and not frente_ssl(r["stream"]))]
 
         async def so_variacoes(rec):
             # endereço https não vira http (o player do site bloquearia o áudio — "conteúdo misto")
