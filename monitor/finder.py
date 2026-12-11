@@ -134,7 +134,7 @@ def audio_ok(url: str, res) -> bool:
     if not res.ok:
         return False
     if SHOUT_HTTPS_RE.match(url):
-        return (res.content_type or "").split(";")[0].strip().lower() in AUDIO_CT_SHOUT
+        return (getattr(res, "content_type", "") or "").split(";")[0].strip().lower() in AUDIO_CT_SHOUT
     return True
 
 
@@ -157,6 +157,43 @@ def pontos_kshost(path: str):
     if ponto.lower() not in PONTOS_GENERICOS:
         ponto = "/live"
     return list(dict.fromkeys([ponto, "/live", "/stream"]))
+
+
+# Frente SSL "por porta": um só nome https (ssl.provedor:PORTA) que repassa cada PORTA a UM servidor do provedor —
+# então a porta é única no provedor. Quando a frente cai (ou só esgota o tempo para o robô, fora do Brasil), a MESMA
+# porta no servidor de verdade é o mesmo stream. O servidor não aparece no endereço: testa todos e só aplica se UM
+# só tocar. Confirmado nos posts: hdradios ssl:7506->sv12, ssl:7706->sv13, ssl:7246->sv11; streamproarte
+# ssl:7090->stm1, ssl:7050->stm2 (nenhuma porta aparece em dois svNN/stmN nos posts e diretórios).
+FRENTES_SSL = (
+    # (host da frente, servidores, pontos a testar a partir do caminho do post, nome para o relatório)
+    ("player-ssl.kshost.com.br", tuple(f"{s}.brascast.com" for s in BRASCAST_SERVIDORES), "kshost",
+     "KSHost -> Brascast"),
+    ("ssl.hdradios.net", tuple(f"sv{n}.hdradios.net" for n in range(1, 21)), "generico", "HD Rádios: ssl -> svNN"),
+    ("ssl.streamproarte.com.br", tuple(f"stm{n}.streamproarte.com.br" for n in range(1, 5)), "generico",
+     "StreamProArte: ssl -> stmN"),
+)
+
+
+def frente_ssl(url: str):
+    """(servidores, porta, pontos, nome) quando o endereço é uma frente SSL por porta com ponto genérico; senão None.
+    Ponto com nome próprio (/radiox) não entra: só a porta identifica a rádio com certeza."""
+    try:
+        p = urlsplit(url or "")
+        porta = p.port
+    except ValueError:
+        return None
+    host = (p.hostname or "").lower()
+    fr = next((f for f in FRENTES_SSL if f[0] == host), None)
+    if not fr or porta in (None, 80, 443):
+        return None
+    servidores, modo, nome = fr[1], fr[2], fr[3]
+    if modo == "kshost":
+        return servidores, porta, pontos_kshost(p.path), nome
+    cam = p.path or "/"
+    if cam.lower() not in PONTOS_GENERICOS | {"/", ""} and not PONTO_COMPOSTO_RE.match(cam):
+        return None
+    proprio = cam if cam.lower() in PONTOS_GENERICOS else None
+    return servidores, porta, list(dict.fromkeys([x for x in (proprio, "/stream", "/;", "/live") if x])), nome
 
 
 def stmip_player(host, p):
@@ -520,11 +557,12 @@ class Finder:
                 if SHOUT_HTTPS_RE.match(u):
                     src = "Shoutcast em https (mesmo servidor e porta)"
                 return {"url": u, "source": src, "confidence": "high", "score": 1.0}
-        if so_outro:
-            return None
+        # frente SSL por porta: o servidor de verdade é OUTRO host, então vale também para quem só esgota o tempo
         achado = await self.from_kshost_porta(rec)
         if achado:
             return achado
+        if so_outro:
+            return None
         achado = await self.from_catalogo_provedor(rec)
         if achado:
             return achado
@@ -575,30 +613,26 @@ class Finder:
         return None
 
     async def from_kshost_porta(self, rec):
-        """player-ssl.kshost.com.br:PORTA (proxy sem DNS) -> htsNN.brascast.com:PORTA. O proxy escolhia o servidor
-        só pela porta, então a porta é única no grupo; o servidor htsNN não aparece no endereço. Testa htsNN de
-        01 a 12 na MESMA porta e só aplica se UM só tocar (dois tocando = dúvida, não troca)."""
-        url = rec.get("stream") or ""
-        try:
-            p = urlsplit(url)
-            porta = p.port
-        except ValueError:
+        """Frente SSL por porta (FRENTES_SSL: player-ssl.kshost -> htsNN.brascast, ssl.hdradios -> svNN,
+        ssl.streamproarte -> stmN) -> a MESMA porta no servidor de verdade. A frente escolhia o servidor só pela
+        porta, então a porta é única no provedor; o servidor não aparece no endereço. Testa todos na MESMA porta e
+        só aplica se UM só tocar (dois tocando = dúvida, não troca)."""
+        fr = frente_ssl(rec.get("stream") or "")
+        if not fr:
             return None
-        if (p.hostname or "").lower() not in KSHOST_PROXY or porta in (None, 80, 443):
-            return None
-        pontos = pontos_kshost(p.path)
+        servidores, porta, pontos, nome = fr
 
         async def testa(srv):
             for ponto in pontos:
-                u = f"https://{srv}.brascast.com:{porta}{ponto}"
-                if (await self.c.check(u)).ok:
+                u = f"https://{srv}:{porta}{ponto}"
+                if audio_ok(u, await self.c.check(u)):
                     return u
             return None
 
-        tocaram = [u for u in await asyncio.gather(*(testa(s) for s in BRASCAST_SERVIDORES)) if u]
+        tocaram = [u for u in await asyncio.gather(*(testa(s) for s in servidores)) if u]
         if len(tocaram) != 1:
             return None
-        return {"url": tocaram[0], "source": "mesma porta da rádio no servidor novo do provedor (KSHost -> Brascast)",
+        return {"url": tocaram[0], "source": f"mesma porta da rádio no servidor do provedor ({nome})",
                 "confidence": "high", "score": 0.95}
 
     @staticmethod
