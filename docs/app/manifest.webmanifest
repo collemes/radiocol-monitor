@@ -1,0 +1,26 @@
+{
+  "id": "https://www.radiocol.com.br/p/dial-radiocol-brasil.html",
+  "name": "Dial Radiocol Brasil",
+  "short_name": "Radiocol",
+  "description": "Gire o dial e ouça rádios de todo o Brasil ao vivo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "https://www.radiocol.com.br/p/dial-radiocol-brasil.html",
+  "scope": "https://www.radiocol.com.br/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1736",
+  "theme_color": "#3154c2",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "https://collemes.github.io/radiocol-monitor/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://collemes.github.io/radiocol-monitor/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://collemes.github.io/radiocol-monitor/app/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "https://collemes.github.io/radiocol-monitor/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Gire o dial", "url": "https://www.radiocol.com.br/p/dial-radiocol-brasil.html", "icons": [{ "src": "https://collemes.github.io/radiocol-monitor/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Página inicial", "url": "https://www.radiocol.com.br/", "icons": [{ "src": "https://collemes.github.io/radiocol-monitor/app/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "prefer_related_applications": false
+}
