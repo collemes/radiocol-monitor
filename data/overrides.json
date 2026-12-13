@@ -2,5 +2,7 @@
   "_como_usar": "Chave = caminho do post. Use 'stream' para fixar um endereço manualmente ou 'ignore': true para parar de monitorar (ex.: rádio que encerrou). Apague o exemplo abaixo.",
   "_exemplo:/2023/05/radio-exemplo-fm.html": {"stream": "https://exemplo.com/stream", "note": "corrigido à mão em 16/11"},
   "https://www.radiocol.com.br/2020/04/cadastrar-sua-radio-diretorios-site-radios-online.html": {"ignore": true, "note": "página do formulário"},
-  "https://www.radiocol.com.br/2020/02/ouvir-radio-nacional-am-980-de-brasilia-df-ao-vivo.html": {"stream": "https://radionacionalbrasilia-stream.ebc.com.br/index.m3u8"}
+  "https://www.radiocol.com.br/2020/02/ouvir-radio-nacional-am-980-de-brasilia-df-ao-vivo.html": {"stream": "https://radionacionalbrasilia-stream.ebc.com.br/index.m3u8"},
+  "/2021/01/ouvir-radio-cbn-asa-branca-fm-899-de-caruaru-pe-ao-vivo-online.html": {"whatsapp": "5581982448990", "note": "WhatsApp do post confirmado no site oficial; o robô tinha pego outro número (13/12/2026)"},
+  "/2013/10/ouvir-radio-amorim-fm-1029-de-sombrio.html": {"whatsapp": "554835330178", "note": "WhatsApp do post é o geral do site oficial; o robô tinha pego o de um anunciante (13/12/2026)"}
 }
