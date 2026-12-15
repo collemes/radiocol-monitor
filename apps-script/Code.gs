@@ -49,7 +49,8 @@ var CAMPOS = {
 var ROTULOS = {
   emissora: 'Tipo de emissora', frequencia: 'Frequência', genero: 'Gênero', cidade: 'Cidade', uf: 'UF',
   link_logo: 'Logotipo', descricao: 'Sobre a rádio', site: 'Site', redes_sociais: 'Redes sociais',
-  comercial: 'Comercial', endereco: 'Endereço', origem: 'Enviado de'
+  comercial: 'Comercial', endereco: 'Endereço', origem: 'Enviado de',
+  cnpj_outorga: 'CNPJ / outorga (contestação Anatel)', anatel: 'Verificação Anatel', alerta_webradio: 'ALERTA webradio'
 };
 
 // Para campos com outros nomes: reconhece pelo nome (name="...") — sem acento, minúsculo.
@@ -91,6 +92,27 @@ function mapear_(params) {
   return out;
 }
 
+// ---------------------------------------------------------------- Plano Básico (Anatel)
+// Base: PAGES_BASE + 'r/anatel.json'  ->  {"v":"AAAA-MM-DD","d":{"SP":{"campinas":[[FM em décimos de MHz],[AM em kHz]]}}}
+function anatelBase_() {
+  try {
+    var resp = UrlFetchApp.fetch(CONFIG.PAGES_BASE + 'r/anatel.json', { muteHttpExceptions: true });
+    if (resp.getResponseCode() === 200) return JSON.parse(resp.getContentText());
+  } catch (e) {}
+  return null;
+}
+function anatelNrm_(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function anatel_(emis, uf, cidade, freq) {
+  var db = anatelBase_();
+  if (!db || !db.d) return 'sem_base';
+  var n = parseFloat(String(freq || '').replace(',', '.').match(/\d+(\.\d+)?/) || 0);
+  var v = emis === 'FM' ? (n >= 760 ? Math.round(n) : Math.round(n * 10)) : (n <= 2 ? Math.round(n * 1000) : Math.round(n));
+  var u = db.d[String(uf || '')], e = u && (u[anatelNrm_(cidade)] || (uf === 'DF' ? u['brasilia'] : null));
+  if (!e || !v) return 'nao_encontrada';
+  var lst = emis === 'FM' ? e[0] : e[1];
+  return lst && lst.indexOf(v) >= 0 ? 'ok' : 'nao_encontrada';
+}
+
 function tipoNormal_(t) {
   var n = norm_(t);
   if (/cadastr|nova/.test(n)) return 'Cadastrar nova rádio';
@@ -114,6 +136,20 @@ function doPost(e) {
     if (d.email && !limite_(d.email)) return json_({ ok: false, erro: 'Muitas solicitações. Tente mais tarde.' });
 
     d.tipo = tipoNormal_(d.tipo || (d.pagina ? 'atualizar' : 'cadastrar'));
+
+    // Plano Básico da Anatel: novo cadastro FM/AM precisa constar na base (ou ser contestado com CNPJ/outorga)
+    if (d.tipo === 'Cadastrar nova rádio') {
+      var emis = String(params.emissora || '');
+      if (emis === 'FM' || emis === 'AM') {
+        var st = anatel_(emis, params.uf, params.cidade, params.frequencia);
+        var contestou = String(params.cnpj_outorga || '').replace(/\W/g, '').length >= 5;
+        if (st === 'nao_encontrada' && !contestou)
+          return json_({ ok: false, erro: 'A frequência informada não foi encontrada no Plano Básico de Radiodifusão da Anatel para esta localidade.' });
+        if (st === 'nao_encontrada') d.outros['ALERTA Anatel'] = 'Frequência NÃO consta no Plano Básico; solicitante contesta (rádio nova?). Conferir no Spectrum: https://sistemas.anatel.gov.br/se/public/view/b/srd.php';
+        else if (st === 'sem_base') d.outros['Anatel'] = 'Base do Plano Básico indisponível: conferir no Spectrum.';
+        else d.outros['Anatel'] = 'Frequência confirmada no Plano Básico.';
+      }
+    }
     d.protocolo = 'R-' + Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'yyyyMMdd') + '-' +
                   Math.floor(1000 + Math.random() * 9000);
     d.recebido = new Date();
