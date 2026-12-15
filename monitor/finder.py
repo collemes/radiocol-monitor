@@ -148,6 +148,8 @@ PROVEDOR_CATALOGOS = (
     (re.compile(r"^audio\d{1,2}\.cmaudioevideo\.com$"),
      tuple(f"https://azura{n}.cmaudioevideo.com" for n in range(1, 7))),
 )
+# erro de quem não responde (firewall que ignora/recusa/derruba o acesso de fora do Brasil), não "endereço errado"
+SEM_RESPOSTA_RE = re.compile(r"tempo esgotado|Refused|Reset|Disconnected")
 BRASCAST_SERVIDORES = [f"hts{n:02d}" for n in range(1, 13)]
 
 
@@ -935,15 +937,26 @@ class Finder:
                     return achado
                 # o player do site usa um servidor que não responde ao robô (fora do Brasil): aceita o endereço
                 # que o PRÓPRIO site toca, se for um só (em rede: o da praça do post). Ouvintes confirmam depois.
+                # Também anota se o player do site AINDA usa o MESMO servidor do endereço atual e ele não responde
+                # ao robô: é sinal de bloqueio estrangeiro, não de rádio fora do ar (o run.py decide; ouvintes no
+                # Brasil confirmam). "" = o site foi lido e não usa mais esse servidor (desfaz a anotação antiga).
                 bloq = []
+                h_atual = (urlparse(rec.get("stream") or "").hostname or "").lower()
+                mesmo = False
                 for u, c in pares[:10]:
-                    if u == rec.get("stream") or (rec.get("_need_https") and not u.startswith("https")):
-                        continue
                     if rede and self._pontos_praca(rec, u, c) < 3:
                         continue
+                    no_mesmo = bool(h_atual) and (urlparse(u).hostname or "").lower() == h_atual
+                    pula = u == rec.get("stream") or (rec.get("_need_https") and not u.startswith("https"))
+                    if pula and not no_mesmo:
+                        continue
                     r = await self.c.check(u)
-                    if not r.ok and re.search(r"tempo esgotado|Refused|Reset|Disconnected", r.reason or ""):
+                    sem_resposta = not r.ok and bool(SEM_RESPOSTA_RE.search(r.reason or ""))
+                    if no_mesmo and sem_resposta:
+                        mesmo = True
+                    if not pula and sem_resposta:
                         bloq.append(u)
+                rec["_site_mesmo_servidor"] = (rec.get("stream") or "") if mesmo else ""
                 if len(set(bloq)) == 1:
                     return {"url": bloq[0], "source": f"player do site {dominio} (não testável daqui) [navegador]",
                             "confidence": "high", "score": 0.8, "nao_testavel": True}
