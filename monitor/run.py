@@ -16,7 +16,7 @@ from .extract import (mesmo_blog, nome_da_radio, nome_exibicao, parece_stream, f
                       extract_location, extract_streams, norm, parece_video, stream_score)
 from .extras import check_old_urls, contact_pairs, contatos_da_emissora, register_old_url, scan_site_whatsapp
 from . import radioscombr, tudoradio
-from .finder import Finder, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok, variacoes_em_outro_servidor, frente_ssl
+from .finder import Finder, SEM_RESPOSTA_RE, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok, variacoes_em_outro_servidor, frente_ssl
 from .notify import build_report, send_email, write_public
 
 BRT = timezone(timedelta(hours=-3))
@@ -263,6 +263,44 @@ QUEDA_PASSAGEIRA_RE = re.compile(r"HTTP (?:404|408|429|5\d\d)\b|sem conexão|tem
                                  r"poucos dados|playlist sem item válido|responde página HTML", re.I)
 
 
+SITE_CONFIRMA_DIAS = 14
+
+
+def site_confirma_servidor(rec, hoje=None):
+    """O player do site oficial da emissora (lido pelo navegador do robô há até SITE_CONFIRMA_DIAS dias) ainda
+    usa o MESMO servidor do endereço atual, que não respondia ao robô. Vale só para o endereço anotado."""
+    m = rec.get("site_confirma") or {}
+    if not m.get("url") or m.get("url") != rec.get("stream"):
+        return False
+    try:
+        return (date.fromisoformat(hoje or today()) - date.fromisoformat(m.get("data") or "")).days <= SITE_CONFIRMA_DIAS
+    except ValueError:
+        return False
+
+
+def registra_site_mesmo_servidor(rec, hoje, host_ok):
+    """Depois da busca no site: anota (ou desfaz) "o site ainda toca neste servidor" e, se a rádio caiu nesta
+    execução só por falta de resposta e nenhuma outra rádio do servidor tocou para o robô, vira "bloqueio" em vez
+    de "fora do ar". Ouvintes no Brasil continuam decidindo (falha avisada por eles nunca vira bloqueio).
+    Não troca o link (vale também para link editado à mão). Devolve True se mudou para bloqueio."""
+    v = rec.pop("_site_mesmo_servidor", None)
+    if v is None:
+        return False                      # o navegador não leu o site nesta execução: mantém o que havia
+    if not v:
+        rec.pop("site_confirma", None)    # o site não usa mais esse servidor (ou ele respondeu)
+        return False
+    rec["site_confirma"] = {"url": v, "data": hoje}
+    r = rec.get("reason") or ""
+    h = urlparse(v).hostname or ""
+    if rec.get("status") != "off" or rec.get("stream") != v or host_ok.get(h) or "ouvintes no Brasil" in r \
+            or not SEM_RESPOSTA_RE.search(r):
+        return False
+    rec.update(status="bloqueio", fail_count=0,
+               reason=f"o site da emissora ainda toca neste servidor, que não responde ao robô (fora do Brasil) — {r}")
+    rec.pop("alerted", None)
+    return True
+
+
 def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n):
     """O robô (fora do Brasil) não alcança o servidor, mas isso não prova que a rádio caiu?
     host_ok/host_n: quantas rádios do mesmo servidor tocaram / foram testadas nesta execução."""
@@ -270,6 +308,8 @@ def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n):
     r = reason or ""
     if r in ("HTTP 401", "HTTP 403"):
         return True    # servidor recusa o robô (fora do Brasil / sem navegador); quem decide são os ouvintes
+    if not host_ok.get(h) and site_confirma_servidor(rec) and SEM_RESPOSTA_RE.search(r):
+        return True    # o site da emissora ainda toca neste servidor (anotado na última leitura do site)
     if host_ok.get(h) or rec.get("last_ok"):
         return False
     if "tempo esgotado" in r or "Reset" in r or "Disconnected" in r:
@@ -1240,8 +1280,13 @@ async def main():
                     rec["suggestion"]["pendente"] = today()   # só faltou conferir no Radiocol: amanhã de novo
 
         await asyncio.gather(*(fix(r) for r in search))
+        n_site_bloq = 0
         for r in search:
             r.pop("_conferir_depois", None)
+            n_site_bloq += registra_site_mesmo_servidor(r, today(), host_ok)
+        if n_site_bloq:
+            log(f"{n_site_bloq} rádios: o site da emissora ainda toca no mesmo servidor, que não responde ao robô "
+                f"-> não testáveis daqui (bloqueio), não fora do ar")
 
         # 4b) variações do MESMO endereço, todo dia, para todos os fora do ar / não testáveis que ficaram fora da
         # busca completa (que é semanal). É barato (só testes de endereço) e faz as regras novas de variants()
@@ -1310,6 +1355,8 @@ async def main():
     # 7) saídas -------------------------------------------------------------------
     state["updated"] = now()
     state["site"] = config.SITE_URL
+    for rec in posts_state.values():
+        rec.pop("_site_mesmo_servidor", None)     # anotação só da execução (busca https etc.)
     save(state_path, state)
     write_public(posts_state)
     report = build_report(posts_state, events, today(), state.get("old_urls", {}))

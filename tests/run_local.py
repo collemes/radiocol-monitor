@@ -1143,4 +1143,85 @@ if "https://13.stmip.net:9498/;" not in _v or "https://13.stmip.net:9498/stream"
         or any(":9498" in u and "13.stmip" not in u for u in _v):
     bad += 1; print("FALHOU: player StmIP -> mesma porta no mesmo servidor", _v, _v2)
 
+# ----- regra nova (2026-12-15): o site da emissora ainda toca no MESMO servidor, que não responde ao robô
+#       (ex.: live.ojc.com.br, das rádios do grupo Jaime Câmara) -> bloqueio, não fora do ar; nunca troca o link
+_st = "https://live.ojc.com.br/e9cd_3/myStream/playlist"
+_rs = {"stream": _st, "status": "off", "reason": "tempo esgotado", "fail_count": 1, "last_ok": "2026-12-13",
+       "source": "manual", "_site_mesmo_servidor": _st}
+_ok1 = _run.registra_site_mesmo_servidor(_rs, "2026-12-15", {})
+if not _ok1 or _rs["status"] != "bloqueio" or _rs["stream"] != _st or _rs["fail_count"] != 0 \
+        or _rs.get("site_confirma") != {"url": _st, "data": "2026-12-15"} or "_site_mesmo_servidor" in _rs:
+    bad += 1; print("FALHOU: site toca no mesmo servidor -> bloqueio", _rs)
+# dia seguinte: o teste esgota o tempo de novo -> já classifica como bloqueio (mesmo com last_ok)
+if not _pb(_rs, "tempo esgotado", {}, {}) or not _run.site_confirma_servidor(_rs, "2026-12-20"):
+    bad += 1; print("FALHOU: anotação do site deve manter o bloqueio")
+_casos_s = [
+    _pb(_rs, "tempo esgotado", {"live.ojc.com.br": 1}, {}),        # outra rádio do servidor tocou: caiu de verdade
+    _pb(_rs, "HTTP 404", {}, {}),                                   # endereço errado não é bloqueio
+    _pb(dict(_rs, stream=_st + ".m3u8"), "tempo esgotado", {}, {}), # anotação é de outro endereço
+    _run.site_confirma_servidor(_rs, "2027-01-10"),                 # anotação vencida
+]
+if any(_casos_s):
+    bad += 1; print("FALHOU: limites da anotação do site", _casos_s)
+_casos_r = []
+for _extra, _ho in ((dict(reason="HTTP 404"), {}), (dict(reason="não tocou para ouvintes no Brasil (último erro 14/12)"), {}),
+                    ({}, {"live.ojc.com.br": 2}), (dict(stream=_st + "x"), {})):
+    _r2 = dict({"stream": _st, "status": "off", "reason": "tempo esgotado", "_site_mesmo_servidor": _st}, **_extra)
+    _casos_r.append(_run.registra_site_mesmo_servidor(_r2, "2026-12-15", _ho) or _r2["status"] != "off")
+if any(_casos_r):
+    bad += 1; print("FALHOU: só falta de resposta, sem ouvintes contra e sem rádio do servidor tocando", _casos_r)
+# o site foi lido e não usa mais esse servidor: desfaz a anotação; sem leitura do site: mantém
+_r3 = dict(_rs, _site_mesmo_servidor="")
+_run.registra_site_mesmo_servidor(_r3, "2026-12-16", {})
+_r4 = dict(_rs)
+_r4.pop("_site_mesmo_servidor", None)
+_run.registra_site_mesmo_servidor(_r4, "2026-12-16", {})
+if "site_confirma" in _r3 or _r4.get("site_confirma", {}).get("data") != "2026-12-15":
+    bad += 1; print("FALHOU: anotação do site desfeita/mantida", _r3, _r4)
+
+
+class _Res:
+    def __init__(self, ok, reason):
+        self.ok, self.reason = ok, reason
+
+
+class _ChkSR:
+    async def check(self, u):
+        return _Res(False, "tempo esgotado" if "ojc" in u else "HTTP 404")
+
+
+class _NavSR:
+    def __init__(self, urls):
+        self.urls = urls
+
+    async def capturar(self, site, cidade=None):
+        return [(u, "", False) for u in self.urls]
+
+
+async def _site_mesmo_servidor():
+    global bad
+    f = finder.Finder.__new__(finder.Finder)
+    f.c, f.rede = _ChkSR(), set()
+
+    async def _vazio(*a, **k):
+        return []
+    f._site_candidates = _vazio
+    f._lista_servidor = _vazio
+    base = {"stream": _st, "sites": ["https://www.cbngoiania.com.br/"], "title": "CBN Goiânia 97,1", "loc": ["Goiânia", "go"],
+            "url": "https://www.radiocol.com.br/x.html"}
+    for urls, esperado in (([_st], _st), (["https://outro.com.br/x.mp3"], ""),
+                           (["https://live.ojc.com.br/e9cd_3/myStream/playlist.m3u8"], _st)):
+        f.nav = _NavSR(urls)
+        rec = dict(base)
+        try:
+            achado = await f.from_official_site(rec)
+        except Exception as ex:
+            bad += 1; print("FALHOU from_official_site (mesmo servidor):", repr(ex)); return
+        if rec.get("_site_mesmo_servidor") != esperado:
+            bad += 1; print("FALHOU anotação do site no finder", urls, rec.get("_site_mesmo_servidor"), achado)
+        if urls == [_st] and achado:
+            bad += 1; print("FALHOU: o mesmo endereço não pode virar 'achado'", achado)
+
+asyncio.run(_site_mesmo_servidor())
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
