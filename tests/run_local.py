@@ -1180,6 +1180,41 @@ if "site_confirma" in _r3 or _r4.get("site_confirma", {}).get("data") != "2026-1
     bad += 1; print("FALHOU: anotação do site desfeita/mantida", _r3, _r4)
 
 
+# ----- regra nova (2026-12-16): servidor que o site de 2+ rádios ainda usa e que não responde a NENHUMA rádio para
+#       o robô (ex.: live.virtualcast.com.br, 23 rádios caíram juntas) -> as outras rádios dele que caíram junto
+#       viram bloqueio; quem já estava fora do ar antes continua fora do ar; nunca troca o link
+_vh = "live.virtualcast.com.br"
+_vc = lambda m, **k: dict({"stream": f"https://{_vh}/{m}", "status": "bloqueio",
+                           "site_confirma": {"url": f"https://{_vh}/{m}", "data": "2026-12-16"}}, **k)
+_hs = _run.hosts_confirmados_pelo_site([_vc("a"), _vc("b"), _vc("c", stream="https://outro.com.br/c")], "2026-12-16")
+_hs1 = _run.hosts_confirmados_pelo_site([_vc("a"), _vc("c", stream="https://outro.com.br/c")], "2026-12-16")
+_hsv = _run.hosts_confirmados_pelo_site([_vc("a"), _vc("b")], "2027-02-01")        # anotações vencidas
+if _hs != {_vh} or _hs1 or _hsv:
+    bad += 1; print("FALHOU: servidores confirmados pelo site de 2+ rádios", _hs, _hs1, _hsv)
+_novo = lambda **k: dict({"stream": f"https://{_vh}/massatubarao", "status": "off", "reason": "tempo esgotado",
+                          "fail_count": 1, "last_ok": "2026-12-15", "editado_em": "2026-11-26"}, **k)
+_rb = _novo()
+if not _run.bloqueio_pelo_servidor(_rb, {}, _hs, "2026-12-16") or _rb["status"] != "bloqueio" \
+        or _rb["stream"] != f"https://{_vh}/massatubarao" or _rb["fail_count"] != 0:
+    bad += 1; print("FALHOU: rádio que caiu junto com o servidor -> bloqueio", _rb)
+_casos_h = [
+    _run.bloqueio_pelo_servidor(_novo(), {_vh: 1}, _hs, "2026-12-16"),                 # outra rádio do servidor tocou
+    _run.bloqueio_pelo_servidor(_novo(reason="HTTP 404"), {}, _hs, "2026-12-16"),       # endereço errado
+    _run.bloqueio_pelo_servidor(_novo(fail_count=4, last_ok="2026-12-14"), {}, _hs, "2026-12-16"),  # já estava fora
+    _run.bloqueio_pelo_servidor(_novo(last_ok=None), {}, _hs, "2026-12-16"),            # nunca tocou para o robô
+    _run.bloqueio_pelo_servidor(_novo(reason="não tocou para ouvintes no Brasil (último erro 16/12)"), {}, _hs, "2026-12-16"),
+    _run.bloqueio_pelo_servidor(_novo(), {}, _hs1, "2026-12-16"),                       # só 1 site confirma
+    _run.bloqueio_pelo_servidor(_novo(stream="https://outro.com.br/x"), {}, _hs, "2026-12-16"),
+]
+if any(_casos_h):
+    bad += 1; print("FALHOU: limites do bloqueio pelo servidor", _casos_h)
+# dia seguinte: já está como bloqueio (ou caiu ontem junto) -> continua bloqueio; quem já estava fora continua fora
+_pbh = lambda rec, ho=None: _pb(rec, "tempo esgotado", ho or {}, {}, _hs, "2026-12-17")
+if not _pbh(dict(_rb)) or not _pbh(_novo()) or _pbh(_novo(fail_count=4, last_ok="2026-12-13")) \
+        or _pbh(dict(_rb), {_vh: 3}) or _pb(dict(_rb), "HTTP 404", {}, {}, _hs, "2026-12-17"):
+    bad += 1; print("FALHOU: bloqueio pelo servidor nos dias seguintes")
+
+
 class _Res:
     def __init__(self, ok, reason):
         self.ok, self.reason = ok, reason
