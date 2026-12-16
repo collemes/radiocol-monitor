@@ -301,15 +301,66 @@ def registra_site_mesmo_servidor(rec, hoje, host_ok):
     return True
 
 
-def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n):
+# quantas rádios DIFERENTES precisam ter o site oficial ainda tocando no servidor para valer para o servidor todo
+SITE_HOST_MIN = 2
+
+
+def hosts_confirmados_pelo_site(posts, hoje=None):
+    """Servidores em que o site oficial de pelo menos SITE_HOST_MIN rádios diferentes ainda toca (anotação
+    site_confirma válida). Se um servidor assim não responde a NENHUMA rádio para o robô, é o servidor que recusa o
+    robô (fora do Brasil), não N rádios que caíram ao mesmo tempo. Ex.: live.virtualcast.com.br em 16/12/2026."""
+    cont = {}
+    for r in posts:
+        if site_confirma_servidor(r, hoje):
+            h = urlparse(r.get("stream") or "").hostname or ""
+            if h:
+                cont[h] = cont.get(h, 0) + 1
+    return {h for h, n in cont.items() if n >= SITE_HOST_MIN}
+
+
+def caiu_junto_com_servidor(rec, hoje=None):
+    """A rádio não estava fora do ar antes de o servidor parar de responder: está ok/bloqueio, ou caiu há pouco
+    (até 2 falhas seguidas e tocou para o robô há até 2 dias). Rádio que já estava fora do ar continua fora do ar."""
+    if rec.get("status") != "off":
+        return True
+    try:
+        dias = (date.fromisoformat(hoje or today()) - date.fromisoformat(rec.get("last_ok") or "")).days
+    except ValueError:
+        return False
+    return rec.get("fail_count", 0) <= 2 and dias <= 2
+
+
+def bloqueio_pelo_servidor(rec, host_ok, hosts_site, hoje=None):
+    """Rádio que caiu nesta execução só por falta de resposta, num servidor confirmado pelo site de outras rádios
+    (hosts_confirmados_pelo_site) que não tocou para nenhuma rádio: vira "bloqueio". Falha avisada por ouvintes no
+    Brasil nunca entra; rádio que já estava fora do ar antes (caiu_junto_com_servidor) também não. Não troca o
+    link. Devolve True se mudou."""
+    r = rec.get("reason") or ""
+    h = urlparse(rec.get("stream") or "").hostname or ""
+    if rec.get("status") != "off" or not caiu_junto_com_servidor(rec, hoje) or not h or h not in hosts_site or host_ok.get(h) \
+            or "ouvintes no Brasil" in r or not SEM_RESPOSTA_RE.search(r):
+        return False
+    rec.update(status="bloqueio", fail_count=0,
+               reason=f"o site de outras rádios deste servidor ainda toca nele, e ele não responde a nenhuma "
+                      f"para o robô (fora do Brasil) — {r}")
+    rec.pop("alerted", None)
+    return True
+
+
+def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozenset(), hoje=None):
     """O robô (fora do Brasil) não alcança o servidor, mas isso não prova que a rádio caiu?
-    host_ok/host_n: quantas rádios do mesmo servidor tocaram / foram testadas nesta execução."""
+    host_ok/host_n: quantas rádios do mesmo servidor tocaram / foram testadas nesta execução.
+    hosts_site: servidores em que o site oficial de várias rádios ainda toca (hosts_confirmados_pelo_site)."""
     h = urlparse(rec.get("stream") or "").hostname or ""
     r = reason or ""
     if r in ("HTTP 401", "HTTP 403"):
         return True    # servidor recusa o robô (fora do Brasil / sem navegador); quem decide são os ouvintes
     if not host_ok.get(h) and site_confirma_servidor(rec) and SEM_RESPOSTA_RE.search(r):
         return True    # o site da emissora ainda toca neste servidor (anotado na última leitura do site)
+    if not host_ok.get(h) and h in hosts_site and SEM_RESPOSTA_RE.search(r) \
+            and caiu_junto_com_servidor(rec, hoje):
+        return True    # o site de outras rádios deste servidor ainda toca nele, e ele não responde a nenhuma
+                       # (rádio que já estava fora do ar antes continua fora do ar)
     if host_ok.get(h) or rec.get("last_ok"):
         return False
     if "tempo esgotado" in r or "Reset" in r or "Disconnected" in r:
@@ -945,8 +996,10 @@ async def main():
             host_n[h] = host_n.get(h, 0) + 1
             host_ok[h] = host_ok.get(h, 0) + (1 if res.ok else 0)
 
+        hosts_site = hosts_confirmados_pelo_site(posts_state.values(), today())
+
         def parece_bloqueio(rec, res):
-            return parece_bloqueio_estrangeiro(rec, res.reason, host_ok, host_n)
+            return parece_bloqueio_estrangeiro(rec, res.reason, host_ok, host_n, hosts_site, today())
 
         tocou = await ler_tocou(session)
         if tocou:
@@ -1287,6 +1340,14 @@ async def main():
         if n_site_bloq:
             log(f"{n_site_bloq} rádios: o site da emissora ainda toca no mesmo servidor, que não responde ao robô "
                 f"-> não testáveis daqui (bloqueio), não fora do ar")
+        # com as leituras de site desta execução: servidor confirmado pelo site de várias rádios e que não tocou
+        # para nenhuma -> as outras rádios dele que caíram nesta execução só por falta de resposta também são bloqueio
+        hosts_site = hosts_confirmados_pelo_site(posts_state.values(), today())
+        n_host_bloq = sum(bloqueio_pelo_servidor(r, host_ok, hosts_site, today())
+                          for r in to_check if r.get("last_check") == today())
+        if n_host_bloq:
+            log(f"{n_host_bloq} rádios em servidores que o site de outras rádios ainda usa e que não respondem a "
+                f"nenhuma para o robô -> bloqueio, não fora do ar ({', '.join(sorted(hosts_site))})")
 
         # 4b) variações do MESMO endereço, todo dia, para todos os fora do ar / não testáveis que ficaram fora da
         # busca completa (que é semanal). É barato (só testes de endereço) e faz as regras novas de variants()
