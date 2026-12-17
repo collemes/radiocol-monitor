@@ -392,6 +392,11 @@ def variants(url: str, _interno=False):
     mcbn = re.match(r"^/cbn/([a-z]{3})\.m3u8$", p.path or "", re.I)
     if host == "stream.cbnamazonia.com" and mcbn:
         out.append(f"https://stream2.cbnamazonia.com.br/cbn-{mcbn.group(1).lower()}")
+    # Rádio Senado: o HLS antigo www12.senado.leg.br/radiosenado/…/playlist.m3u8 saiu do ar; o site da Rádio Senado
+    # (www12.senado.leg.br/radio, link "ao vivo") toca radioaovivo.senado.leg.br/fm.mp3. É a mesma programação
+    # nacional que o endereço antigo já levava para todas as praças (o post não tinha sinal local próprio).
+    if host in ("www12.senado.leg.br", "www.senado.leg.br") and re.match(r"^/radiosenado/", p.path or "", re.I):
+        out += ["https://radioaovivo.senado.leg.br/fm.mp3", "http://radioaovivo.senado.leg.br/fm.mp3"]
     # AzuraCast antigo /radio/PORTA/ponto -> com extensão
     if re.match(r"^/radio/\d+/[^/.]+$", path):
         out += [base + ".mp3", base + ".aac"]
@@ -940,6 +945,13 @@ class Finder:
                 # Também anota se o player do site AINDA usa o MESMO servidor do endereço atual e ele não responde
                 # ao robô: é sinal de bloqueio estrangeiro, não de rádio fora do ar (o run.py decide; ouvintes no
                 # Brasil confirmam). "" = o site foi lido e não usa mais esse servidor (desfaz a anotação antiga).
+                # Site com players de VÁRIOS servidores (4+ hosts diferentes, no HTML ou no navegador) é página de
+                # rede com outras praças, mesmo que o domínio não seja usado por 3+ posts: só vale o endereço que
+                # tiver a cidade/frequência do post. Ex.: clube.fm (Clube FM de dezenas de cidades) entregava o
+                # player de Ourinhos/SP para a Clube FM Buritis/MG. Os catálogos dos servidores não contam (são um
+                # só host com as emissoras de outros clientes).
+                hosts_site = {_host(u) for u, _ in await self._site_candidates(site)} | {_host(u) for u, _, _ in capt}
+                rede = rede or len(hosts_site - {""}) > 3
                 bloq = []
                 h_atual = (urlparse(rec.get("stream") or "").hostname or "").lower()
                 mesmo = False

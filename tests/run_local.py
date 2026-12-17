@@ -1259,4 +1259,50 @@ async def _site_mesmo_servidor():
 
 asyncio.run(_site_mesmo_servidor())
 
+
+async def _site_rede_varios_servidores():
+    """Player 'não testável' num site com players de vários servidores (rede com outras praças): só aplica se for da
+    praça do post. Ex.: clube.fm entregava o player de Ourinhos/SP (stm1.pousadavirtual) para a Clube FM Buritis/MG."""
+    global bad
+    f = finder.Finder.__new__(finder.Finder)
+    f.c, f.rede = _ChkSR(), set()
+    rede_cands = [("https://clubefm1.brasilstream.com.br/hls/clubefm1/index.m3u8", "clube fm brasil"),
+                  ("https://radio.saopaulo01.com.br:10866/live", "clubefmaltamira"),
+                  ("https://stma1.svrstream.com.br:8484/stream", "clubefmbarretos"),
+                  ("https://s41.maxcast.com.br:9126/live", ""),
+                  ("https://live.ojc.com.br/ourinhos/stream", "clubefmourinhos")]
+    unico = [("https://live.ojc.com.br/clubeburitis/stream", "")]
+
+    async def _vazio(*a, **k):
+        return []
+    f._lista_servidor = _vazio
+    rec0 = {"stream": "https://cast.youngtech.radio.br/radio/8970/radio", "sites": ["https://clube.fm/"],
+            "title": "Rádio Clube FM 91,9 de Buritis MG", "loc": ["Buritis", "mg"], "reason": "HTTP 404",
+            "url": "https://www.radiocol.com.br/y.html"}
+    for cands, nav, espera in ((rede_cands, ["https://live.ojc.com.br/ourinhos/stream"], None),
+                               (rede_cands, ["https://live.ojc.com.br/buritis919/stream"],   # praça do post: vale
+                                "https://live.ojc.com.br/buritis919/stream"),
+                               (unico, ["https://live.ojc.com.br/clubeburitis/stream"],
+                                "https://live.ojc.com.br/clubeburitis/stream")):
+        async def _cands(site, _c=cands):
+            return list(_c)
+        f._site_candidates = _cands
+        f.nav = _NavSR(nav)
+        try:
+            achado = await f.from_official_site(dict(rec0))
+        except Exception as ex:
+            bad += 1; print("FALHOU from_official_site (rede com vários servidores):", repr(ex)); return
+        if (achado or {}).get("url") != espera:
+            bad += 1; print("FALHOU site de rede com vários servidores: player de outra praça não pode entrar", nav, achado)
+
+asyncio.run(_site_rede_varios_servidores())
+
+# Rádio Senado: HLS antigo (radiosenado/…/playlist.m3u8) -> radioaovivo.senado.leg.br/fm.mp3 (link "ao vivo" do site)
+v = finder.variants("https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8")
+if not v or v[0] != "https://radioaovivo.senado.leg.br/fm.mp3":
+    bad += 1; print("FALHOU Rádio Senado HLS antigo -> radioaovivo.senado.leg.br/fm.mp3", v)
+if any("radioaovivo.senado" in x for x in finder.variants("https://www12.senado.leg.br/noticias/audios/x.mp3")
+       + finder.variants("https://outro.com.br/radiosenado/fmaac/playlist.m3u8")):
+    bad += 1; print("FALHOU: só o endereço antigo da Rádio Senado vira radioaovivo.senado.leg.br")
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
