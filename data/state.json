@@ -158205,6 +158205,13 @@
      "note": "rádio fora do ar: emissora nova na mesma frequência",
      "source": "sucessora: tudoradio: Maravilha FM (Governador Valadares/MG, 106.5 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
      "to": "https://stm19.srvstm.com:7080/stream"
+    },
+    {
+     "date": "2026-12-18",
+     "from": "https://stm19.srvstm.com:7080/stream",
+     "note": "correção manual: a JP News continua nos 106,5 em Governador Valadares (dial do TudoRádio em 18/12/2026); a Maravilha FM é a 89,5 de Caratinga. Áudio provisório da JP News BH no post",
+     "source": "post",
+     "to": "https://play.wisestream.io/jpnewsbh"
     }
    ],
    "http_only": false,
@@ -158224,23 +158231,14 @@
    ],
    "path": "/2026/12/ouvir-radio-jovem-pan-news-fm-106-5-de-governador-valadares-mg.html",
    "post_candidates": [],
+   "post_stream": "https://play.wisestream.io/jpnewsbh",
    "post_updated": "2026-12-17T15:33:07.988-03:00",
    "reason": "ok",
    "site_tried": "2026-12-17",
    "sites": [],
-   "source": "sucessora: tudoradio: Maravilha FM (Governador Valadares/MG, 106.5 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
+   "source": "post",
    "status": "ok",
-   "stream": "https://stm19.srvstm.com:7080/stream",
-   "sucessora": {
-    "antigo": "Rádio Jovem Pan News FM 106,5",
-    "em": "2026-12-17",
-    "fonte": "tudoradio: Maravilha FM (Governador Valadares/MG, 106.5 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
-    "motivo": "rádio fora do ar",
-    "nome": "Maravilha FM 106,5",
-    "pagina": "https://tudoradio.com/player/radio/2207",
-    "site": "https://maravilhanews.com.br/",
-    "url": "https://stm19.srvstm.com:7080/stream"
-   },
+   "stream": "https://play.wisestream.io/jpnewsbh",
    "title": "Ouvir a Rádio Jovem Pan News FM 106,5 de Governador Valadares MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-jovem-pan-news-fm-106-5-de-governador-valadares-mg.html"
   },
