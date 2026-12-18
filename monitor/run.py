@@ -318,26 +318,47 @@ def hosts_confirmados_pelo_site(posts, hoje=None):
     return {h for h, n in cont.items() if n >= SITE_HOST_MIN}
 
 
-def caiu_junto_com_servidor(rec, hoje=None):
+def ultimo_ok_dos_servidores(posts, hosts_site, hoje=None):
+    """Para cada servidor de hosts_site: o último dia em que ele tocou para o robô, visto pelas rádios que o site
+    oficial confirma (anotação site_confirma válida) — é o dia em que o servidor passou a recusar o robô."""
+    ult = {}
+    for r in posts:
+        h = urlparse(r.get("stream") or "").hostname or ""
+        lo = r.get("last_ok") or ""
+        if h in hosts_site and lo and site_confirma_servidor(r, hoje) and lo > ult.get(h, ""):
+            ult[h] = lo
+    return ult
+
+
+def caiu_junto_com_servidor(rec, hoje=None, ultimo_ok_servidor=None):
     """A rádio não estava fora do ar antes de o servidor parar de responder: está ok/bloqueio, ou caiu há pouco
-    (até 2 falhas seguidas e tocou para o robô há até 2 dias). Rádio que já estava fora do ar continua fora do ar."""
+    (até 2 falhas seguidas e tocou para o robô há até 2 dias), ou tocou para o robô até a véspera do último dia em
+    que o servidor tocou para o robô (ultimo_ok_servidor, de ultimo_ok_dos_servidores) — caiu no mesmo dia que as
+    rádios que o site confirma, mesmo que isso já tenha mais de 2 dias. Rádio que já estava fora do ar antes
+    continua fora do ar."""
     if rec.get("status") != "off":
         return True
+    lo = rec.get("last_ok") or ""
     try:
-        dias = (date.fromisoformat(hoje or today()) - date.fromisoformat(rec.get("last_ok") or "")).days
+        dias = (date.fromisoformat(hoje or today()) - date.fromisoformat(lo)).days
     except ValueError:
         return False
-    return rec.get("fail_count", 0) <= 2 and dias <= 2
+    if rec.get("fail_count", 0) <= 2 and dias <= 2:
+        return True
+    try:
+        return (date.fromisoformat(ultimo_ok_servidor or "") - date.fromisoformat(lo)).days <= 1
+    except ValueError:
+        return False
 
 
-def bloqueio_pelo_servidor(rec, host_ok, hosts_site, hoje=None):
+def bloqueio_pelo_servidor(rec, host_ok, hosts_site, hoje=None, ult_srv=None):
     """Rádio que caiu nesta execução só por falta de resposta, num servidor confirmado pelo site de outras rádios
     (hosts_confirmados_pelo_site) que não tocou para nenhuma rádio: vira "bloqueio". Falha avisada por ouvintes no
     Brasil nunca entra; rádio que já estava fora do ar antes (caiu_junto_com_servidor) também não. Não troca o
     link. Devolve True se mudou."""
     r = rec.get("reason") or ""
     h = urlparse(rec.get("stream") or "").hostname or ""
-    if rec.get("status") != "off" or not caiu_junto_com_servidor(rec, hoje) or not h or h not in hosts_site or host_ok.get(h) \
+    if rec.get("status") != "off" or not caiu_junto_com_servidor(rec, hoje, (ult_srv or {}).get(h)) or not h or h not in hosts_site or host_ok.get(h) \
             or "ouvintes no Brasil" in r or not SEM_RESPOSTA_RE.search(r):
         return False
     rec.update(status="bloqueio", fail_count=0,
@@ -347,7 +368,7 @@ def bloqueio_pelo_servidor(rec, host_ok, hosts_site, hoje=None):
     return True
 
 
-def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozenset(), hoje=None):
+def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozenset(), hoje=None, ult_srv=None):
     """O robô (fora do Brasil) não alcança o servidor, mas isso não prova que a rádio caiu?
     host_ok/host_n: quantas rádios do mesmo servidor tocaram / foram testadas nesta execução.
     hosts_site: servidores em que o site oficial de várias rádios ainda toca (hosts_confirmados_pelo_site)."""
@@ -358,7 +379,7 @@ def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozens
     if not host_ok.get(h) and site_confirma_servidor(rec) and SEM_RESPOSTA_RE.search(r):
         return True    # o site da emissora ainda toca neste servidor (anotado na última leitura do site)
     if not host_ok.get(h) and h in hosts_site and SEM_RESPOSTA_RE.search(r) \
-            and caiu_junto_com_servidor(rec, hoje):
+            and caiu_junto_com_servidor(rec, hoje, (ult_srv or {}).get(h)):
         return True    # o site de outras rádios deste servidor ainda toca nele, e ele não responde a nenhuma
                        # (rádio que já estava fora do ar antes continua fora do ar)
     if host_ok.get(h) or rec.get("last_ok"):
@@ -997,9 +1018,10 @@ async def main():
             host_ok[h] = host_ok.get(h, 0) + (1 if res.ok else 0)
 
         hosts_site = hosts_confirmados_pelo_site(posts_state.values(), today())
+        ult_srv = ultimo_ok_dos_servidores(posts_state.values(), hosts_site, today())
 
         def parece_bloqueio(rec, res):
-            return parece_bloqueio_estrangeiro(rec, res.reason, host_ok, host_n, hosts_site, today())
+            return parece_bloqueio_estrangeiro(rec, res.reason, host_ok, host_n, hosts_site, today(), ult_srv)
 
         tocou = await ler_tocou(session)
         if tocou:
@@ -1343,7 +1365,8 @@ async def main():
         # com as leituras de site desta execução: servidor confirmado pelo site de várias rádios e que não tocou
         # para nenhuma -> as outras rádios dele que caíram nesta execução só por falta de resposta também são bloqueio
         hosts_site = hosts_confirmados_pelo_site(posts_state.values(), today())
-        n_host_bloq = sum(bloqueio_pelo_servidor(r, host_ok, hosts_site, today())
+        ult_srv = ultimo_ok_dos_servidores(posts_state.values(), hosts_site, today())
+        n_host_bloq = sum(bloqueio_pelo_servidor(r, host_ok, hosts_site, today(), ult_srv)
                           for r in to_check if r.get("last_check") == today())
         if n_host_bloq:
             log(f"{n_host_bloq} rádios em servidores que o site de outras rádios ainda usa e que não respondem a "
