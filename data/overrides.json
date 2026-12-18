@@ -4,5 +4,8 @@
   "https://www.radiocol.com.br/2020/04/cadastrar-sua-radio-diretorios-site-radios-online.html": {"ignore": true, "note": "página do formulário"},
   "https://www.radiocol.com.br/2020/02/ouvir-radio-nacional-am-980-de-brasilia-df-ao-vivo.html": {"stream": "https://radionacionalbrasilia-stream.ebc.com.br/index.m3u8"},
   "/2021/01/ouvir-radio-cbn-asa-branca-fm-899-de-caruaru-pe-ao-vivo-online.html": {"whatsapp": "5581982448990", "note": "WhatsApp do post confirmado no site oficial; o robô tinha pego outro número (13/12/2026)"},
-  "/2013/10/ouvir-radio-amorim-fm-1029-de-sombrio.html": {"whatsapp": "554835330178", "note": "WhatsApp do post é o geral do site oficial; o robô tinha pego o de um anunciante (13/12/2026)"}
+  "/2013/10/ouvir-radio-amorim-fm-1029-de-sombrio.html": {"whatsapp": "554835330178", "note": "WhatsApp do post é o geral do site oficial; o robô tinha pego o de um anunciante (13/12/2026)"},
+  "/2026/12/ouvir-radio-pop-rock-fm-107-1-de-porto-alegre-rs.html": {"stream": "https://radio.poprock.tech/poprock.mp3", "note": "Pop Rock voltou aos 107,1; não trocar pela Mix FM (18/12/2026)"},
+  "/2026/12/ouvir-radio-jovem-pan-news-fm-106-5-de-governador-valadares-mg.html": {"stream": "https://play.wisestream.io/jpnewsbh", "note": "áudio da rede JP News BH até sair o local; não é a Maravilha FM (18/12/2026)"},
+  "/2026/12/ouvir-radio-top-mais-fm-91-7-de-foz-do-iguacu-pr.html": {"ignore": true, "note": "TOP+ substituiu a Viola FM nos 91,7; sem áudio próprio ainda. Tirar daqui quando tiver stream (18/12/2026)"}
 }

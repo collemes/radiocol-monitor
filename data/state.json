@@ -31607,6 +31607,13 @@
      "note": "rádio com outro nome: emissora nova na mesma frequência",
      "source": "sucessora: tudoradio: Rádio Mix FM (Porto Alegre/RS, 107.1 FM) — cidade, UF e frequência conferem",
      "to": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_POAAAC.aac"
+    },
+    {
+     "date": "2026-12-18",
+     "from": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_POAAAC.aac",
+     "note": "correção manual: a Pop Rock voltou aos 107,1 em Porto Alegre (TudoRádio em 18/12/2026); a Mix FM não está mais nessa frequência",
+     "source": "correção manual",
+     "to": "https://radio.poprock.tech/poprock.mp3"
     }
    ],
    "http_only": false,
@@ -31635,19 +31642,9 @@
    "sites": [
     "https://poprock.tech/"
    ],
-   "source": "sucessora: tudoradio: Rádio Mix FM (Porto Alegre/RS, 107.1 FM) — cidade, UF e frequência conferem",
+   "source": "manual",
    "status": "ok",
-   "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_POAAAC.aac",
-   "sucessora": {
-    "antigo": "Rádio Pop Rock FM 107,1",
-    "em": "2026-12-16",
-    "fonte": "tudoradio: Rádio Mix FM (Porto Alegre/RS, 107.1 FM) — cidade, UF e frequência conferem",
-    "motivo": "rádio com outro nome",
-    "nome": "Rádio Mix FM 107,1",
-    "pagina": "https://tudoradio.com/player/radio/1058",
-    "telefone": "5132154680",
-    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_POAAAC.aac"
-   },
+   "stream": "https://radio.poprock.tech/poprock.mp3",
    "title": "Ouvir a Rádio Pop Rock FM 107,1 de Porto Alegre RS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-pop-rock-fm-107-1-de-porto-alegre-rs.html"
   },
@@ -69626,6 +69623,13 @@
      "note": "rádio fora do ar: emissora nova na mesma frequência",
      "source": "sucessora: tudoradio: Magic FM (Maringá/PR, 90.9 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
      "to": "https://stm04.virtualcast.com.br:8038/magicparanavai"
+    },
+    {
+     "date": "2026-12-18",
+     "from": "https://stm04.virtualcast.com.br:8038/magicparanavai",
+     "note": "correção manual: a Magic FM deu lugar à Summit FM nos 90,9 em Maringá (TudoRádio em 18/12/2026)",
+     "source": "correção manual",
+     "to": "https://live.virtualcast.com.br/summitmaringa"
     }
    ],
    "http_only": false,
@@ -69655,18 +69659,18 @@
    "sites": [
     "https://www.radiomaisfmpr.com.br/"
    ],
-   "source": "sucessora: tudoradio: Magic FM (Maringá/PR, 90.9 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
+   "source": "sucessora: tudoradio: Summit FM (Maringá/PR, 90.9 FM) — cidade, UF e frequência conferem",
    "status": "ok",
-   "stream": "https://stm04.virtualcast.com.br:8038/magicparanavai",
+   "stream": "https://live.virtualcast.com.br/summitmaringa",
    "sucessora": {
     "antigo": "Rádio Mais FM 90,9",
-    "em": "2026-12-09",
-    "fonte": "tudoradio: Magic FM (Maringá/PR, 90.9 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
+    "em": "2026-12-18",
+    "fonte": "tudoradio: Summit FM (Maringá/PR, 90.9 FM) — cidade, UF e frequência conferem",
     "motivo": "rádio fora do ar",
-    "nome": "Magic FM 90,9",
+    "nome": "Summit FM 90,9",
     "pagina": "https://tudoradio.com/player/radio/3626",
-    "site": "https://magicfm.com.br/",
-    "url": "https://stm04.virtualcast.com.br:8038/magicparanavai"
+    "site": "https://summitfm.com.br/",
+    "url": "https://live.virtualcast.com.br/summitmaringa"
    },
    "title": "Ouvir a Rádio Mais FM 90,9 de Maringá PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/09/ouvir-radio-mais-fm-909-de-maringa-pr-ao-vivo-e-online.html",
@@ -89983,6 +89987,13 @@
      "note": "rádio fora do ar: emissora nova na mesma frequência",
      "source": "sucessora: tudoradio: Viola FM (Foz do Iguaçu/PR, 91.7 FM) — cidade, UF e frequência conferem",
      "to": "https://ice-br.fabricahost.com.br/play/radioviolafoz"
+    },
+    {
+     "date": "2026-12-18",
+     "from": "https://ice-br.fabricahost.com.br/play/radioviolafoz",
+     "note": "correção manual: a TOP+ FM é a emissora nova dos 91,7 em Foz do Iguaçu (substituiu a Viola FM); ainda sem áudio próprio",
+     "source": "correção manual",
+     "to": null
     }
    ],
    "http_only": false,
@@ -90004,18 +90015,9 @@
    "reason": "ok",
    "site_tried": "2026-12-17",
    "sites": [],
-   "source": "sucessora: tudoradio: Viola FM (Foz do Iguaçu/PR, 91.7 FM) — cidade, UF e frequência conferem",
+   "source": "post",
    "status": "ok",
-   "stream": "https://ice-br.fabricahost.com.br/play/radioviolafoz",
-   "sucessora": {
-    "antigo": "Rádio TOP+ FM 91,7",
-    "em": "2026-12-17",
-    "fonte": "tudoradio: Viola FM (Foz do Iguaçu/PR, 91.7 FM) — cidade, UF e frequência conferem",
-    "motivo": "rádio fora do ar",
-    "nome": "Viola FM 91,7",
-    "pagina": "https://tudoradio.com/player/radio/1709",
-    "url": "https://ice-br.fabricahost.com.br/play/radioviolafoz"
-   },
+   "stream": null,
    "title": "Ouvir a Rádio TOP+ FM 91,7 de Foz do Iguaçu PR",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-top-mais-fm-91-7-de-foz-do-iguacu-pr.html"
   },
@@ -97088,6 +97090,7 @@
     "antigo": "Rádio UFT FM 96,9",
     "em": "2026-11-28",
     "fonte": "tudoradio: UFTFM (Palmas/TO, 96.9 FM) — cidade, UF e frequência conferem",
+    "mesma": true,
     "motivo": "rádio fora do ar",
     "nome": "UFTFM FM 96,9",
     "pagina": "https://tudoradio.com/player/radio/4921",
@@ -158236,7 +158239,7 @@
    "reason": "ok",
    "site_tried": "2026-12-17",
    "sites": [],
-   "source": "post",
+   "source": "manual",
    "status": "ok",
    "stream": "https://play.wisestream.io/jpnewsbh",
    "title": "Ouvir a Rádio Jovem Pan News FM 106,5 de Governador Valadares MG",
