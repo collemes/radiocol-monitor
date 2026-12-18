@@ -1214,6 +1214,37 @@ if not _pbh(dict(_rb)) or not _pbh(_novo()) or _pbh(_novo(fail_count=4, last_ok=
         or _pbh(dict(_rb), {_vh: 3}) or _pb(dict(_rb), "HTTP 404", {}, {}, _hs, "2026-12-17"):
     bad += 1; print("FALHOU: bloqueio pelo servidor nos dias seguintes")
 
+# ----- regra nova (2026-12-18): rádio do servidor que caiu NO MESMO DIA em que o servidor parou de tocar para o robô
+#       (último dia ok igual ao das rádios que o site confirma), mesmo com 10 falhas seguidas -> bloqueio
+#       (ex.: live.ojc.com.br, 6 rádios com último ok em 13/12; 2 confirmadas pelo site e 1 por ouvintes no Brasil)
+_oj = "live.ojc.com.br"
+_ojc = lambda m, **k: dict({"stream": f"https://{_oj}/{m}/myStream.m3u8", "status": "bloqueio", "last_ok": "2026-12-13",
+                            "site_confirma": {"url": f"https://{_oj}/{m}/myStream.m3u8", "data": "2026-12-17"}}, **k)
+_ojs = [_ojc("e9cd_3"), _ojc("e9cd_8")]
+_hso = _run.hosts_confirmados_pelo_site(_ojs, "2026-12-18")
+_ult = _run.ultimo_ok_dos_servidores(_ojs + [_ojc("x", site_confirma=None, last_ok="2026-12-17")], _hso, "2026-12-18")
+if _hso != {_oj} or _ult != {_oj: "2026-12-13"}:
+    bad += 1; print("FALHOU: último dia em que o servidor tocou para o robô", _hso, _ult)
+_ojoff = lambda **k: dict({"stream": f"https://{_oj}/e9cd_6/myStream.m3u8", "status": "off", "reason": "tempo esgotado",
+                           "fail_count": 10, "last_ok": "2026-12-13", "editado_em": "2026-11-01"}, **k)
+_ro = _ojoff()
+if not _run.bloqueio_pelo_servidor(_ro, {}, _hso, "2026-12-18", _ult) or _ro["status"] != "bloqueio" \
+        or _ro["stream"] != f"https://{_oj}/e9cd_6/myStream.m3u8" \
+        or not _pb(_ojoff(), "tempo esgotado", {}, {}, _hso, "2026-12-18", _ult):
+    bad += 1; print("FALHOU: rádio que caiu no mesmo dia que o servidor -> bloqueio", _ro)
+_casos_o = [
+    _run.bloqueio_pelo_servidor(_ojoff(last_ok="2026-12-05"), {}, _hso, "2026-12-18", _ult),   # já estava fora antes
+    _run.bloqueio_pelo_servidor(_ojoff(last_ok=None), {}, _hso, "2026-12-18", _ult),           # nunca tocou
+    _run.bloqueio_pelo_servidor(_ojoff(), {}, _hso, "2026-12-18"),                              # sem o dia do servidor
+    _run.bloqueio_pelo_servidor(_ojoff(reason="HTTP 404"), {}, _hso, "2026-12-18", _ult),      # endereço errado
+    _run.bloqueio_pelo_servidor(_ojoff(), {_oj: 1}, _hso, "2026-12-18", _ult),                 # outra rádio tocou
+    _run.bloqueio_pelo_servidor(_ojoff(reason="não tocou para ouvintes no Brasil (último erro 17/12)"), {}, _hso,
+                                "2026-12-18", _ult),
+    _pb(_ojoff(last_ok="2026-12-05"), "tempo esgotado", {}, {}, _hso, "2026-12-18", _ult),
+]
+if any(_casos_o):
+    bad += 1; print("FALHOU: limites do bloqueio de quem caiu no mesmo dia que o servidor", _casos_o)
+
 
 class _Res:
     def __init__(self, ok, reason):
