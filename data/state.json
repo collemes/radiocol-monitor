@@ -141340,7 +141340,7 @@
     "Maceió",
     "Popular"
    ],
-   "last_check": "2026-12-18",
+   "last_check": "2026-12-19",
    "last_ok": "2026-12-18",
    "loc": [
     "Maceió",
@@ -141362,9 +141362,9 @@
    "sites": [
     "https://francesfm.com.br/"
    ],
-   "source": "tudoradio: Francês FM (Maceió/AL, 99.1 FM) — cidade, UF e frequência conferem",
+   "source": "manual",
    "status": "ok",
-   "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/FRANCESFM_MACAAC.aac",
+   "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/FRANCESFM_CATAAC.aac",
    "title": "Ouvir a Rádio Francês FM 99,1 de Maceió AL Ao vivo e Online",
    "url": "https://www.radiocol.com.br/2018/03/ouvir-radio-frances-fm-991-de-maceio-al.html",
    "wa_post_visto": "5582998333239",
