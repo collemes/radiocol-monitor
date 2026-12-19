@@ -575,6 +575,32 @@ async def _azuracast_porta():
         bad += 1; print("FALHOU AzuraCast: porta de outra emissora não pode ser usada")
 
 asyncio.run(_azuracast_porta())
+
+
+# ----- regra nova (2026-12-19): AzuraCast /listen/APELIDO/ponto com 404 -> ponto atual da MESMA emissora (apelido)
+async def _azuracast_apelido():
+    global bad
+    f = finder.Finder.__new__(finder.Finder)
+    base = "https://station.azr.com.br"
+    f._listas = {base: [(base + "/listen/radio_campinas_sp/radio.mp3", "campinas"),
+                        (base + "/listen/radio_campinas_sp/radio.aac", "campinas"),
+                        (base + "/listen/radio_sorocaba_sp/radio.mp3", "sorocaba")]}
+    f.c = _Chk({base + "/listen/radio_campinas_sp/radio.mp3", base + "/listen/radio_sorocaba_sp/radio.mp3"})
+    r = await f.from_mesma_conta({"stream": base + "/listen/radio_campinas_sp/campinassp", "reason": "HTTP 404"})
+    if not r or r["url"] != base + "/listen/radio_campinas_sp/radio.mp3" or r["confidence"] != "high":
+        bad += 1; print("FALHOU AzuraCast: ponto novo da mesma emissora (apelido)", r)
+    if F._conta(base + "/listen/radio_campinas_sp/x") != ("station.azr.com.br", "listen", "radio_campinas_sp"):
+        bad += 1; print("FALHOU chave da conta AzuraCast /listen/")
+    # emissora removida do servidor: nunca troca pela de outra cidade do mesmo servidor
+    if await f.from_mesma_conta({"stream": base + "/listen/radio_jundiai_sp/jundiai", "reason": "HTTP 404"}):
+        bad += 1; print("FALHOU AzuraCast: apelido de outra emissora não pode ser usado")
+    # apelido que só começa igual (radio_campinas_sp2) não é a mesma emissora
+    f._listas = {base: [(base + "/listen/radio_campinas_sp2/radio.mp3", "x")]}
+    f.c = _Chk({base + "/listen/radio_campinas_sp2/radio.mp3"})
+    if await f.from_mesma_conta({"stream": base + "/listen/radio_campinas_sp/campinassp", "reason": "HTTP 404"}):
+        bad += 1; print("FALHOU AzuraCast: apelido parecido não é a mesma emissora")
+
+asyncio.run(_azuracast_apelido())
 # ----- regra nova (2026-11-25): play.radio.br migrou para painel.sintonizar.tv.br com o mesmo nome de ponto
 if "https://painel.sintonizar.tv.br/stream/cacique" not in finder.variants("https://play.radio.br:8089/cacique/cacique/playlist.m3u8") \
         or "https://painel.sintonizar.tv.br/stream/Solaris97" not in finder.variants("https://stream1.play.radio.br:8089/Solaris97/Solaris97/icecast.audio"):
