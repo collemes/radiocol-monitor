@@ -655,6 +655,10 @@ class Finder:
         m = re.match(r"/radio/(\d{4,5})(/|$)", p.path or "")
         if m:
             return (host, "radio", m.group(1))
+        # AzuraCast /listen/APELIDO/ponto: o apelido (shortcode) identifica UMA emissora no servidor
+        m = re.match(r"/listen/([A-Za-z0-9_-]{3,})/[^/]+", p.path or "")
+        if m:
+            return (host, "listen", m.group(1).lower())
         if porta and porta not in (80, 443):
             return (host, porta)
         return None
@@ -676,6 +680,8 @@ class Finder:
                 porta_v = pv.port
                 if conta[1] == "radio":
                     ok = re.match(rf"/radio/{conta[2]}(/|$)", pv.path or "")
+                elif conta[1] == "listen":
+                    ok = re.match(rf"/listen/{re.escape(conta[2])}/[^/]+", pv.path or "", re.I)
                 else:
                     ok = pv.port == conta[1]   # Icecast pode anunciar outro nome de host: vale a porta
             except ValueError:
@@ -691,6 +697,14 @@ class Finder:
         achados = [a for a in dict.fromkeys(achados) if a != url]
         if rec.get("_need_https"):
             achados = [a for a in achados if a.startswith("https")]
+        if conta[1] == "listen":
+            # mesmo apelido = mesma emissora; vários pontos (mp3/aac/bitrates) são a MESMA rádio: vale o 1º que tocar
+            # (o listen_url, ponto padrão da emissora, vem primeiro na lista)
+            for a in achados[:3]:
+                if (await self.c.check(a)).ok:
+                    return {"url": a, "source": "mesmo servidor AzuraCast e mesma emissora (ponto de montagem novo)",
+                            "confidence": "high", "score": 0.95}
+            return None
         if len(achados) != 1:
             return None
         if (await self.c.check(achados[0])).ok:
