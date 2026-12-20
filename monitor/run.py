@@ -394,6 +394,47 @@ def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozens
     return "ConnectionRefused" in r and host_n.get(h, 0) >= 3
 
 
+# Execução em que a REDE DO ROBÔ ficou ruim: no histórico, execuções normais têm 0–2 endereços que tocavam e
+# passam a só esgotar o tempo; nas ruins (17/12 cedo: 44; 19/12 à tarde: 118, em azrmcsoft, virtualcast,
+# senado, jmhost, ei3, tgaurl…) dezenas caem de uma vez e voltam na execução seguinte. É o IP do GitHub (fora do
+# Brasil) recusado por firewalls brasileiros naquela execução, não as rádios.
+MASSA_TIMEOUT_MIN = 15      # endereços DIFERENTES (não posts) que tocavam e só esgotaram o tempo nesta execução
+MASSA_TOCAVA_DIAS = 2       # "tocava": status ok e último ok para o robô há até 2 dias
+SO_TEMPO_ESGOTADO_RE = re.compile(r"tempo esgotado|\(OSError\)")
+
+
+def _tocava_ha_pouco(rec, hoje):
+    if rec.get("status") != "ok":
+        return False
+    try:
+        return (date.fromisoformat(hoje) - date.fromisoformat(rec.get("last_ok") or "")).days <= MASSA_TOCAVA_DIAS
+    except ValueError:
+        return False
+
+
+def quedas_em_massa(recs, results, hoje):
+    """Endereços que tocavam para o robô há até MASSA_TOCAVA_DIAS dias e nesta execução só esgotaram o tempo
+    (ou rede inacessível). Se forem MASSA_TIMEOUT_MIN ou mais endereços diferentes, a falha é da rede do robô nesta
+    execução: devolve esse conjunto (essas rádios viram "bloqueio" só nesta execução). Senão, conjunto vazio e
+    cada queda segue o caminho normal (fora do ar). HTTP 404, conexão recusada etc. nunca entram: aí o servidor
+    respondeu. Rádio que já estava fora do ar ou bloqueio antes também não entra."""
+    urls = {rec["stream"] for rec, res in zip(recs, results)
+            if not res.ok and rec.get("stream") and SO_TEMPO_ESGOTADO_RE.search(res.reason or "")
+            and _tocava_ha_pouco(rec, hoje)}
+    return urls if len(urls) >= MASSA_TIMEOUT_MIN else set()
+
+
+def marca_queda_em_massa(rec, res, massa):
+    """Aplica quedas_em_massa a uma rádio: vira "bloqueio" (não testável nesta execução) sem trocar o link e sem
+    mexer em fail_count — a próxima execução decide de novo. Devolve True se mudou."""
+    if res.ok or rec.get("stream") not in massa or "ouvintes no Brasil" in (rec.get("reason") or ""):
+        return False
+    rec.update(status="bloqueio",
+               reason=f"sem resposta nesta execução junto com outros {len(massa) - 1} endereços que tocavam para o "
+                      f"robô — rede do robô (fora do Brasil), não a rádio — {res.reason}")
+    return True
+
+
 def so_tempo_esgotado(rec):
     """Não testável daqui porque o servidor só esgota o tempo (bloqueio de acesso estrangeiro)."""
     return rec.get("status") == "bloqueio" and "tempo esgotado" in (rec.get("reason") or "")
@@ -1023,6 +1064,11 @@ async def main():
         def parece_bloqueio(rec, res):
             return parece_bloqueio_estrangeiro(rec, res.reason, host_ok, host_n, hosts_site, today(), ult_srv)
 
+        massa = quedas_em_massa(to_check, results, today())
+        if massa:
+            log(f"{len(massa)} endereços que tocavam para o robô só esgotaram o tempo nesta execução -> rede do robô; "
+                f"ficam como não testáveis (bloqueio) só hoje, não fora do ar")
+
         tocou = await ler_tocou(session)
         if tocou:
             log(f"Avisos de ouvintes no Brasil: {len(tocou)} posts")
@@ -1062,6 +1108,8 @@ async def main():
                 rec.update(status="off", reason=f"não tocou para ouvintes no Brasil (último erro {quando[8:10]}/{quando[5:7]})")
                 rec["fail_count"] = max(rec.get("fail_count", 0) + 1, config.CONFIRM_RUNS)
                 off.append(rec)
+                continue
+            if marca_queda_em_massa(rec, res, massa):
                 continue
             if not res.ok and parece_bloqueio(rec, res):
                 rec.update(status="bloqueio", fail_count=0,

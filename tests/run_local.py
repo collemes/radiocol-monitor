@@ -1362,4 +1362,39 @@ if any("radioaovivo.senado" in x for x in finder.variants("https://www12.senado.
        + finder.variants("https://outro.com.br/radiosenado/fmaac/playlist.m3u8")):
     bad += 1; print("FALHOU: só o endereço antigo da Rádio Senado vira radioaovivo.senado.leg.br")
 
+# ----- regra nova (2026-12-20): execução com a rede do robô ruim (dezenas de endereços que tocavam só esgotam o
+#       tempo de uma vez, como em 19/12 à tarde: 118) -> bloqueio só nesta execução; poucas quedas seguem fora do ar
+class _RM:
+    def __init__(self, ok, reason=""):
+        self.ok, self.reason = ok, reason
+_hj = "2026-12-20"
+_tm = lambda i, **k: dict({"stream": f"https://s{i}.exemplo.com.br/live", "status": "ok", "last_ok": "2026-12-19",
+                           "fail_count": 0, "reason": "ok"}, **k)
+_recs = [_tm(i) for i in range(_run.MASSA_TIMEOUT_MIN)] + [_tm(0, url="mesmo endereço, outro post")]
+_res = [_RM(False, "tempo esgotado") for _ in _recs]
+_massa = _run.quedas_em_massa(_recs, _res, _hj)
+if len(_massa) != _run.MASSA_TIMEOUT_MIN:
+    bad += 1; print("FALHOU: quedas em massa por tempo esgotado devem ser detectadas", len(_massa))
+_r0 = _recs[0]
+if not _run.marca_queda_em_massa(_r0, _res[0], _massa) or _r0["status"] != "bloqueio" or _r0["fail_count"] != 0 \
+        or _r0["stream"] != "https://s0.exemplo.com.br/live" or "rede do robô" not in _r0["reason"]:
+    bad += 1; print("FALHOU: queda em massa vira bloqueio sem trocar o link", _r0)
+_poucos = [_tm(i) for i in range(_run.MASSA_TIMEOUT_MIN - 1)] + [_tm(1, url="dup")] * 5   # endereços repetidos não contam
+if _run.quedas_em_massa(_poucos, [_RM(False, "tempo esgotado")] * len(_poucos), _hj):
+    bad += 1; print("FALHOU: menos endereços DIFERENTES que o mínimo não é queda em massa")
+_mist = [_tm(i) for i in range(_run.MASSA_TIMEOUT_MIN)]
+_casos_m = [
+    _run.quedas_em_massa(_mist, [_RM(False, "HTTP 404")] * len(_mist), _hj),                         # servidor respondeu
+    _run.quedas_em_massa(_mist, [_RM(False, "sem conexão (ConnectionRefusedError)")] * len(_mist), _hj),
+    _run.quedas_em_massa([_tm(i, last_ok="2026-12-10") for i in range(20)], [_RM(False, "tempo esgotado")] * 20, _hj),
+    _run.quedas_em_massa([_tm(i, status="off") for i in range(20)], [_RM(False, "tempo esgotado")] * 20, _hj),
+    _run.quedas_em_massa([_tm(i, status="bloqueio") for i in range(20)], [_RM(False, "tempo esgotado")] * 20, _hj),
+]
+if any(_casos_m):
+    bad += 1; print("FALHOU: limites da queda em massa (404/recusada/sem ok recente/já fora)", _casos_m)
+_fora = _tm(99)
+if _run.marca_queda_em_massa(_fora, _RM(False, "tempo esgotado"), _massa) or _fora["status"] != "ok" \
+        or _run.marca_queda_em_massa(_tm(1), _RM(True, "ok"), _massa):
+    bad += 1; print("FALHOU: queda em massa só vale para os endereços do conjunto e que falharam")
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
