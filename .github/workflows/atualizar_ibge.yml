@@ -1,8 +1,7 @@
 name: Atualizar dados IBGE (Radiocol)
 
 on:
-  schedule:
-    - cron: "0 6 1 * *"   # Todo dia 1 do mês às 03:00 BRT
+  # Só manual: o IBGE recusa (HTTP 403) os servidores do GitHub, então o agendamento mensal foi tirado.
   workflow_dispatch:
 
 permissions:
