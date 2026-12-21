@@ -1,0 +1,38 @@
+name: Atualizar dados IBGE (Radiocol)
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # Todo dia 1 do mês às 03:00 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  coletar-ibge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Coletar dados oficiais do IBGE (5.571 localidades)
+        run: python scripts/coletar_ibge.py
+
+      - name: Commit se houver alteração
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ibge_municipios.json data/ibge_municipios.csv
+          if git diff --staged --quiet; then
+            echo "Sem alterações nos dados do IBGE."
+          else
+            git commit -m "chore(ibge): atualiza base municipal (JSON/CSV)"
+            # o robô do monitor também grava no main; pega o que ele subiu antes de enviar
+            git pull --rebase || true
+            git push
+          fi
