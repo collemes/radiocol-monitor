@@ -1397,4 +1397,42 @@ if _run.marca_queda_em_massa(_fora, _RM(False, "tempo esgotado"), _massa) or _fo
         or _run.marca_queda_em_massa(_tm(1), _RM(True, "ok"), _massa):
     bad += 1; print("FALHOU: queda em massa só vale para os endereços do conjunto e que falharam")
 
+# ----- regra nova (2026-12-21): segunda execução ruim seguida -> quem já estava em bloqueio por queda em massa continua
+#       contando (até MASSA_TOCAVA_DIAS dias do último ok); bloqueio por outro motivo não conta
+_mr = f"sem resposta nesta execução — {_run.MASSA_MARCA} — tempo esgotado"
+_seg = [_tm(i, status="bloqueio", reason=_mr) for i in range(20)]
+_ts = [_RM(False, "tempo esgotado")] * 20
+_m2 = _run.quedas_em_massa(_seg, _ts, _hj)
+if len(_m2) != 20 or not _run.marca_queda_em_massa(_seg[0], _ts[0], _m2) or _seg[0]["status"] != "bloqueio" \
+        or _run.MASSA_MARCA not in _seg[0]["reason"]:
+    bad += 1; print("FALHOU: segunda execução ruim seguida continua sendo da rede do robô", len(_m2))
+if _run.quedas_em_massa([_tm(i, status="bloqueio", reason=_mr, last_ok="2026-12-17") for i in range(20)], _ts, _hj) \
+        or _run.quedas_em_massa([_tm(i, status="bloqueio", reason=_mr) for i in range(3)], _ts[:3], _hj):
+    bad += 1; print("FALHOU: limites da segunda execução ruim (mais de 2 dias sem tocar / poucas rádios)")
+
+# ----- regra nova (2026-12-21): post não editado que veio sem o link (página não abriu) mantém o link já lido
+_pl = "https://stm44.exemplo.com.br:9168/stream"
+_pp = lambda **k: dict({"post_stream": _pl, "post_candidates": [_pl], "post_updated": "v1", "_versao_antes": "v1",
+                        "editado_em": "2026-12-17"}, **k)
+_ml = _run.manter_link_ja_lido
+_r = _pp()
+if _ml(_r, []) != [_pl] or _r["post_link_versao"] != "v1" or "_versao_antes" in _r or not _run.protegido(_r):
+    bad += 1; print("FALHOU: post não editado mantém o link e a marca de editado à mão", _r)
+if _ml(_pp(post_updated="v2"), []) != []:
+    bad += 1; print("FALHOU: dono editou o post e tirou o link: vale a edição")
+_r = _pp(post_updated="v2")                    # editou e a página não abriu: mantém só até conseguir ler
+if _ml(_r, [], True) != [_pl] or _r["post_link_versao"] != "v1":
+    bad += 1; print("FALHOU: página não abriu não é edição", _r)
+_r["_versao_antes"] = "v2"
+if _ml(_r, []) != [] or "post_link_versao" in _r:
+    bad += 1; print("FALHOU: leitura boa depois da falha vale a edição do dono", _r)
+_r = _pp(post_updated="v2")
+if _ml(_r, ["https://novo.exemplo.com.br/live"]) != ["https://novo.exemplo.com.br/live"] or _r["post_link_versao"] != "v2":
+    bad += 1; print("FALHOU: link novo no post sempre prevalece", _r)
+if _ml(_pp(post_stream=None), []) != [] or _ml(_pp(post_stream="https://x.com.br/anuncio.mp4"), []) != []:
+    bad += 1; print("FALHOU: sem link anterior (ou vídeo) não há o que manter")
+if _ml(_pp(url="https://www.radiocol.com.br/2020/01/ouvir-a.html",
+           popup="https://www.radiocol.com.br/2020/01/ouvir-radio-b.html"), []) != []:
+    bad += 1; print("FALHOU: link que veio do post de OUTRA rádio não é mantido")
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")

@@ -244,6 +244,31 @@ def corrigir_popup_de_outro_post(rec, novo_link):
     rec["post_stream"] = None
 
 
+def manter_link_ja_lido(rec, cands, pagina_falhou=False):
+    """O link do post "sumiu" nesta leitura, mas o dono não mexeu no post? Então foi a LEITURA que falhou (página
+    do post ou do popup que não abriu ou veio sem o player), não uma edição: vale o link já lido antes.
+    Sem isto a rádio no ar virava "sem link" e perdia o endereço e a marca de "editado à mão". No histórico de
+    13 a 20/12/2026: 39 posts perderam o link, 38 deles sem nenhuma edição, e voltaram em execuções seguintes.
+    rec["post_link_versao"] guarda a versão (data de edição) do post em que o link foi lido de verdade: se o dono
+    editar o post e tirar o link, a leitura seguinte que funcionar vale normalmente. Devolve os links a usar."""
+    versao = rec.pop("_versao_antes", None)
+    antiga = rec.get("post_link_versao") or versao
+    atual = rec.get("post_updated")
+    ps = rec.get("post_stream")
+    if not cands and ps and (pagina_falhou or (antiga and antiga == atual)) \
+            and parece_stream(ps) and not parece_video(ps) \
+            and not (rec.get("popup") and mesmo_blog(rec["popup"], rec.get("url") or config.SITE_URL)):
+        # (popup que é OUTRO post do Radiocol: o link é de outra rádio, corrigir_popup_de_outro_post() o retira)
+        if antiga:
+            rec["post_link_versao"] = antiga      # segue valendo a versão em que o link foi lido
+        return [ps] + [c for c in rec.get("post_candidates") or [] if c != ps]
+    if cands:
+        rec["post_link_versao"] = atual
+    else:
+        rec.pop("post_link_versao", None)
+    return cands
+
+
 def protegido(rec):
     """Endereço que o robô não troca sozinho: fixado no overrides.json/planilha ou editado à mão no post."""
     return rec.get("source") == "manual" or bool(rec.get("editado_em"))
@@ -399,12 +424,15 @@ def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozens
 # senado, jmhost, ei3, tgaurl…) dezenas caem de uma vez e voltam na execução seguinte. É o IP do GitHub (fora do
 # Brasil) recusado por firewalls brasileiros naquela execução, não as rádios.
 MASSA_TIMEOUT_MIN = 15      # endereços DIFERENTES (não posts) que tocavam e só esgotaram o tempo nesta execução
-MASSA_TOCAVA_DIAS = 2       # "tocava": status ok e último ok para o robô há até 2 dias
+MASSA_TOCAVA_DIAS = 2       # "tocava": último ok para o robô há até 2 dias (depois disso segue o caminho normal)
+MASSA_MARCA = "rede do robô (fora do Brasil), não a rádio"
 SO_TEMPO_ESGOTADO_RE = re.compile(r"tempo esgotado|\(OSError\)")
 
 
 def _tocava_ha_pouco(rec, hoje):
-    if rec.get("status") != "ok":
+    # "bloqueio" dado por esta mesma regra numa execução ruim anterior também conta: a rede do robô pode ficar ruim
+    # em execuções seguidas (20/12: 92 endereços às 14h e os mesmos de novo às 17h — 27 rádios viraram "fora do ar")
+    if rec.get("status") != "ok" and not (rec.get("status") == "bloqueio" and MASSA_MARCA in (rec.get("reason") or "")):
         return False
     try:
         return (date.fromisoformat(hoje) - date.fromisoformat(rec.get("last_ok") or "")).days <= MASSA_TOCAVA_DIAS
@@ -417,7 +445,7 @@ def quedas_em_massa(recs, results, hoje):
     (ou rede inacessível). Se forem MASSA_TIMEOUT_MIN ou mais endereços diferentes, a falha é da rede do robô nesta
     execução: devolve esse conjunto (essas rádios viram "bloqueio" só nesta execução). Senão, conjunto vazio e
     cada queda segue o caminho normal (fora do ar). HTTP 404, conexão recusada etc. nunca entram: aí o servidor
-    respondeu. Rádio que já estava fora do ar ou bloqueio antes também não entra."""
+    respondeu. Rádio que já estava fora do ar ou em bloqueio por outro motivo também não entra."""
     urls = {rec["stream"] for rec, res in zip(recs, results)
             if not res.ok and rec.get("stream") and SO_TEMPO_ESGOTADO_RE.search(res.reason or "")
             and _tocava_ha_pouco(rec, hoje)}
@@ -431,7 +459,7 @@ def marca_queda_em_massa(rec, res, massa):
         return False
     rec.update(status="bloqueio",
                reason=f"sem resposta nesta execução junto com outros {len(massa) - 1} endereços que tocavam para o "
-                      f"robô — rede do robô (fora do Brasil), não a rádio — {res.reason}")
+                      f"robô — {MASSA_MARCA} — {res.reason}")
     return True
 
 
@@ -729,6 +757,7 @@ async def main():
                 # mesmo post com URL nova (ex.: troca de frequência): a antiga precisa de 301
                 register_old_url(state, rec["path"], rec, today(), new_path=p.path)
                 events.setdefault("url_changed", []).append((rec["path"], p.path))
+            rec["_versao_antes"] = rec.get("post_updated")
             rec.update(id=p.id, path=p.path, title=p.title, url=p.url, labels=p.labels, post_updated=p.updated)
             rec["contacts"] = extract_contacts(p.content)
             loc = extract_location(p.content, p.title, p.path)
@@ -766,10 +795,16 @@ async def main():
                 async with sem:
                     body = await fetch_post_body(session, p.url)
                 rec = posts_state[p.id]
+                rec["_pagina_falhou"] = not body
                 rec["_cands"] = extract_streams(body)
                 rec["_content"] = (rec.get("_content") or "") + "\n" + (body or "")
                 rec["_content_sites"] = rec["_content_sites"] or extract_sites(body)
             await asyncio.gather(*(grab(p) for p in need_page))
+            falhou = [p for p in need_page if posts_state[p.id].get("_pagina_falhou")]
+            if falhou:
+                log(f"{len(falhou)} páginas de posts não abriram; nova tentativa em 15 s…")
+                await asyncio.sleep(15)
+                await asyncio.gather(*(grab(p) for p in falhou))
 
         # Iframes antigos (title="Ao vivo"): descobre o stream que está por trás deles
         iframe_recs = [posts_state[p] for p in seen if posts_state[p].get("_iframe")]
@@ -898,9 +933,12 @@ async def main():
 
         # 2) define o endereço atual de cada rádio ------------------------------------
         to_check = []
+        n_mantidos = 0
         for pid in seen:
             rec = posts_state[pid]
-            cands = rec.pop("_cands")
+            lidos = rec.pop("_cands")
+            cands = manter_link_ja_lido(rec, lidos, rec.pop("_pagina_falhou", False))
+            n_mantidos += bool(cands and not lidos)
             rec.pop("_content", None)
             rec["sites"] = rec.pop("_content_sites")
             iframe = rec.pop("_iframe", None)
@@ -1033,6 +1071,9 @@ async def main():
                 rec["status"], rec["reason"] = "sem_link", "nenhum endereço de áudio no post"
                 continue
             to_check.append(rec)
+
+        if n_mantidos:
+            log(f"{n_mantidos} posts não editados vieram sem o link nesta leitura: mantido o link já lido antes")
 
         # 3) testa todos os streams --------------------------------------------------
         checker = Checker(session)
