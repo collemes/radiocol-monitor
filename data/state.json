@@ -20184,6 +20184,38 @@
    "title": "Ouvir a Rádio Jaguariaíva FM 99,7 de Jaguariaíva PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/12/ouvir-radio-jaguariaiva-fm-997-de-jaguariaiva-pr-ao-vivo-e-online.html"
   },
+  "1193927635786638977": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "1193927635786638977",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Religiosa",
+    "Silves"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Silves",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-88-7-de-silves-am.html",
+   "post_candidates": [
+    "https://cast.hoost.com.br:8859/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:13:43.133-03:00",
+   "post_stream": "https://cast.hoost.com.br:8859/stream",
+   "post_updated": "2026-12-22T17:13:43.133-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast.hoost.com.br:8859/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 88,7 de Silves AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-88-7-de-silves-am.html"
+  },
   "1196362213984152872": {
    "fail_count": 0,
    "first_seen": "2026-12-09",
@@ -32986,6 +33018,37 @@
    "title": "Ouvir a Rádio Pajuçara FM 101,9 de Arapiraca AL Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/03/ouvir-radio-pajucara-fm-1019-de.html"
   },
+  "2014681811307142660": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "2014681811307142660",
+   "labels": [
+    "AM",
+    "Parintins",
+    "Popular"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Parintins",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-rios-fm-96-7-de-parintins-am.html",
+   "post_candidates": [
+    "https://stream2.svrdedicado.org/8380/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:26:38.292-03:00",
+   "post_stream": "https://stream2.svrdedicado.org/8380/stream",
+   "post_updated": "2026-12-22T17:26:38.292-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stream2.svrdedicado.org/8380/stream",
+   "title": "Ouvir a Rádio Rios FM 96,7 de Parintins AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rios-fm-96-7-de-parintins-am.html"
+  },
   "2015880008644911122": {
    "fail_count": 0,
    "first_seen": "2026-11-16",
@@ -34312,6 +34375,69 @@
    "stream": "https://paineldj5.com.br:20029/stream",
    "title": "Ouvir a Rádio Jovem Pan FM 91,1 de Barra do Garças MT Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/03/ouvir-radio-jovem-pan-fm-911-de-barra-do-garcas-mt-ao-vivo-online.html"
+  },
+  "2094651057345042964": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "2094651057345042964",
+   "labels": [
+    "AM",
+    "Autazes",
+    "Popular"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Autazes",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-floresta-fm-89-9-de-autazes-am.html",
+   "post_candidates": [
+    "https://hts04.brascast.com:7316/live"
+   ],
+   "post_link_versao": "2026-12-22T17:15:39.606-03:00",
+   "post_stream": "https://hts04.brascast.com:7316/live",
+   "post_updated": "2026-12-22T17:15:39.606-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://hts04.brascast.com:7316/live",
+   "title": "Ouvir a Rádio Floresta FM 89,9 de Autazes AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-floresta-fm-89-9-de-autazes-am.html"
+  },
+  "2094993964053190586": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "2094993964053190586",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Religiosa",
+    "Urucurituba"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Urucurituba",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-88-5-de-urucurituba-am.html",
+   "post_candidates": [
+    "https://cast.hoost.com.br:8939/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:12:20.776-03:00",
+   "post_stream": "https://cast.hoost.com.br:8939/stream",
+   "post_updated": "2026-12-22T17:12:20.776-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast.hoost.com.br:8939/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 88,5 de Urucurituba AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-88-5-de-urucurituba-am.html"
   },
   "2096592292463256363": {
    "fail_count": 0,
@@ -36468,7 +36594,9 @@
   "2236677907314246558": {
    "busca_vazia_em": "2026-12-22",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "conferido_radiocol": "2026-12-22",
+   "confianca": 1.0,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -36477,9 +36605,16 @@
      "note": "",
      "source": "site oficial (radiojornalindaiatuba.com.br) — tocou no navegador [navegador]",
      "to": "https://5a2b083e9f360.streamlock.net/rji/rji.stream/playlist.m3u8"
+    },
+    {
+     "date": "2026-12-22",
+     "from": "https://5a2b083e9f360.streamlock.net/rji/rji.stream/playlist.m3u8",
+     "note": "",
+     "source": "outro link do post",
+     "to": "http://wz6.dnip.com.br/rji/rji.stream/playlist.m3u8"
     }
    ],
-   "http_only": false,
+   "http_only": true,
    "https_search": "2026-11-23",
    "https_tried": "2026-11-16",
    "id": "2236677907314246558",
@@ -36488,7 +36623,7 @@
     "SP"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-21",
+   "last_ok": "2026-12-22",
    "loc": [
     "Indaiatuba",
     "sp"
@@ -36500,15 +36635,15 @@
    "post_link_versao": "2026-12-21T22:59:31.165-03:00",
    "post_stream": "http://wz6.dnip.com.br/rji/rji.stream/playlist.m3u8",
    "post_updated": "2026-12-21T22:59:31.165-03:00",
-   "reason": "HTTP 404",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-22",
    "site_checked": "2026-12-20",
    "sites": [
     "https://radiojornalindaiatuba.com.br/"
    ],
-   "source": "site oficial (radiojornalindaiatuba.com.br) — tocou no navegador [navegador]",
-   "status": "off",
-   "stream": "https://5a2b083e9f360.streamlock.net/rji/rji.stream/playlist.m3u8",
+   "source": "outro link do post",
+   "status": "ok",
+   "stream": "http://wz6.dnip.com.br/rji/rji.stream/playlist.m3u8",
    "title": "Ouvir a Rádio Jornal AM 1470 de Indaiatuba SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/03/ouvir-radio-jornal-am-1470-de.html"
   },
@@ -43557,6 +43692,37 @@
    "title": "Ouvir a Rádio Bons Ventos FM 91,1 de São Gonçalo do Amarante CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-bons-ventos-fm-91-1-de-sao-goncalo-do-amarante-ce.html"
   },
+  "2763083244076915699": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "2763083244076915699",
+   "labels": [
+    "AM",
+    "Notícias",
+    "Parintins"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Parintins",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-cbn-amazonia-fm-97-5-de-parintins-am.html",
+   "post_candidates": [
+    "https://stream2.cbnamazonia.com.br/cbn-mao"
+   ],
+   "post_link_versao": "2026-12-22T17:27:36.991-03:00",
+   "post_stream": "https://stream2.cbnamazonia.com.br/cbn-mao",
+   "post_updated": "2026-12-22T17:27:36.991-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stream2.cbnamazonia.com.br/cbn-mao",
+   "title": "Ouvir a Rádio CBN Amazônia FM 97,5 de Parintins AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cbn-amazonia-fm-97-5-de-parintins-am.html"
+  },
   "2763809061623342850": {
    "busca_vazia_em": "2026-12-13",
    "buscas_vazias": 1,
@@ -48533,6 +48699,38 @@
    "title": "Ouvir a Rádio Massa FM 97,7 de Florianópolis SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/01/ouvir-radio-massa-fm-977-de.html"
   },
+  "3089679910195632976": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "3089679910195632976",
+   "labels": [
+    "AM",
+    "Popular",
+    "Rede_Encontro_das_Aguas",
+    "Silves"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Silves",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-89-5-de-silves-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:14:43.359-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:14:43.359-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 89,5 de Silves AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-89-5-de-silves-am.html"
+  },
   "3093482558305877554": {
    "busca_vazia_em": "2026-12-17",
    "buscas_vazias": 1,
@@ -50418,7 +50616,7 @@
    "conferido_radiocol": "2026-11-24",
    "contact_auto_em": "2026-11-30",
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -50438,7 +50636,7 @@
     "Popular"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-21",
+   "last_ok": "2026-12-22",
    "loc": [
     "Lagoa Seca",
     "pb"
@@ -50450,7 +50648,7 @@
    "post_link_versao": "2026-12-21T22:39:50.307-03:00",
    "post_stream": "https://s08.w3bserver.com:9443/listen/radioypuarana-cf4958/radio.mp3",
    "post_updated": "2026-12-21T22:39:50.307-03:00",
-   "reason": "HTTP 502",
+   "reason": "ok na reconferência do fim da execução (no início: HTTP 502)",
    "search_tried": "2026-12-22",
    "site_checked": "2026-12-22",
    "site_fora": "HTTP 403",
@@ -50458,7 +50656,7 @@
     "https://www.radioypuaranafm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://s08.w3bserver.com:9443/listen/radioypuarana-cf4958/radio.mp3",
    "title": "Ouvir a Rádio Ypuarana FM 87,9 de Lagoa Seca PB Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/03/ouvir-radio-ypuarana-fm-879-de-lagoa-seca-pb-ao-vivo.html"
@@ -51247,7 +51445,7 @@
   },
   "3285911845395731256": {
    "editado_em": "2026-11-19",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -51266,7 +51464,7 @@
     "RS"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-21",
+   "last_ok": "2026-12-22",
    "loc": [
     "Amaral Ferrador",
     "rs"
@@ -51278,14 +51476,14 @@
    "post_link_versao": "2026-12-21T22:46:27.795-03:00",
    "post_stream": "https://cast4.hoost.com.br:20166/stream",
    "post_updated": "2026-12-21T22:46:27.795-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok na reconferência do fim da execução (no início: HTTP 404)",
    "search_tried": "2026-12-22",
    "site_checked": "2026-12-22",
    "sites": [
     "https://www.radiosaojosefm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast4.hoost.com.br:20166/stream",
    "title": "Ouvir a Rádio São José do Patrocínio FM 92,3 de Amaral Ferrador RS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/11/ouvir-radio-sao-jose-fm-923-de-amaral.html"
@@ -55682,6 +55880,38 @@
    },
    "title": "Ouvir a Rádio Maranata Rio FM 107,3 de Nova Iguaçu RJ Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-maranata-rio-fm-107-3-de-nova-iguacu-rj.html"
+  },
+  "3587638065590962557": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "3587638065590962557",
+   "labels": [
+    "AM",
+    "Autazes",
+    "Popular",
+    "Rede_Encontro_das_Aguas"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Autazes",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-91-5-de-autazes-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:16:39.161-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:16:39.161-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 91,5 de Autazes AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-91-5-de-autazes-am.html"
   },
   "3592467354867270169": {
    "fail_count": 0,
@@ -63414,6 +63644,38 @@
    "title": "Ouvir a Rádio Kiss FM 106,7 de Brasília DF Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-kiss-fm-106-7-de-brasilia-df.html"
   },
+  "402406704712552674": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "402406704712552674",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Manaquiri",
+    "Religiosa"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Manaquiri",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-91-7-de-manaquiri-am.html",
+   "post_candidates": [
+    "https://cast4.hoost.com.br:8571/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:23:08.292-03:00",
+   "post_stream": "https://cast4.hoost.com.br:8571/stream",
+   "post_updated": "2026-12-22T17:23:08.292-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast4.hoost.com.br:8571/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 91,7 de Manaquiri AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-91-7-de-manaquiri-am.html"
+  },
   "4027626161075676337": {
    "editado_em": "2026-11-26",
    "fail_count": 0,
@@ -64731,6 +64993,38 @@
    "stream": "https://sc4s.cdn.upx.com:8080/stream",
    "title": "Ouvir a Rádio Melody FM 94,1 de Ribeirão Preto SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2013/03/ouvir-radio-melody-fm-941-de-ribeirao.html"
+  },
+  "4092322405402989459": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "4092322405402989459",
+   "labels": [
+    "AM",
+    "Atalaia do Norte",
+    "Evangélica",
+    "Religiosa"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Atalaia do Norte",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-90-9-de-atalaia-do-norte-am.html",
+   "post_candidates": [
+    "https://cast.hoost.com.br:9001/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:51:20.299-03:00",
+   "post_stream": "https://cast.hoost.com.br:9001/stream",
+   "post_updated": "2026-12-22T17:51:20.299-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast.hoost.com.br:9001/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 90,9 de Atalaia do Norte AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-90-9-de-atalaia-do-norte-am.html"
   },
   "4094446279993831716": {
    "busca_vazia_em": "2026-12-20",
@@ -67359,9 +67653,9 @@
   "4235228525325509579": {
    "busca_vazia_em": "2026-12-22",
    "buscas_vazias": 2,
-   "conferido_radiocol": "2026-11-28",
-   "confianca": 0.95,
-   "fail_count": 1,
+   "conferido_radiocol": "2026-12-22",
+   "confianca": 1.0,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -67370,6 +67664,13 @@
      "note": "",
      "source": "tudoradio: Sara Brasil FM (Angra dos Reis/RJ, 105.9 FM) — cidade, UF e frequência conferem",
      "to": "https://hts07.brascast.com:13488/live"
+    },
+    {
+     "date": "2026-12-22",
+     "from": "https://hts07.brascast.com:13488/live",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://hts07.brascast.com:13488/stream"
     }
    ],
    "http_only": false,
@@ -67382,7 +67683,7 @@
     "RJ"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-21",
+   "last_ok": "2026-12-22",
    "loc": [
     "Angra dos Reis",
     "rj"
@@ -67394,16 +67695,16 @@
    "post_link_versao": "2026-12-21T22:58:38.215-03:00",
    "post_stream": "https://srv-hls-dash.sisdera.com/sarabrasil/rj.stream/playlist.m3u8",
    "post_updated": "2026-12-21T22:58:38.215-03:00",
-   "reason": "HTTP 404",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-22",
    "site_checked": "2026-12-22",
    "site_fora": "HTTP 403",
    "sites": [
     "https://sarabrasilfm.com.br/"
    ],
-   "source": "tudoradio: Sara Brasil FM (Angra dos Reis/RJ, 105.9 FM) — cidade, UF e frequência conferem",
-   "status": "off",
-   "stream": "https://hts07.brascast.com:13488/live",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://hts07.brascast.com:13488/stream",
    "title": "Ouvir a Rádio Sara Brasil FM 105,9 de Angra dos Reis RJ Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-sara-brasil-fm-1059-de-angra-dos-reis-rj-ao-vivo.html"
   },
@@ -69336,6 +69637,38 @@
    "title": "Ouvir a Rádio Itaipu FM 105,7 de Foz do Iguaçu PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/10/radio-itaipu-fm-1057-foz-do-iguacu-pr-online.html"
   },
+  "4356926056829885011": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "4356926056829885011",
+   "labels": [
+    "AM",
+    "Manacapuru",
+    "Popular",
+    "Rede_Encontro_das_Aguas"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Manacapuru",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-103-7-de-manacapuru-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:31:05.946-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:31:05.946-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 103,7 de Manacapuru AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-103-7-de-manacapuru-am.html"
+  },
   "4362268921728347633": {
    "editado_em": "2026-11-26",
    "fail_count": 0,
@@ -70591,7 +70924,7 @@
    "buscas_vazias": 3,
    "conferido_radiocol": "2026-11-25",
    "confianca": 0.95,
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -70617,7 +70950,7 @@
     "Popular"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-21",
+   "last_ok": "2026-12-22",
    "loc": [
     "Jardim",
     "ce"
@@ -70631,12 +70964,12 @@
    "post_link_versao": "2026-12-21T22:38:46.680-03:00",
    "post_stream": "https://cast4.hoost.com.br:20157/stream",
    "post_updated": "2026-12-21T22:38:46.680-03:00",
-   "reason": "sem conexão (ConnectionRefusedError)",
+   "reason": "ok na reconferência do fim da execução (no início: sem conexão (ConnectionRefusedError))",
    "search_tried": "2026-12-22",
    "site_tried": "2026-11-23",
    "sites": [],
    "source": "radios.com.br: Rádio Jardim FM 104.1 (Jardim/CE, 104.1 FM) — cidade, UF e frequência conferem",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast4.hoost.com.br:20157/stream",
    "title": "Ouvir a Rádio Jardim FM 104,1 de Jardim CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/06/ouvir-radio-jardim-fm-1041-de-jardim-ao.html",
@@ -71714,11 +72047,21 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-maravilha-fm-897-de.html"
   },
   "451463821519315630": {
-   "alerted": "2026-12-16",
    "busca_vazia_em": "2026-12-16",
    "buscas_vazias": 1,
-   "fail_count": 17,
+   "conferido_radiocol": "2026-12-22",
+   "confianca": 1.0,
+   "fail_count": 0,
    "first_seen": "2026-12-09",
+   "history": [
+    {
+     "date": "2026-12-22",
+     "from": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_RIOPRETO975AAC.aac",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_RIOPRETO975AAC_SC"
+    }
+   ],
    "http_only": false,
    "id": "451463821519315630",
    "labels": [
@@ -71728,7 +72071,7 @@
     "São José do Rio Preto"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-15",
+   "last_ok": "2026-12-22",
    "loc": [
     "São José do Rio Preto",
     "sp"
@@ -71740,15 +72083,15 @@
    "post_link_versao": "2026-12-21T22:33:22.374-03:00",
    "post_stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_RIOPRETO975AAC.aac",
    "post_updated": "2026-12-21T22:33:22.374-03:00",
-   "reason": "HTTP 404",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-16",
    "sites": [
     "https://radiomixfm.com.br/"
    ],
-   "source": "post",
-   "status": "off",
-   "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_RIOPRETO975AAC.aac",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_RIOPRETO975AAC_SC",
    "title": "Ouvir a Rádio Mix FM 107,9 de São José do Rio Preto SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mix-fm-107-9-de-sao-jose-do-rio-preto-sp.html"
   },
@@ -74637,6 +74980,38 @@
    "stream": "https://5a2b083e9f360.streamlock.net/ibiturunafm/ibiturunafm.stream/playlist.m3u8",
    "title": "Ouvir a Rádio Ibituruna FM 89,9 de Governador Valadares MG Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/03/radio-ibituruna-fm-899-governador-valadares-mg-online.html"
+  },
+  "4708477733587819082": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "4708477733587819082",
+   "labels": [
+    "AM",
+    "Itapiranga",
+    "Popular",
+    "Rede_Encontro_das_Aguas"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Itapiranga",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-100-9-de-itapiranga-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:20:08.049-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:20:08.049-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 100,9 de Itapiranga AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-100-9-de-itapiranga-am.html"
   },
   "4711044858015601365": {
    "fail_count": 0,
@@ -92276,6 +92651,38 @@
    "stream": "https://servidor28-2.brlogic.com:8296/live",
    "title": "Ouvir a Rádio Iguassu FM 82,9 de Araucária PR",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-iguassu-fm-829-de-araucaria.html"
+  },
+  "5783935273536073644": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "5783935273536073644",
+   "labels": [
+    "AM",
+    "Popular",
+    "Rede_Encontro_das_Aguas",
+    "Tefé"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Tefé",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-94-5-de-tefe-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:49:25.744-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:49:25.744-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 94,5 de Tefé AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-94-5-de-tefe-am.html"
   },
   "5787109947602692170": {
    "fail_count": 0,
@@ -111276,6 +111683,38 @@
    "title": "Ouvir a Rádio Aperipê FM 106,1 de Aracaju SE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-aperipe-fm-106-1-de-aracaju-se.html"
   },
+  "7016495890914695075": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "7016495890914695075",
+   "labels": [
+    "AM",
+    "Itacoatiara",
+    "Popular",
+    "Rede_Encontro_das_Aguas"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Itacoatiara",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-92-3-de-itacoatiara-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:17:44.432-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:17:44.432-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 92,3 de Itacoatiara AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-92-3-de-itacoatiara-am.html"
+  },
   "7016858364627807720": {
    "editado_em": "2026-11-26",
    "fail_count": 0,
@@ -112560,6 +112999,38 @@
    },
    "title": "Ouvir a Rádio Líder FM 102,7 de Itaúna MG Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/02/ouvir-radio-lider-fm-1027-de-itauna-mg.html"
+  },
+  "7102717021754506991": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "7102717021754506991",
+   "labels": [
+    "Alvarães",
+    "AM",
+    "Evangélica",
+    "Religiosa"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Alvarães",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-92-9-de-alvaraes-am.html",
+   "post_candidates": [
+    "https://cast.hoost.com.br:8973/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:48:29.323-03:00",
+   "post_stream": "https://cast.hoost.com.br:8973/stream",
+   "post_updated": "2026-12-22T17:48:29.323-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast.hoost.com.br:8973/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 92,9 de Alvarães AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-92-9-de-alvaraes-am.html"
   },
   "7102990666707074348": {
    "fail_count": 0,
@@ -118998,6 +119469,38 @@
    "title": "Ouvir a Rádio Deus é Amor FM 93,5 de Joinville SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/01/ouvir-radio-deus-e-amor-fm-935-de.html"
   },
+  "7504127588397261748": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "7504127588397261748",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Itacoatiara",
+    "Religiosa"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Itacoatiara",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-93-9-de-itacoatiara-am.html",
+   "post_candidates": [
+    "https://cast2.hoost.com.br:8599/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:19:02.605-03:00",
+   "post_stream": "https://cast2.hoost.com.br:8599/stream",
+   "post_updated": "2026-12-22T17:19:02.605-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast2.hoost.com.br:8599/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 93,9 de Itacoatiara AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-93-9-de-itacoatiara-am.html"
+  },
   "7504382441200651109": {
    "busca_vazia_em": "2026-12-06",
    "buscas_vazias": 1,
@@ -123521,6 +124024,38 @@
    "stream": "https://stm12.pluscast.com.br:7118/audio",
    "title": "Ouvir a Rádio Rio Conect FM 89,1 de Limoeiro do Ajuru PA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rio-conect-fm-89-1-de-limoeiro-do-ajuru-pa.html"
+  },
+  "7773636917999375465": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "7773636917999375465",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Religiosa",
+    "Uarini"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Uarini",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-88-5-de-uarini-am.html",
+   "post_candidates": [
+    "https://cast3.hoost.com.br:8487/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:47:30.381-03:00",
+   "post_stream": "https://cast3.hoost.com.br:8487/stream",
+   "post_updated": "2026-12-22T17:47:30.381-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast3.hoost.com.br:8487/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 88,5 de Uarini AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-88-5-de-uarini-am.html"
   },
   "7773847417021018494": {
    "fail_count": 0,
@@ -131149,8 +131684,19 @@
    "url": "https://www.radiocol.com.br/2021/05/ouvir-radio-sao-roque-fm-1039-de-faxinal-do-soturno-rs-ao-vivo-e-online.html"
   },
   "8276898232337281499": {
+   "conferido_radiocol": "2026-12-22",
+   "confianca": 1.0,
    "fail_count": 0,
    "first_seen": "2026-11-16",
+   "history": [
+    {
+     "date": "2026-12-22",
+     "from": "https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://radioaovivo.senado.leg.br/fm.mp3"
+    }
+   ],
    "http_only": false,
    "id": "8276898232337281499",
    "labels": [
@@ -131160,7 +131706,7 @@
     "São Luís"
    ],
    "last_check": "2026-12-22",
-   "last_ok": "2026-12-21",
+   "last_ok": "2026-12-22",
    "loc": [
     "São Luís",
     "ma"
@@ -131173,12 +131719,12 @@
    "post_link_versao": "2026-12-21T22:53:54.178-03:00",
    "post_stream": "https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8",
    "post_updated": "2026-12-21T22:53:54.178-03:00",
-   "reason": "sem resposta nesta execução junto com outros 66 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-20",
    "sites": [],
-   "source": "post",
-   "status": "bloqueio",
-   "stream": "https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8",
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://radioaovivo.senado.leg.br/fm.mp3",
    "title": "Ouvir a Rádio Senado FM 96,9 de São Luís MA Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2016/11/ouvir-radio-senado-fm-969-de-sao-luis.html"
   },
@@ -131292,6 +131838,38 @@
    },
    "title": "Ouvir a Rádio JC FM 76,1 de Recife PE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-jc-fm-76-1-de-recife-pe.html"
+  },
+  "8281146423166271545": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "8281146423166271545",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Manacapuru",
+    "Religiosa"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Manacapuru",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-98-9-de-manacapuru-am.html",
+   "post_candidates": [
+    "https://cast2.hoost.com.br:8589/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:24:28.449-03:00",
+   "post_stream": "https://cast2.hoost.com.br:8589/stream",
+   "post_updated": "2026-12-22T17:24:28.449-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast2.hoost.com.br:8589/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 98,9 de Manacapuru AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-98-9-de-manacapuru-am.html"
   },
   "8281623259966762000": {
    "fail_count": 0,
@@ -132783,6 +133361,38 @@
    "title": "Ouvir a Rádio SomZoom Sat FM 91,9 de Pentecoste CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/06/ouvir-radio-somzoom-sat-fm-919-de.html",
    "wayback_tried": "2026-11-16"
+  },
+  "8356814054922404561": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "8356814054922404561",
+   "labels": [
+    "AM",
+    "Maués",
+    "Popular",
+    "Rede_Encontro_das_Aguas"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Maués",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-encontro-das-aguas-fm-101-5-de-maues-am.html",
+   "post_candidates": [
+    "https://stm1.uppcast.info:7008/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:21:08.480-03:00",
+   "post_stream": "https://stm1.uppcast.info:7008/stream",
+   "post_updated": "2026-12-22T17:21:08.480-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm1.uppcast.info:7008/stream",
+   "title": "Ouvir a Rádio Encontro das Águas FM 101,5 de Maués AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-encontro-das-aguas-fm-101-5-de-maues-am.html"
   },
   "8358199711903400542": {
    "editado_em": "2026-11-26",
@@ -136691,6 +137301,38 @@
    "title": "Ouvir a Rádio Princesa FM 96,9 de Feira de Santana BA Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/08/ouvir-radio-princesa-fm-969-de-feira-de.html",
    "wayback_tried": "2026-11-16"
+  },
+  "8566656567994909929": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "8566656567994909929",
+   "labels": [
+    "AM",
+    "Careiro",
+    "Evangélica",
+    "Religiosa"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Careiro",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-89-9-de-careiro-am.html",
+   "post_candidates": [
+    "https://cast4.hoost.com.br:8567/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:22:05.295-03:00",
+   "post_stream": "https://cast4.hoost.com.br:8567/stream",
+   "post_updated": "2026-12-22T17:22:05.295-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast4.hoost.com.br:8567/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 89,9 de Careiro AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-89-9-de-careiro-am.html"
   },
   "8567092004243013330": {
    "fail_count": 0,
@@ -149001,6 +149643,38 @@
    "title": "Ouvir a Rádio Tri FM 105,5 de Santos SP",
    "url": "https://www.radiocol.com.br/2013/02/ouvir-radio-tri-fm-1055-de-santos-ao.html"
   },
+  "979120789656526261": {
+   "fail_count": 0,
+   "first_seen": "2026-12-22",
+   "http_only": false,
+   "id": "979120789656526261",
+   "labels": [
+    "AM",
+    "Evangélica",
+    "Religiosa",
+    "Tefé"
+   ],
+   "last_check": "2026-12-22",
+   "last_ok": "2026-12-22",
+   "loc": [
+    "Tefé",
+    "am"
+   ],
+   "path": "/2026/12/ouvir-radio-boas-novas-fm-96-5-de-tefe-am.html",
+   "post_candidates": [
+    "https://cast2.hoost.com.br:8541/stream"
+   ],
+   "post_link_versao": "2026-12-22T17:50:21.719-03:00",
+   "post_stream": "https://cast2.hoost.com.br:8541/stream",
+   "post_updated": "2026-12-22T17:50:21.719-03:00",
+   "reason": "ok",
+   "sites": [],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast2.hoost.com.br:8541/stream",
+   "title": "Ouvir a Rádio Boas Novas FM 96,5 de Tefé AM",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-96-5-de-tefe-am.html"
+  },
   "979149002186458391": {
    "editado_em": "2026-12-02",
    "fail_count": 0,
@@ -149240,5 +149914,5 @@
   }
  },
  "site": "https://www.radiocol.com.br",
- "updated": "2026-12-22 13:08"
+ "updated": "2026-12-22 18:11"
 }
