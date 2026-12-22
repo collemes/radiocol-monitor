@@ -289,6 +289,16 @@ class Checker:
                 r = Result(False, "tempo esgotado", url)
             except Exception as e:  # nunca derruba a execução
                 r = Result(False, f"erro: {type(e).__name__}", url)
+            # https que redireciona para http (ex.: stream.loopert.com): o Chrome promove o áudio
+            # para https sozinho; se o destino também responde em https, o post toca no site
+            if r.ok and url.lower().startswith("https://") and r.url.lower().startswith("http://"):
+                try:
+                    r2 = await asyncio.wait_for(self._check("https://" + r.url[7:], 1),
+                                                config.READ_TIMEOUT + config.CONNECT_TIMEOUT + 8)
+                    if r2.ok:
+                        r = Result(True, r.reason, url, r.content_type)
+                except Exception:
+                    pass
         self.cache[url] = r
         return r
 
