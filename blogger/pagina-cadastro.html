@@ -109,6 +109,18 @@ body.dark #rcForm .rcf-warn{background:#3a2412;border-color:#7a4a22;color:#f6d9b
 body.dark #rcForm .rcf-warn b{color:#ffb878}
 body.dark #rcForm .rcf-copy{background:#2563eb}
 @media(max-width:700px){#rcForm .rcf-hero{grid-template-columns:1fr}#rcForm .rcf-hero>div,#rcForm .rcf-logo{grid-column:1;grid-row:auto}#rcForm .rcf-logo{order:-1;width:170px}#rcForm .rcf-grid,#rcForm .rcf-types,#rcForm .rcf-steps,#rcForm .rcf-need ul{grid-template-columns:1fr}#rcForm fieldset{padding:14px}#rcForm .rcf-hero{padding:20px 18px}#rcForm .rcf-hero h2{font-size:22px}#rcForm .rcf-actions button,#rcForm .rcf-cta{width:100%;justify-content:center}#rcForm .rcf-banner{grid-template-columns:1fr}#rcForm .rcf-banner img{max-width:230px}}
+/* popup Anatel */
+#rcForm .rcf-modal{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,12,28,.62)}
+#rcForm .rcf-modal.on{display:flex}
+#rcForm .rcf-md{width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px 22px 18px;border-radius:18px;background:var(--rcf-bg);color:var(--rcf-tx);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#rcForm .rcf-md h3{margin:0 0 8px;font-size:20px;color:#b91c1c}
+#rcForm .rcf-md p{margin:0 0 10px;font-size:15px}
+#rcForm .rcf-md .rcf-mb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#rcForm .rcf-md .rcf-b1{background:var(--rcf-blue);color:#fff}
+#rcForm .rcf-md .rcf-b2{background:var(--rcf-soft);color:var(--rcf-tx);border:1px solid var(--rcf-bd)}
+#rcForm .rcf-md .rcf-contest{display:none;margin-top:12px;padding:12px;border:1px dashed var(--rcf-bd);border-radius:12px}
+#rcForm .rcf-md .rcf-contest.on{display:block}
+@media(max-width:700px){#rcForm .rcf-md .rcf-mb button{width:100%}}
 </style>
 
 <section aria-labelledby="rcf-t1" class="rcf-hero">
@@ -118,8 +130,8 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
   <p>Você tem uma rádio FM, AM ou webradio e quer aumentar o número de ouvintes e de visitas ao seu site? Cadastre a sua emissora no <b>Radiocol</b>, um dos maiores portais agregadores de rádios do Brasil. Depois de aprovada, ela é listada e adicionada aos diretórios do site.</p>
   <ul class="rcf-pills">
     <li>100% gratuito</li>
-    <li>Mais de 1 milhão de visitantes por mês</li>
-    <li>FM, AM e webradio</li>
+    <li>Milhares de visitants por dia</li>
+    <li>FM, AM e webradio</li><li><a href="/p/dial-radiocol-brasil.html"><span style="color: white;">Conheça o Dial Radiocol Brasil</span></a></li>
   </ul>
   <a class="rcf-cta" href="#rcf-form-anchor">Preencher o formulário</a>
   </div>
@@ -136,7 +148,7 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
 <section aria-labelledby="rcf-t2" class="rcf-sec">
   <h2 id="rcf-t2">Como funciona</h2>
   <ol class="rcf-steps">
-    <li data-n="1"><b>Preencha o formulário</b><span>Informe os dados da rádio, o link da transmissão e os contatos que devem aparecer.</span></li>
+    <li data-n="1"><b>Preencha o formulário</b><span>Informe os dados da rádio e o link da transmissão.</span></li>
     <li data-n="2"><b>Nossa equipe analisa</b><span>Conferimos os dados e se o áudio está no ar. Respondemos pelo e-mail informado.</span></li>
     <li data-n="3"><b>Sua rádio é publicada</b><span>A página da emissora entra nos diretórios por cidade, estado e gênero.</span></li>
   </ol>
@@ -212,7 +224,7 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
       <div class="rcf-full">
         <label>Link da transmissão em áudio (stream) <span class="rcf-req">*</span></label>
         <input id="rcf-audio" name="link_audio" placeholder="https://servidor.com:8000/stream" required="" type="text" />
-        <p class="rcf-hint">Endereço do streaming (Shoutcast, Icecast, .mp3, .aac). Sem ele não conseguimos colocar a rádio no ar.</p>
+        <p class="rcf-hint">Endereço do streaming (Shoutcast, Icecast, .mp3, .aac). <strong>Aceitamos somente links que comecem com https://</strong> Sem ele não conseguimos colocar a rádio no ar.</p>
       </div>
       <div class="rcf-full">
         <label>Link da transmissão em vídeo <span class="rcf-opt">(opcional, .m3u8)</span></label>
@@ -231,7 +243,7 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
   </fieldset>
 
   <fieldset>
-    <legend>3. Contatos da emissora que serão exibidos no portal</legend>
+    <legend>3. Site, redes sociais e endereço da emissora</legend>
     <div class="rcf-grid">
       <div>
         <label>Site <span class="rcf-opt">(opcional)</span></label>
@@ -275,7 +287,7 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
         <textarea id="rcf-obs" maxlength="1000" name="observacoes" style="min-height: 80px;"></textarea>
       </div>
       <div class="rcf-full">
-        <label class="rcf-check"><input id="rcf-ok" required="" type="checkbox" /><span>Declaro que as informações são verdadeiras, li e aceito o <a href="/p/termo-de-uso-e-responsabilidade.html" rel="noopener" target="_blank">Termo de Uso e Responsabilidade</a> e autorizo o Radiocol Brasil a publicar os dados e contatos informados acima na página da emissora. <span class="rcf-req">*</span></span></label>
+        <label class="rcf-check"><input id="rcf-ok" required="" type="checkbox" /><span>Declaro que as informações são verdadeiras, li e aceito o <a href="/p/termo-de-uso-e-responsabilidade.html" rel="noopener" target="_blank">Termo de Uso e Responsabilidade</a> e autorizo o Radiocol Brasil a publicar os dados informados acima na página da emissora. <span class="rcf-req">*</span></span></label>
       </div>
       <div aria-hidden="true" class="rcf-hp">
         <label>Não preencha este campo</label>
@@ -338,10 +350,29 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
   <p class="rcf-contact"><b>Ficou com alguma dúvida?</b> Escreva para <a href="mailto:redecolbrazil@gmail.com">redecolbrazil@gmail.com</a>.</p>
 </section>
 
+<div class="rcf-modal" id="rcf-anatel" role="alertdialog" aria-modal="true" aria-labelledby="rcf-an-t">
+  <div class="rcf-md">
+    <h3 id="rcf-an-t">Frequência não encontrada na Anatel</h3>
+    <p id="rcf-an-p">A frequência informada não foi encontrada no Plano Básico de Radiodifusão da Anatel para esta localidade.</p>
+    <p style="font-size:13.5px;color:var(--rcf-mut)">O Radiocol Brasil só lista emissoras legalizadas. Confira a frequência, a cidade e o estado e tente de novo.</p>
+    <div class="rcf-contest" id="rcf-an-c">
+      <label for="rcf-an-doc">CNPJ da emissora ou número da outorga / Fistel <span class="rcf-req">*</span></label>
+      <input id="rcf-an-doc" maxlength="60" type="text" placeholder="Ex.: 00.000.000/0001-00" />
+      <p class="rcf-hint">Se a rádio foi autorizada há pouco tempo e ainda não aparece na base, informe o documento. Sua solicitação será analisada manualmente pela equipe.</p>
+    </div>
+    <div class="rcf-mb">
+      <button type="button" class="rcf-b1" id="rcf-an-fix">Corrigir dados</button>
+      <button type="button" class="rcf-b2" id="rcf-an-new">Minha rádio é nova / autorizada recentemente</button>
+      <button type="button" class="rcf-b1" id="rcf-an-send" style="display:none">Enviar para análise manual</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   var RCF_TO='redecolbrazil@gmail.com';
   var RCF_FILA='https://script.google.com/macros/s/AKfycbw_rfLs89RKAVD_TgY8UnC1efOAYNThCJsRMFP1s7p7zdrIl9nac6WB51nXOGdQYA9P/exec'; /* fila de aprova\u00e7\u00e3o (planilha) */
+  var RCF_ANATEL='https://collemes.github.io/radiocol-monitor/r/anatel.json'; /* base do Plano Básico (Anatel) */
   var RCF_WEB_PAUSED=true; /* true = novos cadastros de webradio suspensos */
   var form=document.getElementById('rcf-form'),msg=document.getElementById('rcf-msg'),
       box=document.getElementById('rcForm'),okbox=document.getElementById('rcf-okbox'),
@@ -359,7 +390,8 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
     else{freq.setAttribute('required','');freqopt.innerHTML='<span class="rcf-req">*</span>';}
     webwarn.style.display=blockedWeb()?'block':'none';
   }
-  emis.addEventListener('change',sync);
+  function pgreq(){var t=tipo();var need=!!t&&t!=='Novo cadastro';var p=document.getElementById('rcf-pagina');if(need)p.setAttribute('required','');else p.removeAttribute('required');var l=p.previousElementSibling;var o=l&&l.querySelector('.rcf-opt');if(o)o.innerHTML=need?'<span class="rcf-req">*</span> (obrigatório para atualização, remoção ou correção)':'(somente para atualização, remoção ou correção)';}
+emis.addEventListener('change',sync);form.addEventListener('change',pgreq);pgreq();
   form.addEventListener('change',function(e){if(e.target.name==='tipo')sync();});
   sync();
 
@@ -391,6 +423,57 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
   });
   aceite.addEventListener('change',function(){mark(aceite,false);});
 
+  /* ---- Anatel ---- */
+  var anatelDB=null,anatelP=null;
+  function nrm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+  function precisaAnatel(){return tipo()==='Novo cadastro'&&(emis.value==='FM'||emis.value==='AM');}
+  function freqNum(){
+    var t=freq.value.replace(',','.'),m=t.match(/\d+(\.\d+)?/);if(!m)return 0;var n=parseFloat(m[0]);
+    if(emis.value==='FM')return n>=760?Math.round(n):Math.round(n*10);   /* 89,3 -> 893 */
+    return n<=2?Math.round(n*1000):Math.round(n);                          /* 1470 kHz */
+  }
+  function carregarAnatel(){
+    if(anatelDB)return Promise.resolve(anatelDB);
+    if(!anatelP)anatelP=fetch(RCF_ANATEL,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){anatelDB=j;return j;}).catch(function(){anatelP=null;return null;});
+    return anatelP;
+  }
+  function checarAnatel(){
+    return carregarAnatel().then(function(db){
+      if(!db||!db.d)return 'sem_base';
+      var uf=document.getElementById('rcf-uf').value,cid=nrm(document.getElementById('rcf-cidade').value),
+          cid2=cid.replace(/^(sao|santa|santo)\s/,function(x){return x;}),v=freqNum();
+      var u=db.d[uf];if(!u||!v)return 'nao_encontrada';
+      var e=u[cid]||u[cid2]||(uf==='DF'?u['brasilia']:null);if(!e)return 'nao_encontrada';
+      var lst=emis.value==='FM'?e[0]:e[1];
+      return lst&&lst.indexOf(v)>=0?'ok':'nao_encontrada';
+    });
+  }
+  function reenviar(){if(form.requestSubmit)form.requestSubmit();else btn.click();}
+  var mdl=document.getElementById('rcf-anatel'),anC=document.getElementById('rcf-an-c'),anDoc=document.getElementById('rcf-an-doc'),
+      anSend=document.getElementById('rcf-an-send'),anNew=document.getElementById('rcf-an-new');
+  function abrirAnatel(){
+    anC.classList.remove('on');anSend.style.display='none';anNew.style.display='';anDoc.value='';mark(anDoc,false);
+    mdl.classList.add('on');document.getElementById('rcf-an-fix').focus();
+  }
+  function fecharAnatel(){mdl.classList.remove('on');}
+  document.getElementById('rcf-an-fix').addEventListener('click',function(){fecharAnatel();freq.focus();});
+  anNew.addEventListener('click',function(){anC.classList.add('on');anSend.style.display='';anNew.style.display='none';anDoc.focus();});
+  anSend.addEventListener('click',function(){
+    var d=anDoc.value.trim();
+    if(d.replace(/\W/g,'').length<5){mark(anDoc,true);anDoc.focus();return;}
+    window.__rcfDoc=d;window.__rcfAnatelSt='contestado';fecharAnatel();reenviar();
+  });
+  mdl.addEventListener('click',function(e){if(e.target===mdl)fecharAnatel();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mdl.classList.contains('on'))fecharAnatel();});
+  ['rcf-uf','rcf-cidade','rcf-freq'].forEach(function(i){document.getElementById(i).addEventListener('input',function(){window.__rcfAnatelSt='';window.__rcfDoc='';});});
+  emis.addEventListener('change',function(){window.__rcfAnatelSt='';window.__rcfDoc='';});
+  /* webradio com frequ\u00eancia no nome/descri\u00e7\u00e3o/link do logo: sinal de emissora clandestina */
+  function alertaWeb(){
+    if(emis.value!=='Webradio')return '';
+    var t=[document.getElementById('rcf-nome').value,document.getElementById('rcf-logo').value,document.getElementById('rcf-desc').value].join(' ');
+    if(/\b\d{2,3}[.,]\d\b|\b(fm|am)\s*\d{2,4}\b|\b\d{2,4}\s*(mhz|khz|fm|am)\b/i.test(t))return 'Frequ\u00eancia no nome, descri\u00e7\u00e3o ou link do logotipo. Verificar o logotipo: pode ser emissora clandestina.';
+    return 'Conferir o logotipo (se traz frequ\u00eancia, pode ser emissora clandestina).';
+  }
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(document.getElementById('rcf-hp').value)return;
@@ -416,8 +499,9 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
         if(!validUrl(el.value)){mark(el,true);if(!first)first=el;}
       }
     }
-    if(first){
-      say('Revise os campos destacados antes de enviar.','err');
+    var au=document.getElementById('rcf-audio'),pgE=document.getElementById('rcf-pagina');window.__rcfMsg='';var av=au.value.trim();if(av&&!/^https:\/\/([a-z0-9-]+\.)+[a-z]{2,}(:\d{2,5})?([\/?#]\S*)?$/i.test(av)&&!/^https:\/\/\d{1,3}(\.\d{1,3}){3}(:\d{2,5})?([\/?#]\S*)?$/.test(av)){mark(au,true);if(!first)first=au;window.__rcfMsg='O link do stream precisa começar com https:// (links http:// não tocam no site). Confira se digitou o endereço completo.';}var tpv=tipo();if(tpv&&tpv!=='Novo cadastro'){var pv=pgE.value.trim().replace(/^http:\/\//i,'https://');pgE.value=pv;if(!/^https:\/\/(www\.)?radiocol\.com\.br\/\d{4}\/\d{2}\/[^\s\/]+\.html(\?\S*)?$/i.test(pv)){mark(pgE,true);if(!first)first=pgE;window.__rcfMsg=window.__rcfMsg||'Informe o endereço da página da rádio no Radiocol (https://www.radiocol.com.br/ano/mês/nome.html).';}}
+if(first){
+      say(''+(window.__rcfMsg||'Revise os campos destacados antes de enviar.')+'','err');
       first.focus();
       return;
     }
@@ -427,11 +511,20 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
       if(Date.now()-last<60000){say('Aguarde um minuto para enviar outra solicita\u00e7\u00e3o.','err');return;}
     }catch(e){}
 
+    /* verificação do Plano Básico da Anatel (somente novo cadastro FM/AM) */
+    if(precisaAnatel()&&!window.__rcfAnatelSt){
+      btn.disabled=true;say('Verificando a frequência no Plano Básico da Anatel\u2026','');
+      checarAnatel().then(function(res){
+        btn.disabled=false;say('','');
+        if(res==='ok'||res==='sem_base'){window.__rcfAnatelSt=res;reenviar();}
+        else abrirAnatel(res);
+      });
+      return;
+    }
     var fd=new FormData(form),data={},k,labels={
       tipo:'Tipo de solicita\u00e7\u00e3o',pagina_atual:'P\u00e1gina atual',nome:'Nome da r\u00e1dio',emissora:'Tipo de emissora',frequencia:'Frequ\u00eancia',genero:'G\u00eanero',
       cidade:'Cidade',uf:'UF',link_audio:'Link de \u00e1udio',link_video:'Link de v\u00eddeo (m3u8)',link_logo:'Link do logotipo',
-      descricao:'Sobre a r\u00e1dio',site:'Site',redes_sociais:'Redes sociais',telefone:'Telefone',whatsapp:'WhatsApp',
-      comercial:'Comercial',endereco:'Endere\u00e7o',responsavel:'Solicitante',vinculo:'Rela\u00e7\u00e3o com a r\u00e1dio',
+      descricao:'Sobre a r\u00e1dio',site:'Site',redes_sociais:'Redes sociais',endereco:'Endere\u00e7o',responsavel:'Solicitante',vinculo:'Rela\u00e7\u00e3o com a r\u00e1dio',
       telefone_solicitante:'Telefone do solicitante',observacoes:'Observa\u00e7\u00f5es'
     };
     var name=(fd.get('nome')||'').trim(),city=(fd.get('cidade')||'').trim(),uf=fd.get('uf')||'';
@@ -452,6 +545,10 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
     var bruto={};
     fd.forEach(function(v,key){v=String(v).trim();if(v)bruto[key]=v;});
     bruto.origem=location.href;
+    if(window.__rcfAnatelSt){bruto.anatel=window.__rcfAnatelSt;}
+    if(window.__rcfDoc){bruto.cnpj_outorga=window.__rcfDoc;data['CNPJ / outorga (contesta\u00e7\u00e3o Anatel)']=window.__rcfDoc;}
+    if(window.__rcfAnatelSt)data['Verifica\u00e7\u00e3o Anatel']=window.__rcfAnatelSt;
+    var alw=alertaWeb();if(alw){bruto.alerta_webradio=alw;data['ALERTA webradio']=alw;}
 
     function viaFila(){
       if(!RCF_FILA||RCF_FILA.indexOf('COLE-AQUI')>=0)return Promise.reject(new Error('sem fila'));
@@ -474,6 +571,7 @@ body.dark #rcForm .rcf-copy{background:#2563eb}
       });
     }
     function sucesso(j){
+      window.__rcfAnatelSt='';window.__rcfDoc='';
       try{localStorage.setItem('rcf:last',String(Date.now()));}catch(e){}
       say('','');
       var p=okbox.querySelector('.rcf-prot');
