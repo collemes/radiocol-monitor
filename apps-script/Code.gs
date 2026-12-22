@@ -289,9 +289,10 @@ function limite_(email) {
 }
 
 function limiteTotal_() {
-  var cache = CacheService.getScriptCache(), n = Number(cache.get('lim_total') || 0);
+  var cache = CacheService.getScriptCache(), k = 'lim_total_' + Math.floor(Date.now() / 36e5);   // conta por hora cheia
+  var n = Number(cache.get(k) || 0);
   if (n >= CONFIG.MAX_POR_HORA_TOTAL) return false;
-  cache.put('lim_total', String(n + 1), 3600);
+  cache.put(k, String(n + 1), 3700);
   return true;
 }
 
