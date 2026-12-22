@@ -759,7 +759,11 @@ async def main():
                 events.setdefault("url_changed", []).append((rec["path"], p.path))
             rec["_versao_antes"] = rec.get("post_updated")
             rec.update(id=p.id, path=p.path, title=p.title, url=p.url, labels=p.labels, post_updated=p.updated)
-            rec["contacts"] = extract_contacts(p.content)
+            if config.CONTATOS:
+                rec["contacts"] = extract_contacts(p.content)
+            else:                      # LGPD: telefone/WhatsApp nunca entram no estado (que é público)
+                for _k in ("contacts", "contact_auto", "contact_suggestion", "contact_overrides"):
+                    rec.pop(_k, None)
             loc = extract_location(p.content, p.title, p.path)
             rec["loc"] = list(loc) if loc else None
             cands = extract_streams(p.content)

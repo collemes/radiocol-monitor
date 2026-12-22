@@ -394,8 +394,7 @@
     var partes = ['<span aria-hidden="true">📻</span> Nesta frequência agora: <b>' + esc(x.t) + '</b>'];
     var links = [];
     if (/^https?:\/\//i.test(x.s || '')) links.push('<a href="' + esc(x.s) + '" target="_blank" rel="noopener">Site da rádio</a>');
-    if (x.w) links.push('<a href="https://wa.me/' + (x.w.length <= 11 ? '55' + x.w : x.w) + '" target="_blank" rel="noopener">WhatsApp ' + esc(formatar(x.w)) + '</a>');
-    if (x.f) links.push('<a href="tel:+' + (x.f.length <= 11 ? '55' + x.f : x.f) + '">Telefone ' + esc(formatar(x.f)) + '</a>');
+    // LGPD: sem telefone/WhatsApp
     if (links.length) partes.push(links.join(' · '));
     box.innerHTML = partes.join('<br>');
     var corpo = document.querySelector('.post-body');

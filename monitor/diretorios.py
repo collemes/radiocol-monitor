@@ -250,7 +250,7 @@ class Diretorios:
                         continue
                     r["lido"] = _hoje()
                     contato = re.findall(r"api\.whatsapp\.com/send\?phone=(\d{10,13})", h)
-                    if contato:
+                    if contato and config.CONTATOS:      # LGPD
                         r["whatsapp"] = contato[0]
                     self.d["rcb_radio"][link] = r
                 if r.get("uf") and uf and r["uf"] != uf:

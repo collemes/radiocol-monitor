@@ -2,7 +2,7 @@
 
 Entrada: variável REQUEST_JSON (client_payload do repository_dispatch), por ex.:
   {"id": "R-20261116-0042", "tipo": "atualizar", "post": "https://www.radiocol.com.br/2023/05/x.html",
-   "stream": "https://...", "whatsapp": "84 98888-1111", "telefone": "84 3421-9999", "nota": "..."}
+   "stream": "https://...", "nota": "..."}
 Uso: python -m monitor.apply
 """
 import asyncio
@@ -49,11 +49,7 @@ def validate(req):
             fail(f"endereço de stream inválido: {u!r}")
         req["stream"] = u
     for k in ("whatsapp", "telefone"):
-        if req.get(k):
-            d = digits(req[k])
-            if not 10 <= len(d) <= 13:
-                fail(f"{k} inválido: {req[k]!r} (use DDD + número)")
-            req[k] = d
+        req.pop(k, None)           # LGPD: telefone/WhatsApp não são mais aceitos nem guardados
     return req
 
 
@@ -127,7 +123,7 @@ async def main():
                     msgs.append(f"{label}: {post_contacts[k][0]} → {req[k]}")
         entry.pop("ignore", None)
         if not msgs:
-            fail("nada para aplicar (sem stream, WhatsApp ou telefone)")
+            fail("nada para aplicar (sem stream)")
     entry["solicitacao"] = req.get("id", "")
     entry["aprovado_em"] = today()
     raw[key] = entry

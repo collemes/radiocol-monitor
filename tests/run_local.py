@@ -216,8 +216,7 @@ async def main():
     import monitor.extras as ex
     ex.todays_slice = lambda pid: True
     os.makedirs(f"{TMP}/data", exist_ok=True)
-    json.dump({"https://www.radiocol.com.br/2026/11/post-1.html": {"telefone": {"(84) 3421-0000": "(84) 3421-9999"}}},
-              open(f"{TMP}/data/overrides.json", "w"))
+    json.dump({}, open(f"{TMP}/data/overrides.json", "w"))   # LGPD: sem troca manual de telefone
     for dia in (1, 2, 3):
         print(f"\n===== execução {dia} =====")
         if dia == 2:   # dia 2: post 1 mudou de URL (frequência nova) e post 9 foi apagado
@@ -256,11 +255,18 @@ async def main():
     for req in (
         {"id": "R-1", "tipo": "Atualizar dados", "post": "https://www.radiocol.com.br/2026/11/post-3.html",
          "stream": f"{B}/ok.mp3", "whatsapp": "(84) 98888-1111", "nome_do_solicitante": "não deve passar"},
-        {"id": "R-2", "post": "https://www.radiocol.com.br/2026/11/post-2.html", "whatsapp": "84 98888-2222"},
+        {"id": "R-2", "post": "https://www.radiocol.com.br/2026/11/post-2.html", "whatsapp": "84 98888-2222"},  # só contato: recusado (LGPD)
         {"id": "R-3", "tipo": "Remover / corrigir", "post_id": "7"},
     ):
         os.environ["REQUEST_JSON"] = json.dumps(req)
-        await apply.main()
+        try:
+            await apply.main()
+            if req["id"] == "R-2":
+                bad += 1; print("FALHOU: pedido só com WhatsApp deveria ser recusado (LGPD)")
+        except SystemExit:
+            if req["id"] != "R-2":
+                raise
+            print("recusado corretamente (LGPD):", req["id"])
     for bad_req in ({"id": "X", "post": "https://www.radiocol.com.br/nao-existe.html", "stream": f"{B}/ok.mp3"},
                     {"id": "Y", "post_id": "1", "stream": "javascript:alert(1)"}):
         os.environ["REQUEST_JSON"] = json.dumps(bad_req)
@@ -321,10 +327,10 @@ print("post 10 (iframe -> player https):", pub["10"])
 print("post 11 (iframe só http):", pub["11"])
 if pub["10"].get("f") != 1 or pub["11"].get("h") != 1:
     bad += 1
-print("WhatsApp do site (post 2) — confiança por dia:", WHATS, "| troca automática:", WHATS_AUTO)
-# dia 1: só sugestão (0,85); dia 2: mesmo número de novo -> 0,95 -> passa a aparecer no post
-if not (WHATS[0] <= 0.9 and WHATS_AUTO[0] is None and WHATS[1] > 0.9 and WHATS_AUTO[1] == ["5584999887766", "5584977776666", "w"]):
-    bad += 1; print("FALHOU WhatsApp automático")
+print("WhatsApp do site (post 2):", WHATS, "| troca automática:", WHATS_AUTO)
+# LGPD (21/12/2026): o robô não lê, não guarda e não publica telefone/WhatsApp
+if any(w is not None for w in WHATS) or any(a is not None for a in WHATS_AUTO):
+    bad += 1; print("FALHOU LGPD: o robô guardou contato")
 r8 = state["/2026/11/post-8.html"]
 print("post 8 editado à mão:", pub["8"], "| editado_em:", r8.get("editado_em"), "| sugestão:", r8.get("suggestion"))
 if pub["8"].get("p") != 1 or "o" in pub["8"] or not r8.get("editado_em"):
@@ -333,17 +339,20 @@ olds = full_state.get("old_urls", {})
 print("URLs antigas:", json.dumps(olds, ensure_ascii=False))
 if olds.get("/2026/11/post-1.html", {}).get("status") != "ok" or olds.get("/2026/11/post-9.html", {}).get("status") != "sem_redirect":
     bad += 1; print("FALHOU redirecionamentos")
-print("contatos post 1:", pub["1"].get("c"))
-if pub["1"].get("c") != [["8434210000", "8434219999", "t"]]:
-    bad += 1; print("FALHOU contatos")
-sug = state["/2026/11/post-2.html"].get("contact_suggestion")
-print("sugestão WhatsApp post 2:", sug)
-if not sug or sug["site"] != "5584977776666":
-    bad += 1; print("FALHOU WhatsApp do site")
+print("contatos post 1 (deve ser vazio):", pub["1"].get("c"))
+if pub["1"].get("c") or any("c" in v for v in pub.values()):
+    bad += 1; print("FALHOU LGPD: contatos no JSON público")
+if any(k in r for r in state.values() for k in ("contacts", "contact_suggestion", "contact_auto", "contact_overrides", "wa_post_visto")):
+    bad += 1; print("FALHOU LGPD: contatos no estado")
+import re as _re
+_txt = json.dumps(state) + open(f"{TMP}/docs/relatorio.html", encoding="utf-8").read() + json.dumps(pub)
+if _re.search(r"5584\d{8,9}|\(84\) ?\d{4,5}-\d{4}|api\.whatsapp|wa\.me/\d", _txt):
+    bad += 1; print("FALHOU LGPD: número de telefone no relatório/estado/JSON público")
 ovs = json.load(open(f"{TMP}/data/overrides.json"))
 print("overrides após aprovações:", json.dumps(ovs, ensure_ascii=False))
-if pub.get("3", {}).get("u", "").endswith("/ok.mp3") is False or pub.get("2", {}).get("c") != [["5584999887766", "84988882222", "w"]] \
-        or "7" in pub or "nome_do_solicitante" in json.dumps(ovs):
+if pub.get("3", {}).get("u", "").endswith("/ok.mp3") is False \
+        or pub.get("2", {}).get("c") or "7" in pub or "nome_do_solicitante" in json.dumps(ovs) \
+        or "whatsapp" in json.dumps(ovs) or "telefone" in json.dumps(ovs):
     bad += 1; print("FALHOU aprovações")
 print("paths.json:", list(json.load(open(f"{TMP}/docs/paths.json")).items())[:2])
 print("arquivos de shard:", len(os.listdir(f"{TMP}/docs/r")))

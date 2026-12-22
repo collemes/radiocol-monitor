@@ -179,7 +179,7 @@ function doPost(e) {
       htmlBody: '<p><b>' + esc_(d.tipo) + '</b> — ' + esc_(d.radio || '') + '</p>' +
         '<p>Página: ' + esc_(d.pagina || '—') + '<br>Stream pedido: ' + esc_(d.stream || '—') +
         '<br>Stream atual: ' + esc_(d.stream_atual || '—') + ' (' + esc_(d.situacao_atual || '') + ')' +
-        '<br>WhatsApp: ' + esc_(d.whatsapp || '—') + ' · Telefone: ' + esc_(d.telefone || '—') + '</p>' +
+        '</p>' +
         '<p>Solicitante: ' + esc_(d.nome || '') + ' (' + esc_(d.relacao || '') + ') — ' + esc_(d.email || '') + '</p>' +
         '<p><a href="' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '">Abrir a planilha para aprovar</a></p>'
     });
@@ -307,10 +307,9 @@ function processarLinha_(sh, row) {
   var payload = { id: get('protocolo'), tipo: remover ? 'remover' : 'atualizar', post: get('pagina'), post_id: get('post_id') };
   if (!remover) {
     if (get('stream') && get('stream') !== get('stream_atual')) payload.stream = get('stream');
-    if (get('whatsapp')) payload.whatsapp = get('whatsapp');
-    if (get('telefone')) payload.telefone = get('telefone');
-    if (!payload.stream && !payload.whatsapp && !payload.telefone) {
-      setSit_(sh, row, 'Nada para enviar ao site (stream igual ao atual e sem contatos) — outros dados: atualizar no post');
+    // LGPD: telefone/WhatsApp das emissoras não são mais enviados ao site nem ao GitHub
+    if (!payload.stream) {
+      setSit_(sh, row, 'Nada para enviar ao site (stream igual ao atual) — outros dados: atualizar no post');
       return;
     }
   }

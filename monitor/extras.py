@@ -80,6 +80,8 @@ def contact_pairs(rec, ov):
     """Lista de [antigo, novo, tipo] a partir do overrides.json.
     Aceita "whatsapp": "5584999990000" (troca o WhatsApp do post) ou um mapa
     {"antigo": "novo", ...} para casos com vários números ou números sem link."""
+    if not config.CONTATOS:        # LGPD: nenhum número é trocado nem publicado
+        return []
     pairs = []
     post = rec.get("contacts") or {}
     for kind, key in (("w", "whatsapp"), ("t", "telefone")):
@@ -191,6 +193,11 @@ async def scan_site_whatsapp(session, recs, overrides_for, today, fetch_text, fo
     - confiança >= config.WHATS_AUTO_MIN (0,95): o site passa a mostrar o número do site oficial;
     - senão: vira sugestão no e-mail/relatório.
     Número de WhatsApp que você trocou à mão no post nunca é substituído automaticamente."""
+    if not config.CONTATOS:        # LGPD: não lê nem guarda WhatsApp dos sites das emissoras
+        for rec in recs:
+            for k in ("contact_suggestion", "contact_auto", "contacts", "contact_overrides", "wa_editado_em", "wa_post_visto", "contact_alerted"):
+                rec.pop(k, None)
+        return
     sem = asyncio.Semaphore(10)
     rede = rede or set()
 
@@ -238,7 +245,7 @@ async def scan_site_whatsapp(session, recs, overrides_for, today, fetch_text, fo
         sug = {"kind": "whatsapp", "post": post_w[0], "site": melhor, "url": rec["sites"][0], "score": melhor_sc,
                "since": anterior.get("since") if same_number(melhor, anterior.get("site") or "") else today}
         rec["contact_suggestion"] = sug
-        if melhor_sc >= config.WHATS_AUTO_MIN - 1e-9 and not rec.get("wa_editado_em"):   # >= 0,95
+        if melhor_sc >= config.WHATS_AUTO_MIN - 1e-9 and not rec.get("wa_editado_em", "wa_post_visto", "contact_alerted"):   # >= 0,95
             auto = [digits(post_w[0]), digits(melhor), "w"]
             if rec.get("contact_auto") != auto:
                 rec["contact_auto"] = auto
@@ -254,6 +261,8 @@ ROTULO_NUM_RE = re.compile(r"(whats\s*app|zap|telefone|fone|tel\.?|contato)\s*:?
 
 def contatos_da_emissora(paginas, uf):
     """WhatsApp e telefone (1º de cada) encontrados nas páginas (diretório, site novo), só com DDD do estado."""
+    if not config.CONTATOS:        # LGPD
+        return None, None
     ddds = set(DDD_UF.get((uf or "").lower(), "").split())
     whats = tel = None
     for page in paginas:

@@ -36,8 +36,7 @@ def public_entry(rec):
         suc = None                           # mesma rádio com o nome escrito de outro jeito: sem cartão
     if suc:
         # rádio encerrada: outra emissora na mesma frequência — o tema troca o nome no título e mostra o card
-        e["x"] = {k2: suc[k1] for k1, k2 in (("antigo", "a"), ("nome", "t"), ("site", "s"), ("whatsapp", "w"),
-                                              ("telefone", "f")) if suc.get(k1)}
+        e["x"] = {k2: suc[k1] for k1, k2 in (("antigo", "a"), ("nome", "t"), ("site", "s")) if suc.get(k1)}
     elif rec.get("site_novo") and rec.get("sites"):
         e["n"] = [rec["sites"][0], rec["site_novo"]]   # o tema troca o link do site no post
     if rec.get("contact_overrides"):

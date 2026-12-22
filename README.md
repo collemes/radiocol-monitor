@@ -226,3 +226,10 @@ Formulário do site ──► Apps Script ──► Planilha Google (privada) �
 
 Se você acrescentar campos ao formulário, inclua o `name` deles em `CAMPOS` ou `ROTULOS` no início do
 `Code.gs`.
+
+## LGPD — sem telefone/WhatsApp (21/12/2026)
+
+O Radiocol **não publica nem guarda** telefone/WhatsApp das emissoras: os posts foram limpos, o cartão do tema não mostra mais
+contatos e o robô não lê, não grava e não publica números (estado, relatório e JSON públicos). A chave
+`config.CONTATOS` (variável `RADIOCOL_CONTATOS`) fica **desligada** por padrão; não ligue sem decisão expressa.
+O cadastro de rádios não pergunta mais telefone, WhatsApp nem comercial, e o Apps Script não envia contatos ao GitHub.
