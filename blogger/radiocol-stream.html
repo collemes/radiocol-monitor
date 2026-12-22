@@ -49,6 +49,9 @@
     .then(function (map) {
       var e = map[pid];
       if (!e) return;
+      // segurança: só endereços http(s) da base entram na página
+      if (e.u && !/^https?:\/\//i.test(e.u)) delete e.u;
+      if (e.n && !/^https?:\/\//i.test(e.n[1] || '')) delete e.n;
       if (e.l) { try { ouvirTambem(e.l, pid); } catch (x) {} }
       window.RADIOCOL_STREAM = e;
       if (e.c) trocarContatos(e.c);
@@ -106,6 +109,7 @@
     if (!corpo || document.querySelector('.rc-tambem')) return;
     if (/ou[çc]a tamb[ée]m/i.test(corpo.textContent || '')) return;   // post já tem lista feita à mão
     var p = l.split('|'), uf = p[0], chave = p[1];
+    if (!/^[a-z]{2}$/i.test(uf)) return;
     fetch(VBASE + uf + '.json', { cache: 'default' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d) montarTambem(corpo, d, chave, pid); })
@@ -119,7 +123,7 @@
   function montarTambem(corpo, d, chave, pid) {
     var aqui = location.pathname, h = parseInt(String(pid).slice(-6), 10) || 0;
     var grupo = d.c[chave] || ['', []], cidade = grupo[0];
-    var fora = function (it) { return it[1] !== aqui; };
+    var fora = function (it) { return it[1] !== aqui && /^\/(?!\/)/.test(it[1]); };
     var lista = girar(grupo[1].filter(fora), h).slice(0, MAX_TAMBEM);
     var daCidade = lista.length;
     if (daCidade <= MIN_CIDADE) {
@@ -508,7 +512,7 @@
       // 2) popup ainda no ar: abre como o botão fazia
       if (pop && !POPUP_DESATIVADO.test(pop)) {
         if (typeof window.abrir_player_popup === 'function') window.abrir_player_popup();
-        else window.open(pop);
+        else if (/^https?:\/\//i.test(pop)) window.open(pop, '_blank', 'noopener');
         return;
       }
       // 3) sem stream e popup desativado: abre o aviso "O áudio não está tocando?" do card
@@ -712,6 +716,7 @@
         'width=' + w + ',height=' + h + ',left=' + Math.max(0, (screen.width || w) - w - 20) + ',top=80,' +
         'menubar=no,toolbar=no,location=no,status=no,resizable=yes');
     } catch (x) {}
+    if (jan) { try { jan.opener = null; } catch (x) {} }  // a página do stream não controla o Radiocol
     if (!jan) location.href = u;                         // popup bloqueado: abre na própria aba
   }
   var JANELA_URL = null;

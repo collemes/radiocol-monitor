@@ -10,6 +10,7 @@ import aiohttp
 
 from . import config
 from .extract import parece_stream, parece_video
+from .rede import ip_para_conexao
 
 PLAYLIST_CT = ("mpegurl", "x-scpls", "pls+xml")
 AUDIO_CT = ("audio/", "application/ogg", "video/mp2t", "application/octet-stream", "video/mp4")
@@ -245,7 +246,8 @@ class Checker:
         ctx0.check_hostname = False
         ctx0.verify_mode = ssl.CERT_NONE            # só para LER o certificado; o teste de verdade verifica tudo
         try:
-            _, w = await asyncio.wait_for(asyncio.open_connection(host, porta, ssl=ctx0, server_hostname=host),
+            _, w = await asyncio.wait_for(asyncio.open_connection(await ip_para_conexao(host, porta), porta, ssl=ctx0,
+                                                                  server_hostname=host),
                                           config.CONNECT_TIMEOUT)
             der = w.get_extra_info("ssl_object").getpeercert(binary_form=True)
             w.close()
@@ -422,7 +424,8 @@ class Checker:
             leg = self._ssl(url)
             ctx = (leg if isinstance(leg, ssl.SSLContext) else ssl.create_default_context()) if tls else None
             reader, writer = await asyncio.wait_for(
-                asyncio.open_connection(host, port, ssl=ctx), config.CONNECT_TIMEOUT)
+                asyncio.open_connection(await ip_para_conexao(host, port), port, ssl=ctx,
+                                        server_hostname=host if tls else None), config.CONNECT_TIMEOUT)
             writer.write((f"GET {path} HTTP/1.0\r\nHost: {host}\r\nUser-Agent: {config.USER_AGENT}\r\n"
                           f"Referer: {config.SITE_URL}/\r\n"
                           "Icy-MetaData: 0\r\nAccept: */*\r\n\r\n").encode())

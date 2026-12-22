@@ -20,7 +20,7 @@ os.system(f"cat {CERT} /etc/ssl/certs/ca-certificates.crt > {TMP}/bundle.pem")
 os.environ["SSL_CERT_FILE"] = f"{TMP}/bundle.pem"
 os.environ.update(
     SITE_URL=f"http://127.0.0.1:{P}", DATA_DIR=f"{TMP}/data", PUBLIC_DIR=f"{TMP}/docs",
-    DRY_RUN_EMAIL="1", CONFIRM_RUNS="2", READ_TIMEOUT="4", CONNECT_TIMEOUT="3",
+    PERMITIR_REDE_LOCAL="1", DRY_RUN_EMAIL="1", CONFIRM_RUNS="2", READ_TIMEOUT="4", CONNECT_TIMEOUT="3",
 )
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

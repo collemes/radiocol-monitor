@@ -2,6 +2,7 @@
 import html
 import json
 import os
+import re
 import smtplib
 import ssl
 from email.mime.multipart import MIMEMultipart
@@ -19,8 +20,13 @@ def shard_of(path: str, n: int) -> int:
     return h % n
 
 
+def _http(u):
+    """Só http(s) e sem caracteres de HTML: estes dados vão para o site."""
+    return isinstance(u, str) and re.match(r"https?://[^\s<>\"'`]+$", u.strip(), re.I) is not None
+
+
 def public_entry(rec):
-    e = {"u": rec["stream"]}
+    e = {"u": rec["stream"].strip()} if _http(rec["stream"]) else {}
     if rec.get("post_stream") and rec["post_stream"] != rec["stream"]:
         e["o"] = rec["post_stream"]  # endereço antigo que está no texto do post
     elif rec.get("post_stream"):
@@ -36,8 +42,9 @@ def public_entry(rec):
         suc = None                           # mesma rádio com o nome escrito de outro jeito: sem cartão
     if suc:
         # rádio encerrada: outra emissora na mesma frequência — o tema troca o nome no título e mostra o card
-        e["x"] = {k2: suc[k1] for k1, k2 in (("antigo", "a"), ("nome", "t"), ("site", "s")) if suc.get(k1)}
-    elif rec.get("site_novo") and rec.get("sites"):
+        e["x"] = {k2: suc[k1] for k1, k2 in (("antigo", "a"), ("nome", "t"), ("site", "s"))
+                  if suc.get(k1) and (k1 != "site" or _http(suc[k1]))}
+    elif _http(rec.get("site_novo")) and rec.get("sites"):
         e["n"] = [rec["sites"][0], rec["site_novo"]]   # o tema troca o link do site no post
     if rec.get("contact_overrides"):
         e["c"] = rec["contact_overrides"]  # [[antigo, novo, "w"|"t"], ...]
@@ -55,7 +62,7 @@ def _dump(path, obj):
 def write_public(posts):
     full = {}
     for pid, r in posts.items():
-        tem_site_novo = r.get("site_novo") and r.get("sites")
+        tem_site_novo = _http(r.get("site_novo")) and r.get("sites")
         if r.get("status") == "ignorado" or not (r.get("stream") or r.get("contact_overrides") or tem_site_novo):
             continue
         if r.get("stream"):

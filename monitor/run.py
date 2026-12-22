@@ -18,6 +18,7 @@ from .extras import check_old_urls, contact_pairs, contatos_da_emissora, registe
 from . import radioscombr, tudoradio
 from .finder import Finder, SEM_RESPOSTA_RE, rb_confere, rb_mesma_praca, variants, SHOUT_HTTPS_RE, audio_ok, variacoes_em_outro_servidor, frente_ssl
 from .notify import build_report, send_email, write_public
+from .rede import ConectorSeguro
 
 BRT = timezone(timedelta(hours=-3))
 
@@ -736,7 +737,7 @@ async def main():
         return overrides.get(rec.get("path")) or overrides.get(rec.get("id")) or {}
 
     events = {"fixed": [], "recovered": [], "new_posts": [], "sucessoras": []}
-    connector = aiohttp.TCPConnector(limit=config.CONCURRENCY + 20, limit_per_host=config.PER_HOST * 2,
+    connector = ConectorSeguro(limit=config.CONCURRENCY + 20, limit_per_host=config.PER_HOST * 2,
                                      ttl_dns_cache=600)
     async with aiohttp.ClientSession(connector=connector) as session:
         # 1) posts do Blogger --------------------------------------------------------

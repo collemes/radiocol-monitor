@@ -576,7 +576,7 @@ if(first){
       say('','');
       var p=okbox.querySelector('.rcf-prot');
       if(!p){p=document.createElement('p');p.className='rcf-prot';okbox.insertBefore(p,okbox.querySelector('button'));}
-      p.innerHTML=j&&j.protocolo?'Protocolo: <b>'+j.protocolo+'</b>':'';
+      p.textContent=j&&j.protocolo?'Protocolo: '+j.protocolo:'';
       box.classList.add('rcf-done');
       okbox.focus();
       if(okbox.scrollIntoView)okbox.scrollIntoView({block:'center'});

@@ -73,7 +73,7 @@ LIMIT_POSTS = _int("LIMIT_POSTS", 0)
 SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = _int("SMTP_PORT", 465)
 SMTP_USER = os.environ.get("SMTP_USER", "")
-SMTP_PASS = os.environ.get("SMTP_PASS", "")
+SMTP_PASS = os.environ.pop("SMTP_PASS", "")   # sai do ambiente: o navegador do robô não herda a senha
 MAIL_TO = os.environ.get("MAIL_TO", "")
 MAIL_FROM = os.environ.get("MAIL_FROM", "") or SMTP_USER
 EMAIL_ALWAYS = _bool("EMAIL_ALWAYS", False)   # True = manda e-mail todo dia

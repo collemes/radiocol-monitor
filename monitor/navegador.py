@@ -79,7 +79,11 @@ class Navegador:
             kw = {"headless": True, "args": ["--autoplay-policy=no-user-gesture-required", "--mute-audio"]}
             if config.BROWSER_PATH:
                 kw["executable_path"] = config.BROWSER_PATH
-            self._browser = await self._pw.chromium.launch(**kw)
+            try:                                   # sites desconhecidos: Chromium dentro da caixa de areia
+                self._browser = await self._pw.chromium.launch(chromium_sandbox=True, **kw)
+            except Exception as ex:
+                print(f"[navegador] sandbox indisponível ({type(ex).__name__}); abrindo sem ela", flush=True)
+                self._browser = await self._pw.chromium.launch(**kw)
             return True
         except Exception as ex:
             print(f"[navegador] não abriu: {ex}", flush=True)

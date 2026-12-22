@@ -1,0 +1,9 @@
+# Avisa (por pull request) quando sai versão nova das dependências, que estão com versão fixa
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: monthly}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}

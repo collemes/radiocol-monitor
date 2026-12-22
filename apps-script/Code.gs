@@ -22,7 +22,10 @@ var CONFIG = {
   SHARDS: 32,
   EMAIL_SOLICITANTE: true,          // avisar quem pediu quando aprovar/recusar
   SHEET_NAME: 'Solicitações',
-  MAX_POR_HORA_POR_EMAIL: 5
+  MAX_POR_HORA_POR_EMAIL: 5,
+  MAX_POR_HORA_TOTAL: 40,           // todos os envios somados (segura robô de spam que troca de e-mail)
+  MAX_CAMPO: 2000,                  // tamanho máximo de cada campo
+  MAX_CAMPOS: 40
 };
 
 // Colunas da planilha (a ordem define a posição)
@@ -79,8 +82,9 @@ function norm_(s) {
 
 function mapear_(params) {
   var out = { outros: {} };
-  Object.keys(params).forEach(function (k) {
-    var v = String(params[k] || '').trim();
+  Object.keys(params).slice(0, CONFIG.MAX_CAMPOS).forEach(function (k) {
+    k = String(k).slice(0, 80);
+    var v = String(params[k] || '').trim().slice(0, CONFIG.MAX_CAMPO);
     if (!v) return;
     var n = norm_(k), campo = CAMPOS[k] || null;
     if (!campo && !ROTULOS[k]) {
@@ -127,13 +131,14 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var params = (e && e.parameter) || {};
+    if (e && e.postData && e.postData.length > 60000) return json_({ ok: false, erro: 'Envio muito grande.' });
     if (e && e.postData && /^\s*\{/.test(e.postData.contents || '')) {
-      try { params = JSON.parse(e.postData.contents); } catch (x) {}
+      try { params = JSON.parse(e.postData.contents) || {}; } catch (x) {}
     }
     var d = mapear_(params);
     if (d.honeypot) return json_({ ok: true });                       // robô de spam: ignora em silêncio
     if (!d.radio && !d.pagina) return json_({ ok: false, erro: 'Informe a rádio.' });
-    if (d.email && !limite_(d.email)) return json_({ ok: false, erro: 'Muitas solicitações. Tente mais tarde.' });
+    if (!limiteTotal_() || (d.email && !limite_(d.email))) return json_({ ok: false, erro: 'Muitas solicitações. Tente mais tarde.' });
 
     d.tipo = tipoNormal_(d.tipo || (d.pagina ? 'atualizar' : 'cadastrar'));
 
@@ -168,14 +173,14 @@ function doPost(e) {
       var k = c[0];
       if (k === 'outros') return Object.keys(d.outros).map(function (x) { return x + ': ' + d.outros[x]; }).join('\n');
       if (k === 'decisao') return 'Pendente';
-      if (k === 'bruto') return JSON.stringify(params);
+      if (k === 'bruto') return JSON.stringify(params).slice(0, 45000);
       return d[k] || '';
-    });
+    }).map(celula_);
     sh.appendRow(linha);
 
     MailApp.sendEmail({
       to: CONFIG.ADMIN_EMAIL,
-      subject: 'Radiocol: ' + d.tipo + ' — ' + (d.radio || d.pagina) + ' (' + d.protocolo + ')',
+      subject: linha_('Radiocol: ' + d.tipo + ' — ' + (d.radio || d.pagina) + ' (' + d.protocolo + ')'),
       htmlBody: '<p><b>' + esc_(d.tipo) + '</b> — ' + esc_(d.radio || '') + '</p>' +
         '<p>Página: ' + esc_(d.pagina || '—') + '<br>Stream pedido: ' + esc_(d.stream || '—') +
         '<br>Stream atual: ' + esc_(d.stream_atual || '—') + ' (' + esc_(d.situacao_atual || '') + ')' +
@@ -204,6 +209,13 @@ function tocou_(p) {
   var pid = String(p.p || '').replace(/\D/g, '').slice(0, 25);
   var u = String(p.u || '').slice(0, 400);
   if (!pid || !/^https?:\/\//i.test(u)) return json_({ ok: false });
+  // só aceita aviso de post que existe e do endereço que está publicado agora (impede aviso falso e lotar as Propriedades)
+  if (!avisoValido_(pid, u)) return json_({ ok: false });
+  var cache = CacheService.getScriptCache();
+  if (String(p.ok) !== '1') {                                    // falhas: no máximo 1 por post a cada 30 min
+    if (cache.get('er_' + pid)) return json_({ ok: true });
+    cache.put('er_' + pid, '1', 1800);
+  }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return json_({ ok: false, ocupado: true });
   try {
@@ -221,6 +233,20 @@ function tocou_(p) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function avisoValido_(pid, u) {
+  var n = shard_(pid), cache = CacheService.getScriptCache(), txt = cache.get('shard_' + n);
+  try {
+    if (!txt) {
+      var r = UrlFetchApp.fetch(CONFIG.PAGES_BASE + 'r/' + n + '.json', { muteHttpExceptions: true });
+      if (r.getResponseCode() !== 200) return false;
+      txt = r.getContentText();
+      try { cache.put('shard_' + n, txt, 600); } catch (x) {}     // grande demais para o cache: segue sem ele
+    }
+    var e = JSON.parse(txt)[pid];
+    return !!e && (e.u === u || e.o === u);
+  } catch (err) { return false; }
 }
 
 function relatorioTocou_() {
@@ -261,6 +287,20 @@ function limite_(email) {
   cache.put(k, String(n + 1), 3600);
   return true;
 }
+
+function limiteTotal_() {
+  var cache = CacheService.getScriptCache(), n = Number(cache.get('lim_total') || 0);
+  if (n >= CONFIG.MAX_POR_HORA_TOTAL) return false;
+  cache.put('lim_total', String(n + 1), 3600);
+  return true;
+}
+
+// Texto do formulário que começa com = + - @ viraria FÓRMULA na planilha (ex.: =IMPORTXML(...) enviando os
+// dados dos outros solicitantes para fora). O apóstrofo faz a planilha tratar como texto comum.
+function celula_(v) {
+  return typeof v === 'string' && /^[\s\u0000-\u001f]*[=+\-@]/.test(v) ? "'" + v : v;
+}
+function linha_(s) { return String(s).replace(/[\r\n]+/g, ' ').slice(0, 200); }
 
 // ---------------------------------------------------------------- decisão
 function aoEditar(e) {
@@ -339,7 +379,7 @@ function esc_(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function avisar_(email, assunto, texto) {
   if (!CONFIG.EMAIL_SOLICITANTE || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) return;
-  MailApp.sendEmail({ to: email, subject: assunto, body: texto, replyTo: CONFIG.ADMIN_EMAIL, name: 'Radiocol' });
+  MailApp.sendEmail({ to: email, subject: linha_(assunto), body: texto, replyTo: CONFIG.ADMIN_EMAIL, name: 'Radiocol' });
 }
 
 function planilha_() {

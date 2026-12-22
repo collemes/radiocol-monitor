@@ -201,7 +201,12 @@ Formulário do site ──► Apps Script ──► Planilha Google (privada) �
 - **Segurança e privacidade**: nome, e-mail e telefone de quem pediu ficam só na planilha; para o GitHub
   vão apenas os dados públicos da emissora. O token do GitHub fica guardado no Apps Script, nunca no site.
   O robô recusa links inválidos e ignora qualquer campo extra. O campo "Não preencha" segura robôs
-  de spam, e há limite de 5 envios por hora por e-mail. Nada vai ao ar sem a sua aprovação.
+  de spam, e há limite de 5 envios por hora por e-mail e 40 por hora no total. Nada vai ao ar sem a sua aprovação.
+- **Proteções (22/12/2026)**: texto que começa com `= + - @` entra na planilha como texto, nunca como fórmula; o aviso
+  "tocou no Brasil" só vale para post existente e com o endereço publicado; o robô recusa endereços de rede interna
+  (`monitor/rede.py`), abre sites no Chromium isolado e sem a senha do e-mail; dependências e actions têm versão fixa
+  (o Dependabot avisa das novas). Crie o token do GitHub com validade de 90 dias e troque-o ao vencer.
+  Ao atualizar o `Code.gs`, use *Implantar → Gerenciar implantações → Editar → Nova versão* para manter a mesma URL.
 
 ### Instalação (~15 minutos)
 

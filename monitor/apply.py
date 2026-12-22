@@ -19,6 +19,7 @@ from .checker import Checker
 from .extract import digits
 from .extras import contact_pairs
 from .notify import write_public
+from .rede import ConectorSeguro
 from .run import load, save, today
 
 ALLOWED = {"id", "tipo", "post", "post_id", "stream", "whatsapp", "telefone", "nota"}
@@ -102,7 +103,7 @@ async def main():
         msgs.append("marcado como removido: o robô deixa de monitorar (apague ou despublique o post no Blogger)")
     else:
         if req.get("stream"):
-            async with aiohttp.ClientSession() as s:
+            async with aiohttp.ClientSession(connector=ConectorSeguro()) as s:
                 res = await Checker(s).check(req["stream"])
             entry["stream"] = req["stream"]
             rec.update(stream=req["stream"], source="manual", fail_count=0, last_check=today(),
