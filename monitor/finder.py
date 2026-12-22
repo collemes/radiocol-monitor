@@ -198,6 +198,31 @@ def frente_ssl(url: str):
     return servidores, porta, list(dict.fromkeys([x for x in (proprio, "/stream", "/;", "/live") if x])), nome
 
 
+BRLOGIC_RE = re.compile(r"^servidor(\d{1,3})(?:-(\d))?\.brlogic\.com$")
+
+
+def brlogic_irmaos(url: str):
+    """Brlogic: servidorNN.brlogic.com e servidorNN-K.brlogic.com (K = 1..5) são o MESMO servidor NN com nomes
+    diferentes; o painel move a conta da rádio entre eles mantendo a porta (Sousa FM :7014 servidor34 -> 34-5,
+    Gabriela :7734 24 <-> 24-1, Vibe :8180 36 -> 36-5, Clube :7108 39 -> 39-2… — nos posts e diretórios, mesma
+    porta no mesmo NN é sempre a mesma emissora). Devolve os endereços com a MESMA porta e o MESMO caminho nos
+    outros nomes do servidor NN; [] se não for Brlogic com porta própria. Nunca outro NN (a porta se repete entre
+    servidores diferentes com rádios diferentes)."""
+    try:
+        p = urlsplit(url or "")
+        porta = p.port
+    except ValueError:
+        return []
+    m = BRLOGIC_RE.match((p.hostname or "").lower())
+    if not m or porta in (None, 80, 443):
+        return []
+    nn, k = m.group(1), m.group(2)
+    nomes = [f"servidor{nn}"] + [f"servidor{nn}-{i}" for i in range(1, 6)]
+    atual = f"servidor{nn}" + (f"-{k}" if k else "")
+    cam = p.path or "/live"
+    return [f"https://{h}.brlogic.com:{porta}{cam}" for h in nomes if h != atual]
+
+
 def stmip_player(host, p):
     """(servidor, porta) do player do painel StmIP; [] se não for. "01" também é escrito "1" (1.stmip.net)."""
     srv = porta = None
@@ -570,6 +595,9 @@ class Finder:
             return achado
         if so_outro:
             return None
+        achado = await self.from_brlogic_porta(rec)
+        if achado:
+            return achado
         achado = await self.from_catalogo_provedor(rec)
         if achado:
             return achado
@@ -640,6 +668,20 @@ class Finder:
         if len(tocaram) != 1:
             return None
         return {"url": tocaram[0], "source": f"mesma porta da rádio no servidor do provedor ({nome})",
+                "confidence": "high", "score": 0.95}
+
+    async def from_brlogic_porta(self, rec):
+        """Brlogic servidorNN[-K]:PORTA parou (404, recusa, sem DNS) -> a MESMA porta e o mesmo ponto nos outros
+        nomes do servidor NN (brlogic_irmaos). Só aplica se UM só tocar (dois tocando = dúvida, não troca)."""
+        irmaos = brlogic_irmaos(rec.get("stream") or "")
+        if not irmaos:
+            return None
+        res = await asyncio.gather(*(self.c.check(u) for u in irmaos))
+        tocaram = [u for u, r in zip(irmaos, res) if audio_ok(u, r)]
+        if len(tocaram) != 1:
+            return None
+        return {"url": tocaram[0], "source": f"mesma porta da rádio em outro nome do servidor Brlogic "
+                                             f"({_host(tocaram[0])})",
                 "confidence": "high", "score": 0.95}
 
     @staticmethod

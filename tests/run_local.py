@@ -708,6 +708,46 @@ async def _kshost_porta():
 
 asyncio.run(_kshost_porta())
 
+
+# ----- regra nova (2026-12-22): Brlogic servidorNN <-> servidorNN-K com a MESMA porta (mesmo servidor NN)
+async def _brlogic_porta():
+    global bad
+    _i = finder.brlogic_irmaos("https://servidor34.brlogic.com:7014/live")
+    if "https://servidor34-5.brlogic.com:7014/live" not in _i or len(_i) != 5 \
+            or "https://servidor34.brlogic.com:7014/live" in _i:
+        bad += 1; print("FALHOU brlogic_irmaos servidor34 -> 34-1..34-5", _i)
+    _i = finder.brlogic_irmaos("https://servidor28-1.brlogic.com:8028/live")
+    if "https://servidor28.brlogic.com:8028/live" not in _i or any("28-1." in x for x in _i):
+        bad += 1; print("FALHOU brlogic_irmaos servidor28-1 -> 28 e 28-K", _i)
+    # nunca outro número de servidor, nem sem porta própria, nem outro provedor
+    if any("servidor35" in x or "servidor3." in x for x in finder.brlogic_irmaos("https://servidor34.brlogic.com:7014/live")) \
+            or finder.brlogic_irmaos("https://servidor34.brlogic.com/live") \
+            or finder.brlogic_irmaos("https://servidor34.outro.com:7014/live") \
+            or finder.brlogic_irmaos("https://play.brlogic.co/radio/238c5d72358a4355"):
+        bad += 1; print("FALHOU: brlogic_irmaos só no mesmo servidor NN com porta própria")
+    f = finder.Finder.__new__(finder.Finder)
+    f.c = _Chk({"https://servidor34-5.brlogic.com:7014/live"})
+    r = await f.from_brlogic_porta({"stream": "https://servidor34.brlogic.com:7014/live", "reason": "HTTP 404"})
+    if not r or r["url"] != "https://servidor34-5.brlogic.com:7014/live" or r["confidence"] != "high":
+        bad += 1; print("FALHOU brlogic servidor34:7014 -> servidor34-5:7014", r)
+    # dois nomes tocando na mesma porta: dúvida, não troca
+    f.c = _Chk({"https://servidor34-5.brlogic.com:7014/live", "https://servidor34-2.brlogic.com:7014/live"})
+    if await f.from_brlogic_porta({"stream": "https://servidor34.brlogic.com:7014/live"}):
+        bad += 1; print("FALHOU: brlogic com dois nomes tocando na mesma porta não pode trocar")
+    # a mesma porta em OUTRO servidor (servidor35) não conta
+    f.c = _Chk({"https://servidor35.brlogic.com:7014/live"})
+    if await f.from_brlogic_porta({"stream": "https://servidor34.brlogic.com:7014/live"}):
+        bad += 1; print("FALHOU: brlogic não pode ir para outro servidor NN")
+    # entra pela busca de variações (from_variants)
+    f.c = _Chk({"https://servidor40-2.brlogic.com:7008/live"})
+    f._listas = {}
+    r = await f.from_variants({"stream": "https://servidor40-5.brlogic.com:7008/live",
+                               "reason": "sem conexão (ConnectionRefusedError)", "post_candidates": []})
+    if not r or r["url"] != "https://servidor40-2.brlogic.com:7008/live":
+        bad += 1; print("FALHOU: from_variants deve achar a porta em outro nome do servidor Brlogic", r)
+
+asyncio.run(_brlogic_porta())
+
 # ----- regra nova (2026-11-28): achado de confiança alta que só não foi aplicado porque a cota de "conferir no
 # Radiocol" acabou fica PENDENTE e volta na frente da fila no dia seguinte (antes esperava 7 dias como sugestão)
 _sg = lambda fonte, score=0.95, url="https://novo.com.br:8000/live": {"url": url, "source": fonte, "score": score}
