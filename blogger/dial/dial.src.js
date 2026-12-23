@@ -1302,6 +1302,7 @@
    '#rcdial .mo-p{position:absolute;bottom:-6%;border-radius:50%;background:radial-gradient(circle,#fff,rgba(255,255,255,0) 70%);opacity:0;animation:mopt linear infinite}@keyframes mopt{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}15%{opacity:.85}100%{transform:translate3d(var(--dx,30px),-115vh,0) scale(1.2);opacity:0}}'+
    '#rcdial .sv-m[data-m=motivacao] .sv-mv{position:relative;z-index:2;max-width:min(92%,1100px)}'+
    '#rcdial .mo-brand{display:flex;align-items:center;gap:10px;padding:7px 16px 7px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:800 clamp(11px,2.2cqmin,15px) Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff}#rcdial .mo-brand i{width:9px;height:9px;border-radius:50%;background:#fde68a;box-shadow:0 0 12px #fde68a}'+
+   '#rcdial .sv-m[data-m=motivacao] .sv-logo-m{--sv:rgba(255,255,255,.55);width:min(52cqw,300px);filter:drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 6px 16px rgba(6,12,32,.45)) drop-shadow(0 0 26px rgba(255,255,255,.45))}'+
    '#rcdial .sv-m[data-m=motivacao] .sv-mo-k{margin-top:3.2cqmin;color:#fff;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.35)}'+
    '#rcdial .sv-m[data-m=motivacao] .sv-mo{margin-top:2.4cqmin;display:block;max-width:min(92cqw,1040px);font:800 clamp(26px,7.4cqmin,74px)/1.18 Sora,Inter,sans-serif;letter-spacing:-.01em;text-wrap:balance;color:#fff;opacity:1;animation:none;text-shadow:0 3px 26px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}'+
    '#rcdial .sv-mo .w{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) scale(.96);filter:blur(8px);animation:mow .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.075s + .15s);margin:0 .12em}@keyframes mow{to{opacity:1;transform:none;filter:blur(0)}}'+
@@ -1316,7 +1317,6 @@
     var bg=document.createElement('div');bg.className='mo-bg';bg.id='rd-moBg';bg.setAttribute('aria-hidden','true');
     bg.innerHTML='<div class="mo-sc" id="rd-moA"></div><div class="mo-sc" id="rd-moB"></div><div class="mo-vg"></div><div id="rd-moP"></div>';
     pn.insertBefore(bg,pn.firstChild);
-    var lg=pn.querySelector('.sv-logo');if(lg){var b=document.createElement('div');b.className='mo-brand';b.innerHTML='<i></i>Radiocol Brasil';lg.parentNode.replaceChild(b,lg);}
     var mo=$('svMo');if(mo&&!pn.querySelector('.mo-bar')){var br=document.createElement('div');br.className='mo-bar';br.id='rd-moBar';br.innerHTML='<i></i>';mo.parentNode.insertBefore(br,mo.nextSibling);}
     var pp='',r=moRnd(99);for(var i=0;i<22;i++){var s=(3+r()*7).toFixed(1);pp+='<span class="mo-p" style="left:'+(r()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;--dx:'+((r()*2-1)*80).toFixed(0)+'px;animation-duration:'+(11+r()*14).toFixed(1)+'s;animation-delay:'+(-r()*20).toFixed(1)+'s"></span>';}
     $('moP').innerHTML=pp;
