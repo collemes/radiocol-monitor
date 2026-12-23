@@ -1,0 +1,870 @@
+<!-- ===== Botão "Instalar o app" (cole no início do HTML da página do dial) ===== -->
+<style>
+#rcapp{display:none;align-items:center;gap:14px;margin:0 0 16px;padding:12px 14px;border-radius:18px;color:#dbe6ff;
+ background:linear-gradient(165deg,#22304f 0%,#111b33 55%,#0a1124 100%);box-shadow:0 10px 30px -18px rgba(8,16,40,.7);font:400 14px/1.4 Inter,system-ui,sans-serif}
+#rcapp.on{display:flex}
+#rcapp img{width:48px;height:48px;border-radius:13px;flex:none;background:#fff}
+#rcapp .t{flex:1;min-width:0}
+#rcapp .t b{display:block;color:#fff;font:700 15px/1.25 Sora,Inter,sans-serif}
+#rcapp .t span{color:#9fb3d6;font-size:13px}
+#rcapp button{font:inherit;cursor:pointer;border:0}
+#rcapp .go{flex:none;padding:10px 16px;border-radius:12px;color:#fff;font-weight:700;white-space:nowrap;
+ background:linear-gradient(180deg,#3b82f6,#2457d6);box-shadow:0 4px 12px rgba(47,107,255,.45)}
+#rcapp .x{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);color:#9fb3d6;font-size:18px;line-height:1}
+@media (max-width:480px){#rcapp{flex-wrap:wrap;position:relative;gap:10px 12px}#rcapp .t{flex:1 1 0;padding-right:34px}#rcapp .go{order:3;width:100%;padding:11px 16px}#rcapp .x{position:absolute;top:10px;right:10px}}
+#rcapp-sheet{position:fixed;inset:0;z-index:2147483600;display:none;align-items:flex-end;justify-content:center;background:rgba(4,9,22,.6)}
+#rcapp-sheet.on{display:flex}
+#rcapp-sheet .p{width:100%;max-width:460px;margin:0 10px 10px;padding:20px 20px 16px;border-radius:22px;background:#fff;color:#0e1a36;
+ font:400 15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+#rcapp-sheet h3{margin:0 0 10px;font:800 18px Sora,Inter,sans-serif}
+#rcapp-sheet ol{margin:0 0 14px;padding-left:22px}
+#rcapp-sheet li{margin:6px 0}
+#rcapp-sheet .ic{display:inline-block;min-width:22px;padding:0 5px;border:1px solid #cfd8ea;border-radius:6px;text-align:center;font-weight:700;color:#2457d6}
+#rcapp-sheet .ok{width:100%;padding:12px;border:0;border-radius:12px;background:#2457d6;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+#rcapp-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483600;display:none;padding:10px 16px;border-radius:12px;background:#0a1736;color:#fff;font:600 14px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#rcapp-toast.on{display:block}
+</style>
+
+<div id="rcapp" role="region" aria-label="Aplicativo Radiocol">
+  <img src="https://collemes.github.io/radiocol-monitor/app/icon-192.png" alt="" width="48" height="48">
+  <div class="t"><b>Radiocol na tela inicial</b><span>Abra o dial com um toque, como um aplicativo.</span></div>
+  <button type="button" class="go">Instalar o app</button>
+  <button type="button" class="x" aria-label="Agora não">&times;</button>
+</div>
+<div id="rcapp-sheet" role="dialog" aria-modal="true" aria-labelledby="rcapp-h"><div class="p">
+  <h3 id="rcapp-h">Adicionar à tela inicial</h3>
+  <ol id="rcapp-steps"></ol>
+  <button type="button" class="ok">Entendi</button>
+</div></div>
+<div id="rcapp-toast" role="status"></div>
+
+<script>
+(function(){
+  var BASE='https://collemes.github.io/radiocol-monitor/app/';
+  var d=document, w=window, ls={};
+  try{ls=w.localStorage||{}}catch(e){}
+
+  /* Se o tema ainda não tiver as linhas do app, coloca aqui (só nesta página). */
+  function addHead(tag,attrs,sel){ if(d.querySelector(sel)) return; var el=d.createElement(tag);
+    for(var k in attrs) el.setAttribute(k,attrs[k]); d.head.appendChild(el); }
+  addHead('link',{rel:'manifest',href:BASE+'manifest.webmanifest'},'link[rel="manifest"]');
+  addHead('link',{rel:'apple-touch-icon',href:BASE+'apple-touch-icon.png'},'link[rel="apple-touch-icon"]');
+  addHead('meta',{name:'apple-mobile-web-app-capable',content:'yes'},'meta[name="apple-mobile-web-app-capable"]');
+  addHead('meta',{name:'apple-mobile-web-app-title',content:'Radiocol'},'meta[name="apple-mobile-web-app-title"]');
+
+  var box=d.getElementById('rcapp'), sheet=d.getElementById('rcapp-sheet'), steps=d.getElementById('rcapp-steps'), toast=d.getElementById('rcapp-toast');
+  if(!box) return;
+
+  /* contagem anônima de instalações (planilha do Apps Script) */
+  var API='https://script.google.com/macros/s/AKfycbwZeUZNUYCP8l6_UvpkI4qafNoQE0U6z8XGVrDGqyysyP9NS5lXqNqLTN8tnLUW5oSJMg/exec';
+  function track(ev){ try{
+    var u=ls['rcdial-uid']; if(!u){u=(w.crypto&&w.crypto.randomUUID)?w.crypto.randomUUID():'u'+Math.random().toString(36).slice(2)+Date.now().toString(36); ls['rcdial-uid']=u;}
+    var ua0=navigator.userAgent||'', pl=/iPad|iPhone|iPod/.test(ua0)?'ios':(/Android/i.test(ua0)?'android':'desktop');
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'ev',ev:ev,u:u,p:pl}),keepalive:true}).catch(function(){});
+  }catch(e){} }
+  var mm=function(q){return w.matchMedia && w.matchMedia(q).matches};
+  var standalone = mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)') || mm('(display-mode: minimal-ui)') || w.navigator.standalone===true;
+  if(standalone){ try{ls.rcappInstalado=String(Date.now())}catch(e){} track('abriu_app'); return; }   /* já está aberto como app */
+
+  var ua=navigator.userAgent||'';
+  var ios=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var inapp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)|WhatsApp|TikTok|Twitter|Snapchat/i.test(ua);
+  var firefoxAndroid=android && /Firefox\//.test(ua);
+  var adiado = +(ls.rcappAdiado||0) > Date.now();
+  var deferred=null;
+
+  function show(){ if(!adiado) box.classList.add('on'); }
+  function hide(){ box.classList.remove('on'); }
+  function say(msg){ toast.textContent=msg; toast.classList.add('on'); setTimeout(function(){toast.classList.remove('on')},5000); }
+
+  function fillSteps(){
+    var h;
+    if(inapp){
+      h='<li>Este navegador do aplicativo não permite instalar.</li>'+
+        '<li>Toque em <span class="ic">⋮</span> ou <span class="ic">···</span> e escolha <b>Abrir no navegador</b> '+(ios?'(Safari)':'(Chrome)')+'.</li>'+
+        '<li>Lá, toque de novo em <b>Instalar o app</b>.</li>';
+    } else if(ios){
+      h='<li>Toque em <b>Compartilhar</b> <span class="ic">⬆</span>. No Safari do iOS 26, toque antes em <span class="ic">···</span>. No Chrome, ele fica no alto, à direita.</li>'+
+        '<li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li>'+
+        '<li>Deixe <b>Abrir como App Web</b> ligado, se aparecer, e toque em <b>Adicionar</b>.</li>';
+    } else {
+      h='<li>Toque no menu <span class="ic">⋮</span> do navegador.</li>'+
+        '<li>Escolha <b>Instalar</b> ou <b>Adicionar à tela inicial</b>.</li>'+
+        '<li>Confirme em <b>Adicionar</b>.</li>';
+    }
+    steps.innerHTML=h;
+  }
+  function openSheet(){ fillSteps(); sheet.classList.add('on'); sheet.querySelector('.ok').focus(); }
+  function closeSheet(){ sheet.classList.remove('on'); }
+
+  /* Android/Chrome, Samsung Internet, Edge e computador: instalação de verdade */
+  w.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; try{delete ls.rcappInstalado}catch(x){} show(); });
+  w.addEventListener('appinstalled',function(){ deferred=null; hide(); try{ls.rcappInstalado=String(Date.now())}catch(e){} track('instalou'); say('Pronto! O Radiocol está na sua tela inicial.'); });
+
+  /* iPhone, navegador de aplicativo (Instagram, Facebook) e Firefox: mostra as instruções */
+  var instT=+(ls.rcappInstalado||0), instRecente=instT>1 && (Date.now()-instT)<2*864e5;  /* se o app foi desinstalado, o aviso volta após 2 dias */
+  if(!instRecente && (ios || inapp || firefoxAndroid)) show();
+
+  box.querySelector('.go').addEventListener('click',function(){
+    track('clique');
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(r){ if(r && r.outcome==='accepted') hide(); });
+      deferred=null;
+    } else openSheet();
+  });
+  box.querySelector('.x').addEventListener('click',function(){
+    hide(); try{ls.rcappAdiado=String(Date.now()+14*864e5)}catch(e){}   /* volta em 14 dias */
+  });
+  sheet.addEventListener('click',function(e){ if(e.target===sheet || e.target.classList.contains('ok')) closeSheet(); });
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+})();
+</script>
+<!-- ===== fim do botão "Instalar o app" ===== -->
+
+
+<!-- ===== Dial Radiocol (cole no modo HTML da página) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+.rd-root{--navy:#0a1736;--blue:#2f6bff;--cyan:#22d3ee;--coral:#ff5a36;--bg:#eef2f9;--card:#fff;--tx:#0e1a36;--mut:#5a6a85;--bd:#dfe6f2;--soft:#e8efff;--ring:rgba(47,107,255,.35)}
+@media (prefers-color-scheme:dark){.rd-root{--bg:#060b18;--card:#101930;--tx:#e8eefb;--mut:#9aabc6;--bd:#213050;--soft:#16254a;--blue:#6b94ff}
+}
+#rcdial *{box-sizing:border-box}
+.rd-root{font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--tx)}
+#rcdial button,#rcdial select,#rcdial input{font:inherit;color:inherit}
+#rcdial button{cursor:pointer}
+#rcdial :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+#rcdial .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 22px Sora,sans-serif}
+#rcdial .brand i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#2f6bff,#22d3ee);display:grid;place-items:center}
+#rcdial .brand b{color:#7dd3fc}
+#rcdial .rd-sub{margin:0 0 20px;color:var(--mut);max-width:620px}
+#rcdial /* ===== APARELHO ===== */
+.radio{position:relative;border-radius:30px;padding:18px 20px 20px;color:#dbe6ff;
+ background:linear-gradient(165deg,#22304f 0%,#111b33 45%,#0a1124 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 -2px 0 rgba(0,0,0,.4) inset,0 30px 60px -20px rgba(8,16,40,.55),0 8px 16px rgba(8,16,40,.25)}
+#rcdial .r-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+#rcdial .logo{position:relative;display:block;flex:none;height:44px;aspect-ratio:379/110;background:var(--lg) center/contain no-repeat;filter:drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff) drop-shadow(0 3px 7px rgba(0,0,0,.5));transform-origin:50% 60%}
+#rcdial .logo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) 0 0/260% 100% no-repeat;background-position:125% 0;-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;animation:rdshine 5s ease-in-out infinite}
+@keyframes rdshine{0%{background-position:125% 0}38%,100%{background-position:-25% 0}}
+#rcdial .radio.playing .logo{animation:rdlogo 1.5s ease-in-out infinite}
+@keyframes rdlogo{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.045)}}
+#rcdial .model{font:600 10.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:#7f90b5}
+#rcdial .leds{margin-left:auto;display:flex;gap:14px;font:600 10px Inter;letter-spacing:.12em;color:#7f90b5}
+#rcdial .leds span{display:flex;align-items:center;gap:6px}
+#rcdial .leds i{width:8px;height:8px;border-radius:50%;background:#26324f;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;transition:.25s}
+#rcdial .leds .on i{background:var(--c,#34d399);box-shadow:0 0 10px var(--c,#34d399)}
+#rcdial .band{display:flex;background:#070d1c;border-radius:12px;padding:3px;box-shadow:0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.5) inset}
+#rcdial .band button{border:0;background:none;color:#8696b8;font:700 12px Sora,sans-serif;letter-spacing:.08em;padding:7px 18px;border-radius:9px;transition:.2s}
+#rcdial .band button[aria-pressed=true]{background:linear-gradient(180deg,#3b82f6,#2457d6);color:#fff;box-shadow:0 2px 8px rgba(47,107,255,.5)}
+#rcdial .r-body{display:grid;grid-template-columns:96px minmax(0,1fr) 210px;gap:18px;align-items:stretch}
+#rcdial .grille{border-radius:18px;background:radial-gradient(circle,#05091a 1.7px,transparent 2.2px) 0 0/11px 11px,linear-gradient(180deg,#1a2744,#121c35);box-shadow:0 2px 10px rgba(0,0,0,.55) inset,0 1px 0 rgba(255,255,255,.08);min-height:190px;position:relative}
+#rcdial .grille::after{content:"";position:absolute;left:14px;right:14px;bottom:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.08)}
+#rcdial .screen{border-radius:20px;padding:14px 16px 12px;background:radial-gradient(120% 90% at 50% 0%,#0f2a44 0%,#071526 55%,#040b17 100%);box-shadow:0 0 0 1px rgba(125,211,252,.12) inset,0 8px 24px rgba(0,0,0,.6) inset,0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden;min-width:0}
+#rcdial .screen::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 32%);pointer-events:none}
+#rcdial .lcd-top{display:flex;align-items:center;gap:12px;font:600 10.5px Inter;letter-spacing:.14em;color:#4f86a8;text-transform:uppercase}
+#rcdial .lcd-top .st{margin-left:auto;color:#7dd3fc}
+#rcdial .sig{display:flex;gap:2px;align-items:flex-end;height:12px}
+#rcdial .sig i{width:4px;background:#17324b;border-radius:1px;transition:.2s}
+#rcdial .sig i:nth-child(1){height:4px}
+#rcdial .sig i:nth-child(2){height:6px}
+#rcdial .sig i:nth-child(3){height:8px}
+#rcdial .sig i:nth-child(4){height:10px}
+#rcdial .sig i:nth-child(5){height:12px}
+#rcdial .sig i.on{background:#7dd3fc;box-shadow:0 0 6px #38bdf8}
+#rcdial .lcd-main{display:flex;align-items:flex-end;gap:10px 22px;margin:8px 0 12px;flex-wrap:wrap}
+#rcdial .freq{display:flex;align-items:baseline;gap:8px;color:#9be7ff;text-shadow:0 0 18px rgba(56,189,248,.65);line-height:1}
+#rcdial .freq b{font:800 clamp(48px,9cqw,72px) Sora,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#rcdial .freq u{text-decoration:none;font:700 15px Sora,sans-serif;color:#4f9cc4;letter-spacing:.08em}
+#rcdial .who{min-width:0;flex:1 1 240px;padding-bottom:6px;min-height:132px}
+#rcdial .who strong{display:block;font:700 20px/1.2 Sora,sans-serif;color:#fff;text-wrap:balance}
+#rcdial .who span{display:block;color:#8fb3cc;font-size:14px;margin-top:2px}
+#rcdial .who .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#rcdial .chip{white-space:nowrap;font:600 11px Inter;padding:3px 10px;border-radius:99px;background:rgba(125,211,252,.12);color:#9be7ff;border:1px solid rgba(125,211,252,.22)}
+#rcdial .chip.g{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent);color:#fff}
+#rcdial button.chip{cursor:pointer}
+#rcdial .static .freq,#rcdial .static .who strong{opacity:.9}
+#rcdial .noise{display:none;color:#6f93ab}
+#rcdial .static .noise{display:block}
+#rcdial .static .who .real{display:none}
+#rcdial .eq{display:none;gap:3px;align-items:flex-end;height:26px;margin-left:6px}
+#rcdial .playing.locked .eq{display:flex}
+#rcdial .eq i{width:4px;background:linear-gradient(#7dd3fc,#2f6bff);border-radius:2px;height:30%;animation:rdeq .9s ease-in-out infinite alternate}
+#rcdial .eq i:nth-child(2n){animation-duration:.6s}
+#rcdial .eq i:nth-child(3n){animation-duration:1.1s}
+#rcdial .eq i:nth-child(4){animation-delay:.2s}
+#rcdial .eq i:nth-child(5){animation-delay:.4s}
+@keyframes rdeq{to{height:100%}}
+#rcdial /* escala */
+.scalewrap{padding:0 4px}
+#rcdial .scale{position:relative;height:96px;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 14px}
+#rcdial .scale::before{content:"";position:absolute;left:-14px;right:-14px;top:0;bottom:0;border-radius:12px;background:linear-gradient(180deg,rgba(125,211,252,.08),rgba(125,211,252,.02));box-shadow:0 0 0 1px rgba(125,211,252,.1) inset}
+#rcdial .tk{position:absolute;top:30px;width:1px;height:10px;background:#3b6b8c;transform:translateX(-.5px)}
+#rcdial .tk.m{height:18px;background:#7fb6d6}
+#rcdial .tk.n{height:24px;width:2px;background:#bfe6f7}
+#rcdial .lb{white-space:nowrap;position:absolute;top:8px;transform:translateX(-50%);font:600 11px Inter;color:#9ccbe3;font-variant-numeric:tabular-nums}
+#rcdial .mk{position:absolute;top:58px;width:14px;margin-left:-7px;height:30px;border:0;background:none;padding:0;cursor:pointer}
+#rcdial .mk::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--c);opacity:.95;box-shadow:0 0 8px var(--c)}
+#rcdial .mk.dim::before{opacity:.18;box-shadow:none}
+#rcdial .mk:hover::before,#rcdial .mk.cur::before{width:4px;left:5px}
+#rcdial .mk.cur::after{content:"";position:absolute;left:3px;top:-6px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+#rcdial .needle{position:absolute;top:2px;bottom:2px;width:0;transition:left .28s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
+#rcdial .needle::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--coral);box-shadow:0 0 10px var(--coral),0 0 24px rgba(255,90,54,.55);border-radius:2px}
+#rcdial .needle::after{content:"";position:absolute;left:-6px;top:-1px;border:6px solid transparent;border-top:8px solid var(--coral);border-bottom:0}
+#rcdial .dragging .needle{transition:none}
+#rcdial .webmsg{display:none;position:absolute;inset:0;border-radius:12px;place-content:center;justify-items:center;gap:3px;text-align:center;background:linear-gradient(180deg,#07142b,#040b17);color:#9be7ff;font:600 13px Inter;z-index:4;padding:10px;cursor:default;pointer-events:none}
+#rcdial .webmsg .wn{font:800 22px Sora,sans-serif;color:#e8f6ff;letter-spacing:.04em}#rcdial .webmsg .wn b{color:#38bdf8}
+#rcdial .webmsg .wc{font:700 14px Inter;color:#9be7ff}#rcdial .webmsg .wh{font:500 11px Inter;color:#6f87b3}
+#rcdial .isweb .webmsg{display:grid}
+#rcdial .isweb #rd-ticks,#rcdial .isweb #rd-marks,#rcdial .isweb .needle,#rcdial .isweb .scale~*{visibility:hidden}
+#rcdial .range{display:flex;justify-content:space-between;font:600 10px Inter;letter-spacing:.12em;color:#4f86a8;padding:6px 14px 0;text-transform:uppercase}
+#rcdial /* controles */
+.controls{display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:center}
+#rcdial .knobs{display:flex;align-items:flex-end;gap:16px}
+#rcdial .knob{position:relative;border-radius:50%;touch-action:none;cursor:grab;outline-offset:6px;flex:none}
+#rcdial .knob.big{width:128px;height:128px}
+#rcdial .knob.sm{width:60px;height:60px}
+#rcdial .knob:active{cursor:grabbing}
+#rcdial .knob .ring{position:absolute;inset:-7px;border-radius:50%;background:repeating-conic-gradient(from -140deg,rgba(125,211,252,.35) 0 1deg,transparent 1deg 10deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%)}
+#rcdial .knob .rot{position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(circle at 50% 50%,#1b2542 0 52%,transparent 53%),repeating-conic-gradient(#4a5878 0 4deg,#2a3552 4deg 8deg);
+ box-shadow:0 10px 18px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.15) inset,0 0 0 2px #0a1124}
+#rcdial .knob .rot::before{content:"";position:absolute;inset:18%;border-radius:50%;background:conic-gradient(from 20deg,#37446a,#8a99bd,#3a4768,#9fb0d3,#37446a);box-shadow:0 3px 8px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.4) inset}
+#rcdial .knob .rot::after{content:"";position:absolute;left:50%;top:7%;width:5px;height:20%;margin-left:-2.5px;border-radius:3px;background:var(--coral);box-shadow:0 0 8px var(--coral)}
+#rcdial .knob.sm .rot::after{width:3px;margin-left:-1.5px}
+#rcdial .cap{font:700 10px Inter;letter-spacing:.16em;color:#7f90b5;text-transform:uppercase;text-align:center;margin-top:9px}
+#rcdial .kcol{display:flex;flex-direction:column;align-items:center}
+#rcdial .btns{display:flex;gap:8px}
+#rcdial .rb{width:46px;height:40px;border:0;border-radius:12px;display:grid;place-items:center;color:#dbe6ff;background:linear-gradient(180deg,#2d3b60,#1a2543);box-shadow:0 2px 0 #0a1124,0 4px 8px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.18) inset;transition:.12s}
+#rcdial .rb:active{transform:translateY(2px);box-shadow:0 0 0 #0a1124,0 1px 3px rgba(0,0,0,.4)}
+#rcdial .rb.pw{width:64px;background:linear-gradient(180deg,#3b82f6,#2457d6);box-shadow:0 2px 0 #12307f,0 6px 14px rgba(47,107,255,.5),0 1px 0 rgba(255,255,255,.35) inset}
+#rcdial .rb.pw[aria-pressed=true]{background:linear-gradient(180deg,#ff7a59,#e2441f);box-shadow:0 2px 0 #8f2410,0 6px 14px rgba(255,90,54,.5),0 1px 0 rgba(255,255,255,.35) inset}
+#rcdial .presets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+#rcdial .pre{border:0;border-radius:12px;padding:8px 6px 7px;text-align:center;color:#dbe6ff;background:linear-gradient(180deg,#25335a,#17223f);box-shadow:0 2px 0 #0a1124,0 1px 0 rgba(255,255,255,.14) inset;min-width:0}
+#rcdial .pre small{display:block;font:700 9.5px Inter;letter-spacing:.14em;color:#6f82ab}
+#rcdial .pre b{display:block;font:700 14px Sora,sans-serif;white-space:nowrap}
+#rcdial .pre em{display:block;font:500 10.5px Inter;color:#8fa3c9;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcdial .pre.empty b{color:#4a5a80}
+#rcdial .pre.act{background:linear-gradient(180deg,#2f6bff,#2149b8);box-shadow:0 2px 0 #12307f,0 0 18px rgba(47,107,255,.5)}
+#rcdial .pre.act small,#rcdial .pre.act em{color:#cfe0ff}
+#rcdial .hint{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;color:var(--mut);font-size:13px}
+#rcdial .hint form{display:flex;gap:8px;margin-left:auto}
+#rcdial .hint input{width:150px;padding:9px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--card)}
+#rcdial .hint button{border:0;background:var(--blue);color:#fff;font-weight:600;padding:9px 16px;border-radius:11px}
+#rcdial .msg{min-height:20px;font-size:13px;color:var(--mut);margin-top:6px}
+#rcdial /* ===== LISTA ===== */
+.finder{margin-top:34px}
+#rcdial .finder .rd-h{font:800 24px Sora,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+#rcdial .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 10px}
+#rcdial .filters select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+#rcdial .chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#rcdial .gc{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:500;font-size:14px;display:flex;align-items:center;gap:7px}
+#rcdial .gc i{width:8px;height:8px;border-radius:50%;background:var(--c,#94a3b8)}
+#rcdial .gc[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#rcdial .bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:5px;border-radius:16px;background:rgba(125,140,190,.12);border:1px solid var(--bd);overflow-x:auto;scrollbar-width:none}
+#rcdial .bar button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:9px 14px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
+#rcdial .bar button:hover{color:var(--blue);background:rgba(56,140,255,.1)}#rcdial .bar button:active{transform:scale(.96)}
+#rcdial .bar .ti{width:18px;height:18px;flex:none;overflow:visible}
+#rcdial .bar .nb{min-width:20px;padding:1px 6px;border-radius:99px;background:rgba(56,140,255,.18);color:var(--blue);font:800 11px/18px Inter,sans-serif;text-align:center}
+#rcdial .bar .nb:empty{display:none}
+#rcdial .bar button[aria-selected=true] .ti-w path{animation:rdtw 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes rdtw{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
+#rcdial .bar button[aria-selected=true] .ti-h{animation:rdth 1.3s ease-in-out infinite}
+@keyframes rdth{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+#rcdial .bar button[aria-selected=true] .ti-s{animation:rdts 2s ease-in-out infinite}
+@keyframes rdts{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(20deg) scale(1.2)}}
+#rcdial .bar button[aria-selected=true] .ti-g{animation:rdtg 1.8s ease-in-out infinite}
+@keyframes rdtg{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(8deg)}}
+#rcdial .bar button:hover .ti{transform:scale(1.15);transition:transform .2s}
+@media (prefers-reduced-motion:reduce){#rcdial .bar .ti,#rcdial .bar .ti path{animation:none!important}}
+#rcdial .bar button[aria-selected=true]{color:#fff;background:linear-gradient(135deg,#2f7bff,#18b4f5);box-shadow:0 6px 16px -6px rgba(47,123,255,.7)}
+#rcdial .bar button[aria-selected=true] .nb{background:rgba(255,255,255,.28);color:#fff}
+#rcdial .bar .n{margin-left:auto;padding:0 10px;font-size:13px;color:var(--mut);white-space:nowrap}
+#rcdial .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#rcdial .rc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 14px;transition:.15s}
+#rcdial .rc:hover{border-color:var(--blue);box-shadow:0 8px 20px -10px rgba(47,107,255,.4)}
+#rcdial .rc.cur{border-color:var(--blue);box-shadow:0 0 0 3px var(--ring)}
+#rcdial .av{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;color:#fff;font:800 16px Sora,sans-serif;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+#rcdial .rc .in{min-width:0;flex:1}
+#rcdial .rc strong{display:block;font:700 15px/1.25 Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcdial .rc .m{font-size:13px;color:var(--mut)}
+#rcdial .pills{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+#rcdial .pill{font:700 11.5px Inter;border-radius:99px;padding:2px 10px;background:var(--blue);color:#fff;border:0}
+#rcdial .pill.o{background:var(--soft);color:var(--blue);font-weight:600;cursor:pointer}
+#rcdial .pill.st{background:#fff4d6;color:#8a5a00;font-weight:700}
+#rcdial .pill.st small{font-weight:600;opacity:.8}
+@media (prefers-color-scheme:dark){#rcdial .pill.st{background:#3a2f10;color:#fbbf24}
+}
+#rcdial .rk{font:800 14px Sora,sans-serif}
+#rcdial .rc strong a.nm{color:inherit;text-decoration:none}
+#rcdial .rc strong a.nm:hover{text-decoration:underline}
+#rcdial .seo{margin-top:34px;display:grid;gap:16px}
+#rcdial .seo-hd{padding:4px 2px}
+#rcdial .seo-k{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--soft);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+#rcdial .seo h2{font:800 clamp(20px,3.2vw,28px)/1.2 Sora,sans-serif;letter-spacing:-.015em;margin:0 0 10px}
+#rcdial .seo-hd p{margin:0;color:var(--mut);max-width:78ch}
+#rcdial .seo-box{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px 18px 20px;box-shadow:0 10px 30px -22px rgba(20,50,120,.5)}
+#rcdial .seo h3{font:800 16px Sora,sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+#rcdial .seo-g{display:grid;grid-template-columns:128px 1fr;gap:8px 16px;align-items:start;padding:12px 0;border-top:1px solid var(--bd)}
+#rcdial .seo-g:first-of-type{border-top:0;padding-top:0}
+#rcdial .seo-g h4{margin:0;padding-top:9px;display:flex;align-items:center;gap:8px;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#rcdial .seo-g h4 i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+#rcdial .seo-t,#rcdial .seo-c{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#rcdial .seo-t{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+#rcdial .seo-c{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#rcdial .seo-t li,#rcdial .seo-c li{margin:0;padding:0;list-style:none}
+#rcdial .seo-t a{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;border-radius:14px;border:1px solid var(--bd);background:var(--bg,transparent);color:var(--tx);text-decoration:none;font:600 13.5px/1.2 Inter,sans-serif;transition:transform .15s,border-color .15s,box-shadow .15s}
+#rcdial .seo-t a b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 12px Sora,sans-serif;background:linear-gradient(135deg,var(--c,#2f6bff),color-mix(in srgb,var(--c,#2f6bff) 55%,#0a1736))}
+#rcdial .seo-t a:hover,#rcdial .seo-t a:focus-visible{transform:translateY(-2px);border-color:var(--c,var(--blue));box-shadow:0 8px 18px -10px var(--c,var(--blue))}
+#rcdial .seo-c a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;color:var(--tx);text-decoration:none;font:700 14px/1.2 Inter,sans-serif;border:1px solid color-mix(in srgb,var(--c) 35%,var(--bd));background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);transition:transform .15s,box-shadow .15s}
+#rcdial .seo-c a i{font-style:normal;font-size:20px;line-height:1;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent)}
+#rcdial .seo-c a:hover,#rcdial .seo-c a:focus-visible{transform:translateY(-2px);box-shadow:0 10px 20px -12px var(--c)}
+#rcdial .seo-f details{border:1px solid var(--bd);border-radius:14px;padding:0 14px;margin-bottom:8px;background:var(--bg,transparent)}
+#rcdial .seo-f summary{cursor:pointer;font-weight:600;padding:13px 22px 13px 0;position:relative;list-style:none}
+#rcdial .seo-f summary::-webkit-details-marker{display:none}
+#rcdial .seo-f summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 20px/1 Inter,sans-serif;color:var(--blue)}
+#rcdial .seo-f details[open] summary::after{content:"\2212"}
+#rcdial .seo-f p{margin:0 0 14px;color:var(--mut)}
+@container rdial (max-width:640px){#rcdial .seo-g{grid-template-columns:1fr;gap:6px}
+#rcdial .seo-g h4{padding-top:0}
+#rcdial .seo-t{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rcdial .seo-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rcdial .seo-t a span{min-width:0;overflow-wrap:anywhere}
+#rcdial .seo-box{padding:16px 14px 18px}
+}
+#rcdial .rate{display:flex;align-items:center;flex-wrap:wrap;gap:0 2px;margin-top:6px}
+#rcdial .rate[hidden]{display:none}
+#rcdial .tl-ok i{width:9px;height:9px;border-radius:50%;background:#64748b;margin-right:7px;display:inline-block;vertical-align:middle;transition:.2s}
+#rcdial .tl-ok[aria-pressed=true]{border-color:#34d399;color:#d1fae5}
+#rcdial .tl-ok[aria-pressed=true] i{background:#34d399;box-shadow:0 0 8px #34d399}
+#rcdial .rs{border:0;background:none;padding:0 1px;min-width:26px;height:32px;font-size:22px;line-height:1;color:#3a4d78;cursor:pointer;transition:transform .12s,color .12s}
+#rcdial .rs.avg{color:#8f7a3f}
+#rcdial .rs.on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.55)}
+#rcdial .rate:hover .rs{color:#fbbf24}
+#rcdial .rate .rs:hover~.rs{color:#3a4d78;text-shadow:none}
+#rcdial .rs:active{transform:scale(1.2)}
+#rcdial .rt{margin-left:8px;font:600 12px Inter,sans-serif;color:#8fb0cc}
+#rcdial .rt b{color:#fbbf24;font-weight:700}
+#rcdial .heart,#rcdial .go{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:none;display:grid;place-items:center;color:var(--mut)}
+#rcdial .heart[aria-pressed=true]{color:#f59e0b;border-color:#f59e0b}
+#rcdial .go{background:var(--blue);border-color:var(--blue);color:#fff}
+#rcdial .none{grid-column:1/-1;text-align:center;color:var(--mut);padding:36px 10px;border:1px dashed var(--bd);border-radius:18px}
+#rcdial .foot{margin-top:26px;color:var(--mut);font-size:13px}
+#rcdial .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@container rdial (max-width:900px){#rcdial .r-body{grid-template-columns:1fr}
+#rcdial .grille{display:none}
+#rcdial .controls{flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:14px 20px}
+#rcdial .leds{margin-left:0;width:100%;order:5}
+}
+@container rdial (max-width:640px){#rcdial .grid{grid-template-columns:minmax(0,1fr)}
+#rcdial .filters{grid-template-columns:1fr}
+#rcdial .presets{grid-template-columns:repeat(3,1fr)}
+#rcdial .knob.big{width:112px;height:112px}
+#rcdial .hint form{margin-left:0;width:100%}
+#rcdial .hint input{flex:1;width:auto}
+#rcdial .lcd-main{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){#rcdial #rcdial *{animation:none!important;transition:none!important}
+}
+#rcdial .searchbox{margin-bottom:12px}
+#rcdial .searchbox input{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+#rcdial .more{display:block;margin:18px auto 0;padding:10px 24px;border:1px solid var(--bd);background:var(--card);border-radius:99px;font-weight:600}
+#rcdial .more[hidden]{display:none}
+#rcdial .mk.c2::before{box-shadow:0 0 12px var(--c)}
+#rcdial .mk.c3::before{width:3px;left:5.5px;box-shadow:0 0 14px var(--c)}
+#rcdial .chip a,#rcdial a.chip{text-decoration:none;color:inherit}
+#rcdial .filters select:disabled{opacity:.6}
+#rcdial .mk.c1{height:20px}
+#rcdial .mk.c2{height:26px}
+#rcdial .db{position:absolute;bottom:8px;height:var(--h);min-width:2px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+#rcdial .db::before{content:"";display:block;width:calc(100% - 1px);min-width:2px;height:100%;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,var(--t,#7dd3fc),var(--b,#2563eb));opacity:.9;transition:filter .15s,transform .15s}
+#rcdial .db.l1{--t:#7dd3fc;--b:#1d4ed8}
+#rcdial .db.l2{--t:#22d3ee;--b:#2563eb}
+#rcdial .db.l3{--t:#a78bfa;--b:#4f46e5}
+#rcdial .db.l4{--t:#f472b6;--b:#7c3aed}
+#rcdial .db.l4::before{box-shadow:0 0 10px rgba(244,114,182,.55)}
+#rcdial .db:hover::before{filter:brightness(1.35);transform:scaleY(1.08);transform-origin:bottom}
+#rcdial .db.cur::before{background:linear-gradient(180deg,#fff,#ffb199 40%,var(--coral));opacity:1;box-shadow:0 0 12px rgba(255,90,54,.7)}
+#rcdial .scale::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.35),transparent);pointer-events:none}
+#rcdial .dens-l{display:none;align-items:center;justify-content:center;gap:8px;margin-top:4px;font:600 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5f8fb0}
+#rcdial .dens-l i{width:84px;height:6px;border-radius:9px;background:linear-gradient(90deg,#7dd3fc,#22d3ee,#a78bfa,#f472b6)}
+#rcdial .dens-l b{font-weight:600;color:#7fb6d6;margin-left:6px;letter-spacing:.04em;text-transform:none}
+#rcdial .scalewrap.dense .dens-l{display:flex}
+@container rdial (max-width:640px){#rcdial .dens-l b{display:none}
+#rcdial .dens-l i{width:56px}
+}
+.rd-root{container:rdial/inline-size}
+#rcdial .region{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px 18px 18px;margin-bottom:18px;box-shadow:0 10px 30px -18px rgba(20,50,120,.45)}
+#rcdial .rg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+#rcdial .rg-h b{font:800 18px Sora,sans-serif;letter-spacing:-.01em}
+#rcdial .rg-h span{color:var(--mut);font-size:13.5px}
+#rcdial .rg-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#rcdial .rg-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+#rcdial .rg-f>span,#rcdial .rg-t>span{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#rcdial .rg-f select,#rcdial .rg-f input{width:100%;padding:12px 13px;border:1.5px solid var(--bd);border-radius:13px;background:var(--bg);font-size:15px}
+#rcdial .rg-f select:focus,#rcdial .rg-f input:focus{border-color:var(--blue)}
+#rcdial .rg-f select:disabled{opacity:.55}
+#rcdial .rg-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+#rcdial .seg{display:inline-flex;background:var(--bg);border:1.5px solid var(--bd);border-radius:13px;padding:3px;max-width:100%;flex-wrap:wrap}
+#rcdial .seg button{border:0;background:none;padding:8px 18px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut)}
+#rcdial .seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(47,107,255,.35)}
+#rcdial .scope{display:inline-block;margin:8px 0 0;font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc;background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.25);border-radius:99px;padding:4px 12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container rdial (max-width:760px){#rcdial .rg-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container rdial (max-width:520px){#rcdial .rg-g{grid-template-columns:minmax(0,1fr)}
+#rcdial .seg button{padding:8px 12px}
+}
+#rcdial .rg-n{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13.5px}
+#rcdial .rg-n[hidden]{display:none}
+#rcdial .rg-n button{border:0;background:var(--blue);color:#fff;font-weight:600;border-radius:99px;padding:6px 14px;font-size:13px}
+#rcdial .hint button,#rcdial .hint form button{white-space:nowrap;flex:none}
+#rcdial .hint input{min-width:0}
+#rcdial .seg button,#rcdial .rg-n button,#rcdial .gc,#rcdial .more,#rcdial .pill,#rcdial .chip,#rcdial .pre b{white-space:nowrap}
+@container rdial (max-width:640px){#rcdial .rd-main{display:flex;flex-direction:column}
+#rcdial .region,#rcdial .rg-g{display:contents}
+#rcdial .rd-intro{display:none}
+#rcdial .rg-s{order:1;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 14px 14px;margin-bottom:12px;box-shadow:0 10px 30px -18px rgba(20,50,120,.45)}
+#rcdial .radio{order:2}
+#rcdial .rg-n{order:3}
+#rcdial .rg-h{order:4;margin:20px 0 10px}
+#rcdial .rg-f:not(.rg-s){order:5;margin-bottom:12px}
+#rcdial .rg-t{order:6;margin-top:0}
+#rcdial .hint{order:7}
+#rcdial .msg{order:8}
+#rcdial .finder{order:9}
+#rcdial .seo{order:10}
+#rcdial .hint form{display:flex;gap:8px;width:100%}
+#rcdial .hint input{flex:1 1 0;width:auto}
+}
+#rcdial .bar{flex-wrap:nowrap}
+#rcdial .bar button{white-space:nowrap}
+@container rdial (max-width:520px){#rcdial .bar button{padding:9px 11px;font-size:13px}#rcdial .bar .n{display:none}}
+#rcdial .homec{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#ffd27a;padding:1px 9px 1px 7px;border-radius:999px;background:rgba(255,190,70,.14);box-shadow:0 0 0 1px rgba(255,190,70,.45);animation:rdhome 2s ease-in-out infinite}
+#rcdial .homec i{width:8px;height:8px;border-radius:50%;background:#ffb43c;flex:none;animation:rdhomed 1.4s ease-out infinite}
+@keyframes rdhome{0%,100%{box-shadow:0 0 0 1px rgba(255,190,70,.45),0 0 0 0 rgba(255,180,60,.0)}50%{box-shadow:0 0 0 1px rgba(255,190,70,.9),0 0 14px 3px rgba(255,180,60,.45)}}
+@keyframes rdhomed{0%{box-shadow:0 0 0 0 rgba(255,180,60,.8)}100%{box-shadow:0 0 0 9px rgba(255,180,60,0)}}
+@media (prefers-reduced-motion:reduce){#rcdial .homec,#rcdial .homec i{animation:none}
+}
+#rcdial .r-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:14px}
+#rcdial .tl{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+#rcdial .tl span{font:700 10px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f93c0}
+#rcdial .tl select{width:100%;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid rgba(125,211,252,.25);background:#16213f;color:#dbe6ff;font:600 14px Inter,system-ui,sans-serif}
+#rcdial .tl-b{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(125,211,252,.25);background:linear-gradient(180deg,#2d3b60,#1a2543);color:#dbe6ff;font:700 13px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer}
+#rcdial .tl-b[hidden]{display:none}
+#rcdial .tl-bm.hint{box-shadow:0 0 0 3px rgba(251,191,36,.6)}#rcdial .tl-bm:hover svg{animation:rdbm .6s ease}@keyframes rdbm{50%{transform:scale(1.3) rotate(15deg)}}
+#rcdial .tl-b:active{transform:translateY(1px)}
+#rcdial .tl-b span{font:inherit;letter-spacing:0;text-transform:none;color:inherit}
+#rcdial .radio.pfs{position:fixed;inset:0;z-index:2147483000;margin:0;max-width:none;width:auto;border-radius:0;overflow:auto}
+#rcdial .radio.fs{display:flex;flex-direction:column;justify-content:flex-start;border-radius:0;max-width:none;width:100%;height:100%;min-height:100%;overflow:auto;box-sizing:border-box;padding:clamp(14px,3vw,40px)}
+#rcdial .radio.fs .r-body,#rcdial .radio.fs .r-tools,#rcdial .radio.fs .presets,#rcdial .radio.fs .r-top{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+#rcdial .radio.fs .freq b{font-size:clamp(56px,min(13vw,20vh),170px)}
+#rcdial .radio.fs>.r-top{margin-top:auto}
+#rcdial .radio.fs>.presets{margin-bottom:auto}
+#rcdial .radio.fs .r-find{max-width:420px}
+#rcdial .radio.fs .who strong{font-size:clamp(22px,3.6vw,48px)}
+#rcdial .radio.fs .tl-fs span{display:none}
+#rcdial .radio.svon{overflow:hidden!important}
+#rcdial .radio.fs,#rcdial .radio.pfs{scrollbar-width:thin;direction:ltr}
+#rcdial .saver{position:absolute;inset:0;z-index:60;display:none;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#0d2347 0%,#060d20 60%,#02050f 100%);cursor:none;border-radius:inherit}
+#rcdial .saver.on{display:block}
+#rcdial .sv-w{position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:2px solid rgba(80,170,255,.35);animation:rdsvw 9s ease-out infinite;opacity:0}
+#rcdial .sv-w:nth-child(2){animation-delay:3s}
+#rcdial .sv-w:nth-child(3){animation-delay:6s}
+@keyframes rdsvw{0%{transform:scale(.3);opacity:.7}100%{transform:scale(5);opacity:0}}
+#rcdial .sv-box{--sv:hsl(210 95% 66%);position:absolute;left:0;top:0;width:min(86%,560px);padding:22px 26px 20px;border-radius:26px;text-align:center;color:#e8f1ff;background:rgba(10,20,45,.62);box-shadow:0 0 0 1px rgba(125,211,252,.22),0 0 60px -10px var(--sv);backdrop-filter:blur(4px);will-change:transform;transition:box-shadow .6s}
+#rcdial .sv-logo{width:min(82%,380px);aspect-ratio:379/110;margin:0 auto;background:var(--lg) center/contain no-repeat;filter:drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff) drop-shadow(0 0 22px var(--sv));transition:filter .6s}
+#rcdial .sv-br{font:800 clamp(12px,2.4vw,20px) Sora,sans-serif;letter-spacing:.7em;margin:4px 0 0 .7em;color:#8fb4e8}
+#rcdial .sv-url{font:600 clamp(12px,2vw,16px) Inter,sans-serif;color:var(--sv);margin-top:10px;transition:color .6s}
+#rcdial .sv-now{margin-top:16px;padding-top:14px;border-top:1px solid rgba(125,211,252,.2)}
+#rcdial .sv-f{font:800 clamp(24px,5vw,44px) Sora,sans-serif;color:#9be7ff;text-shadow:0 0 18px rgba(56,189,248,.6)}
+#rcdial .sv-n{font:700 clamp(15px,2.6vw,24px) Sora,sans-serif;margin-top:4px}
+#rcdial .sv-c{font:500 clamp(12px,2vw,16px) Inter,sans-serif;color:#8fa6cf;margin-top:2px}
+#rcdial .sv-eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:28px;margin-top:14px}
+#rcdial .sv-eq i{width:6px;border-radius:3px;background:var(--sv);height:30%;animation:rdsve 1.1s ease-in-out infinite alternate;transition:background .6s}
+#rcdial .sv-eq i:nth-child(2){animation-delay:-.3s}
+#rcdial .sv-eq i:nth-child(3){animation-delay:-.6s}
+#rcdial .sv-eq i:nth-child(4){animation-delay:-.2s}
+#rcdial .sv-eq i:nth-child(5){animation-delay:-.8s}
+#rcdial .sv-eq i:nth-child(6){animation-delay:-.45s}
+#rcdial .sv-eq i:nth-child(7){animation-delay:-.1s}
+@keyframes rdsve{to{height:100%}}
+#rcdial .sv-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 12px Inter,sans-serif;color:#5d7399}
+@media (prefers-reduced-motion:reduce){#rcdial .sv-w,#rcdial .sv-eq i{animation:none!important}
+}
+@container rdial (max-width:640px){#rcdial .r-top{flex-wrap:wrap;gap:8px 10px}
+#rcdial .model{display:none}
+#rcdial .controls{flex-direction:column;align-items:stretch;gap:14px}
+#rcdial .knobs{justify-content:center;gap:30px}
+#rcdial .knob.big{width:84px;height:84px}
+#rcdial .knob.sm{width:52px;height:52px}
+#rcdial .knob{touch-action:pan-y}
+#rcdial .bmain{order:1;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:10px;width:100%}
+#rcdial .bmain .rb,#rcdial .bmain .rb.pw{width:auto;height:60px;border-radius:16px}
+#rcdial .baux{order:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}
+#rcdial .baux .rb{width:auto;height:42px}
+#rcdial .knobs{order:3;padding-top:4px;border-top:1px solid rgba(125,211,252,.12)}
+#rcdial .tl{flex:1 1 100%}
+#rcdial .tl-b{flex:1 1 0}
+#rcdial .screen{padding:12px 12px 10px}
+#rcdial .who{min-height:150px;align-content:start}
+#rcdial .lcd-main{min-height:0}
+#rcdial .screen,#rcdial .knobs,#rcdial .knob{overflow-anchor:none}
+}
+#rcdial .r-find{position:relative;display:flex;align-items:center;flex:1 1 230px;max-width:340px;min-width:0;color:#7f93c0}
+#rcdial .r-find svg{position:absolute;left:12px;pointer-events:none}
+#rcdial .r-find input{width:100%;min-height:40px;padding:8px 12px 8px 36px;border-radius:12px;border:1px solid rgba(125,211,252,.25);background:#070d1c;color:#dbe6ff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.45) inset;box-sizing:border-box}
+#rcdial .r-find input::placeholder{color:#6b7fa8;opacity:1}
+#rcdial .r-find input:focus{outline:0;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.3)}
+#rcdial .r-find.bad input{border-color:#ff5a36;box-shadow:0 0 0 3px rgba(255,90,54,.25)}
+@container rdial (max-width:900px){#rcdial .r-find{max-width:none}
+}
+@container rdial (max-width:640px){#rcdial .r-find{flex:1 1 100%;order:3}
+#rcdial .leds{order:5}
+}
+#rcdial .r-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;margin:0;padding:4px;list-style:none;background:#0d1730;border:1px solid rgba(125,211,252,.3);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.55);max-height:264px;overflow:auto}
+#rcdial .r-sug[hidden]{display:none}
+#rcdial .r-sug li{padding:10px 12px;border-radius:8px;color:#dbe6ff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+#rcdial .r-sug li small{color:#7f93c0;font-weight:600;margin-left:4px}
+#rcdial .r-sug li.on,#rcdial .r-sug li:hover{background:#1f3a6e}
+#rcdial .tl-b[aria-pressed=true]{background:linear-gradient(180deg,#3b82f6,#2457d6);border-color:#6b94ff;color:#fff}
+#rcdial .radio.fs .tl-fl span{display:none}
+.rd-fl .fl-bar{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-radius:18px;background:linear-gradient(180deg,#16244a,#0b1430);border:1px solid rgba(125,211,252,.28);box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.3);color:#dbe6ff;font-family:Inter,system-ui,sans-serif}
+.rd-fl .fl-info{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rd-fl .fl-info:active{cursor:grabbing}
+.rd-fl .fl-f{font:800 20px Sora,sans-serif;color:#9be7ff;text-shadow:0 0 12px rgba(56,189,248,.5);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-fl .fl-t{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rd-fl .fl-t b{font:700 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-fl .fl-t small{font:500 11.5px Inter,sans-serif;color:#8fa6cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-fl .fl-b{flex:none;width:38px;height:38px;border:0;border-radius:11px;display:grid;place-items:center;color:#dbe6ff;background:linear-gradient(180deg,#2d3b60,#1a2543);box-shadow:0 2px 0 #0a1124;cursor:pointer;padding:0}
+.rd-fl .fl-b:active{transform:translateY(1px)}
+.rd-fl .fl-b.fl-play{width:44px;background:linear-gradient(180deg,#3b82f6,#2457d6)}
+.rd-fl .fl-b.fl-play.on{background:linear-gradient(180deg,#ff7a59,#e2441f)}
+.rd-fl .fl-b.fl-x{width:28px;height:28px;background:none;box-shadow:none;color:#8fa6cf;border-radius:50%}
+.rd-root{--lg:url(data:image/webp;base64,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)}
+@container rdial (max-width:640px){#rcdial .logo{height:38px}
+}
+
+/* ===== ajustes 18/12: tela cheia no topo, flutuante ao lado da busca, faixa centralizada ===== */
+#rcdial .r-top .tl-ic{flex:none;width:42px;min-height:40px;padding:0}
+#rcdial .r-top .tl-ic span{display:none}
+#rcdial .r-fwrap{display:flex;align-items:center;gap:8px;flex:1 1 280px;max-width:390px;min-width:0}
+#rcdial .r-fwrap .r-find{flex:1 1 auto;max-width:none}
+#rcdial .radio.fs .r-fwrap{max-width:470px}
+#rcdial .hint input{width:210px}
+@container rdial (max-width:900px){#rcdial .r-fwrap{max-width:none}}
+@container rdial (max-width:640px){
+#rcdial .r-top{row-gap:0}
+#rcdial .r-fwrap{display:contents}
+#rcdial .r-top::after{content:"";flex-basis:100%;height:0;order:3}
+#rcdial .r-top .logo{order:0}
+#rcdial .r-top .tl-fs{order:1;margin-left:auto}
+#rcdial .r-top .tl-fl{order:2}
+#rcdial .band{order:4;flex:none;margin-top:10px}
+#rcdial .band button{padding:7px 8px;letter-spacing:.03em;font-size:11.5px}
+#rcdial .r-find svg{left:10px}
+#rcdial .r-find input{padding:8px 8px 8px 30px;font-size:13.5px}
+#rcdial .lcd-main{min-height:0;row-gap:4px}
+#rcdial .lcd-main .who{min-height:112px;padding-bottom:2px}
+#rcdial .lcd-main .who strong{font-size:16px;line-height:1.22}
+#rcdial .lcd-main .who span{font-size:12.5px}
+#rcdial .lcd-main .who .chips{margin-top:6px}
+#rcdial .r-top .r-fwrap .r-find{order:5;flex:1 1 0;max-width:none;margin-top:10px}
+#rcdial .r-find input{min-height:38px}
+#rcdial .leds{order:6;margin-top:10px}
+#rcdial .hint input{width:auto}
+}
+
+/* ===== 18/12 (2): protetores de tela, timer, compartilhar ===== */
+#rcdial .tl-x{flex:0 1 auto}
+#rcdial .tl-x svg{flex:none}
+#rcdial .sv-pick{margin-top:12px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(20,32,62,.96),rgba(10,18,40,.96));border:1px solid rgba(125,211,252,.25)}
+#rcdial .sv-pick[hidden]{display:none}
+#rcdial .sv-ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
+#rcdial .sv-ph b{font:700 15px Sora,sans-serif;color:#fff}
+#rcdial .sv-ph span{font:500 12.5px Inter,sans-serif;color:#8fa6cf}
+#rcdial .sv-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rcdial .sv-opt{display:flex;flex-direction:column;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#0b1630;border:1px solid rgba(125,211,252,.18);color:#dbe6ff;text-align:center}
+#rcdial .sv-opt b{display:block;padding:7px 4px;font:700 12.5px Inter,sans-serif}
+#rcdial .sv-opt[aria-pressed=true]{border-color:#6b94ff;box-shadow:0 0 0 2px #3b82f6;color:#fff}
+#rcdial .sv-opt .pv{position:relative;display:grid;place-items:center;height:58px;overflow:hidden}
+#rcdial .pv-classico{background:radial-gradient(120% 90% at 50% 40%,#0d2347,#02050f)}
+#rcdial .pv-box{width:46%;height:42%;border-radius:7px;background:rgba(10,20,45,.7);box-shadow:0 0 0 1px rgba(125,211,252,.4),0 0 14px -2px #38bdf8;transform:translate(-14%,10%)}
+#rcdial .pv-relogio{background:radial-gradient(120% 90% at 50% 40%,#123066,#030816)}
+#rcdial .pv-t{font:800 19px Sora,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 12px rgba(56,189,248,.6)}
+#rcdial .pv-vinil{background:linear-gradient(135deg,#1a1030,#060914)}
+#rcdial .pv-disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#0a1226 0 7%,#f4f7ff 8% 30%,transparent 31%),repeating-radial-gradient(circle,#202027 0 1.5px,#0b0b0e 1.5px 3px);box-shadow:0 0 12px -2px #a78bfa}
+#rcdial .pv-espectro{background:linear-gradient(#050b1c,#0a1736)}
+#rcdial .pv-bars{position:absolute;left:6%;right:6%;bottom:0;height:62%;background:repeating-linear-gradient(90deg,#38bdf8 0 5px,transparent 5px 8px);-webkit-mask:linear-gradient(to top,#000,transparent),radial-gradient(60% 120% at 50% 100%,#000 55%,transparent 56%);mask:radial-gradient(70% 130% at 50% 100%,#000 60%,transparent 61%)}
+#rcdial .pv-noturno{background:#000}
+#rcdial .pv-noturno .pv-t{color:#7d8ea8;font-weight:300;text-shadow:none}
+#rcdial .sv-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+#rcdial .sv-row label{display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#b9c8e6;flex:1 1 220px}
+#rcdial .sv-row select{min-height:38px;border-radius:10px;border:1px solid rgba(125,211,252,.25);background:#0b1630;color:#fff;padding:0 10px;font:600 13px Inter,sans-serif}
+#rcdial .sv-row .tl-b{flex:0 0 auto}
+#rcdial .sv-go{background:linear-gradient(180deg,#3b82f6,#2457d6);border-color:#6b94ff;color:#fff}
+
+#rcdial .saver{container-type:size}
+#rcdial .sv-m{display:none;position:absolute;inset:0;align-items:center;justify-content:center;overflow:hidden}
+#rcdial .saver[data-s=relogio] .sv-m[data-m=relogio],#rcdial .saver[data-s=tempo] .sv-m[data-m=tempo],#rcdial .saver[data-s=novas] .sv-m[data-m=novas],#rcdial .saver[data-s=frases] .sv-m[data-m=frases],#rcdial .saver[data-s=vinil] .sv-m[data-m=vinil],#rcdial .saver[data-s=espectro] .sv-m[data-m=espectro],#rcdial .saver[data-s=noturno] .sv-m[data-m=noturno]{display:flex}
+#rcdial .saver:not([data-s=classico]) .sv-box,#rcdial .saver:not([data-s=classico]) .sv-w{display:none}
+#rcdial .sv-mv{display:flex;flex-direction:column;align-items:center;text-align:center;color:#e8f1ff;max-width:92%;transition:transform 3s ease-in-out;will-change:transform}
+#rcdial .sv-m .sv-logo{--sv:#38bdf8;width:min(64cqw,340px)}
+#rcdial .sv-clk{font:800 clamp(56px,24cqmin,200px)/1 Sora,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 0 40px rgba(56,189,248,.45);font-variant-numeric:tabular-nums;margin-top:2cqmin}
+#rcdial .sv-dt{font:600 clamp(14px,3.6cqmin,26px) Inter,sans-serif;color:#8fb4e8;margin-top:8px}
+#rcdial .sv-dt:first-letter{text-transform:uppercase}
+#rcdial .sv-ln{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px;margin-top:4cqmin;font:700 clamp(15px,3.6cqmin,26px) Sora,sans-serif}
+#rcdial .sv-ln b{color:#9be7ff;text-shadow:0 0 14px rgba(56,189,248,.55)}
+#rcdial .sv-ln small{flex-basis:100%;font:500 clamp(12px,2.6cqmin,18px) Inter,sans-serif;color:#8fa6cf}
+#rcdial .saver[data-s=relogio]{background:radial-gradient(110% 90% at 50% 35%,#123066 0%,#071431 55%,#02050f 100%)}
+/* vinil */
+#rcdial .saver[data-s=vinil]{background:radial-gradient(90% 80% at 30% 40%,#2a1650 0%,#0c0a24 55%,#030409 100%)}
+#rcdial .sv-m[data-m=vinil] .sv-mv{flex-direction:row;gap:6cqmin;text-align:left}
+#rcdial .sv-dw{position:relative;width:min(56cqmin,440px);aspect-ratio:1;flex:none;border-radius:50%;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 90px -20px #a78bfa}
+#rcdial .sv-dw:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.09) 17%,transparent 23% 62%,rgba(255,255,255,.07) 67%,transparent 72%);pointer-events:none}
+#rcdial .sv-disc{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#1c1c22 0 2px,#0a0a0d 2px 4px);box-shadow:inset 0 0 0 3px #26262e;animation:rdspin 3.6s linear infinite}
+#rcdial .saver:not(.pl) .sv-disc{animation-duration:14s}
+#rcdial .sv-lbl{width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0a1226 0 5%,#f4f7ff 5.5% 100%);box-shadow:0 0 0 3px #0a0a0d}
+#rcdial .sv-lbl .sv-logo{width:78%;filter:none;margin:0}
+#rcdial .sv-vt{display:flex;flex-direction:column;gap:6px;min-width:0}
+#rcdial .sv-vt b{font:800 clamp(28px,8cqmin,64px)/1 Sora,sans-serif;color:#c4b5fd;text-shadow:0 0 18px rgba(167,139,250,.6)}
+#rcdial .sv-vt strong{font:700 clamp(17px,4.4cqmin,32px)/1.2 Sora,sans-serif;color:#fff}
+#rcdial .sv-vt span{font:500 clamp(13px,2.8cqmin,20px) Inter,sans-serif;color:#a7a3cf}
+#rcdial .sv-vt em{font:700 clamp(12px,2.4cqmin,16px) Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:#7dd3fc;margin-top:8px}
+@container (orientation:portrait){#rcdial .sv-m[data-m=vinil] .sv-mv{flex-direction:column;text-align:center}#rcdial .sv-dw{width:min(70cqw,440px)}}
+@keyframes rdspin{to{transform:rotate(360deg)}}
+/* espectro */
+#rcdial .saver[data-s=espectro]{background:linear-gradient(180deg,#030816 0%,#071430 60%,#0b1d45 100%)}
+#rcdial .sv-m[data-m=espectro]{align-items:flex-start}
+#rcdial .sv-m[data-m=espectro] .sv-mv{margin-top:9cqh}
+#rcdial .sv-clk-s{font-size:clamp(28px,8cqmin,64px);margin-top:3cqmin;color:#cfe8ff}
+#rcdial .sv-bars{position:absolute;left:0;right:0;bottom:0;height:44%;display:flex;align-items:flex-end;gap:.55%;padding:0 1.5%;animation:rdhue 30s linear infinite}
+#rcdial .sv-bars i{flex:1;height:100%;border-radius:6px 6px 0 0;background:linear-gradient(to top,#1d4ed8,#38bdf8 55%,#a5f3fc);transform-origin:bottom;transform:scaleY(var(--a,.2));animation:rdbar var(--d,1s) ease-in-out infinite alternate;opacity:.9}
+#rcdial .saver:not(.pl) .sv-bars i{animation-duration:3.2s;opacity:.45}
+@keyframes rdbar{from{transform:scaleY(var(--a,.15))}to{transform:scaleY(var(--b,.9))}}
+@keyframes rdhue{to{filter:hue-rotate(360deg)}}
+/* noturno */
+#rcdial .saver[data-s=noturno]{background:#000}
+#rcdial .sv-m[data-m=noturno] .sv-mv{opacity:.6}
+#rcdial .sv-m[data-m=noturno] .sv-clk{font-weight:300;color:#a9b8cf;text-shadow:none;font-size:clamp(52px,20cqmin,170px)}
+#rcdial .sv-m[data-m=noturno] .sv-ln{font-weight:600;color:#8c9ab0}
+#rcdial .sv-m[data-m=noturno] .sv-ln small{color:#6b7891}
+#rcdial .sv-m[data-m=noturno] .sv-logo{--sv:#1e293b;width:min(42cqw,210px);margin-top:5cqmin}
+#rcdial .saver:not([data-s=classico]) .sv-hint{color:#3e4f6e}
+/* compartilhar / incorporar */
+#rcdial .sh-mo{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#cfe0ff;cursor:pointer}#rcdial .sh-mo[hidden]{display:none}#rcdial .sh-mo b{font-weight:700;color:#fff}#rcdial .sh-mo input{width:18px;height:18px;accent-color:#38bdf8;flex:none}
+#rcdial .sh-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#rcdial .sh-row .tl-b{flex:0 1 auto}
+#rcdial .sh-noemb{margin:10px 0 0;font:500 13px Inter,sans-serif;color:#8fa6cf}
+#rcdial .sh-emb[hidden],#rcdial .sh-noemb[hidden],#rcdial .sh-cu[hidden]{display:none}
+#rcdial .sh-h{margin-top:14px;padding-top:12px;border-top:1px solid rgba(125,211,252,.18);font:700 14px Sora,sans-serif;color:#fff}
+#rcdial .sh-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#rcdial .sh-ch button{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid rgba(125,211,252,.25);background:#0b1630;color:#cfe0ff;font:600 12.5px Inter,sans-serif;cursor:pointer}
+#rcdial .sh-ch button[aria-pressed=true]{background:linear-gradient(180deg,#3b82f6,#2457d6);border-color:#6b94ff;color:#fff}
+#rcdial .sh-cu{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#rcdial .sh-cu label{display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#b9c8e6}
+#rcdial .sh-cu input{width:84px;min-height:36px;border-radius:10px;border:1px solid rgba(125,211,252,.25);background:#0b1630;color:#fff;padding:0 8px;font:600 13px Inter,sans-serif}
+#rcdial .sh-pvw{margin-top:12px;padding:10px;border-radius:14px;background:repeating-conic-gradient(#0d1934 0 25%,#0a1430 0 50%) 0 0/16px 16px;overflow:auto}
+#rcdial .sh-pvw iframe{display:block;border:0;border-radius:16px;max-width:100%;background:transparent}
+#rcdial .sh-pick textarea{display:block;width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px solid rgba(125,211,252,.25);background:#060d20;color:#cfe0ff;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical;box-sizing:border-box}
+/* previas dos novos */
+#rcdial .pv-tempo{background:radial-gradient(120% 90% at 30% 30%,#0e3a6e,#041024);gap:6px;grid-auto-flow:column}
+#rcdial .pv-w{font:700 13px Sora,sans-serif;font-style:normal;color:#fcd34d}
+#rcdial .pv-novas{background:linear-gradient(135deg,#0f2a1f,#041018)}
+#rcdial .pv-nv{width:62%;height:56%;border-radius:7px;background:linear-gradient(#34d399 0 22%,transparent 22% 34%,rgba(255,255,255,.75) 34% 52%,transparent 52% 64%,rgba(255,255,255,.35) 64% 78%,transparent 78%);opacity:.9}
+#rcdial .pv-frases{background:linear-gradient(135deg,#3b0d3a,#0b0b2a)}
+#rcdial .pv-fr{font:italic 700 10.5px/1.2 Sora,sans-serif;color:#fbcfe8;padding:0 6px}
+/* hora e tempo */
+#rcdial .saver[data-s=tempo]{background:radial-gradient(110% 90% at 30% 25%,#0e3a6e 0%,#06183a 55%,#02050f 100%)}
+#rcdial .sv-tw{display:flex;align-items:center;justify-content:center;gap:5cqmin;margin-top:3cqmin;flex-wrap:wrap}
+#rcdial .sv-tw .sv-clk{margin:0}
+#rcdial .sv-wx{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding-left:5cqmin;border-left:2px solid rgba(125,211,252,.3);min-width:0}
+#rcdial .sv-wx.nod{border-left:0;padding-left:0;align-items:center;text-align:center}
+#rcdial .wx-t{font:800 clamp(44px,17cqmin,150px)/1 Sora,sans-serif;color:#fcd34d;text-shadow:0 0 30px rgba(251,191,36,.45)}
+#rcdial .wx-d{font:600 clamp(14px,3.2cqmin,24px) Inter,sans-serif;color:#e8f1ff;margin-top:6px}
+#rcdial .wx-c{font:500 clamp(12px,2.6cqmin,18px) Inter,sans-serif;color:#8fb4e8;margin-top:2px}
+#rcdial .sv-on{font-size:clamp(13px,2.8cqmin,20px)}
+@container (orientation:portrait){#rcdial .sv-wx{border-left:0;padding-left:0;align-items:center;text-align:center}}
+/* radios novas */
+#rcdial .saver[data-s=novas]{background:radial-gradient(100% 90% at 50% 30%,#0c3527 0%,#051a1a 55%,#02060a 100%)}
+#rcdial .sv-m[data-m=novas] .sv-logo{--sv:#34d399;width:min(50cqw,280px)}
+#rcdial .nv-h{margin-top:3cqmin;font:800 clamp(12px,2.6cqmin,18px) Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#34d399}
+#rcdial .nv-card{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:2.5cqmin;padding:3cqmin 6cqmin;border-radius:22px;background:rgba(6,30,28,.6);box-shadow:0 0 0 1px rgba(52,211,153,.25),0 0 60px -18px #34d399;opacity:0;transform:translateY(8px)}
+#rcdial .nv-card.in{animation:rdin .7s ease forwards}
+#rcdial .nv-f{font:800 clamp(26px,8cqmin,60px)/1 Sora,sans-serif;color:#a7f3d0}
+#rcdial .nv-n{font:700 clamp(18px,5cqmin,38px)/1.2 Sora,sans-serif;color:#fff;max-width:80cqw}
+#rcdial .nv-c{font:500 clamp(13px,2.8cqmin,20px) Inter,sans-serif;color:#9fc9bb}
+#rcdial .nv-d{font:600 clamp(12px,2.4cqmin,16px) Inter,sans-serif;font-style:normal;color:#6ee7b7;margin-top:4px}
+#rcdial .nv-d:empty{display:none}
+#rcdial .nv-l{margin-top:2.5cqmin;max-width:84cqw;font:500 clamp(11px,2.2cqmin,15px) Inter,sans-serif;color:#5f8f82}
+#rcdial .sv-m[data-m=novas] .sv-clk-s{font-size:clamp(22px,6cqmin,44px);color:#cdeee2;text-shadow:none}
+/* frases */
+#rcdial .saver[data-s=frases]{background:radial-gradient(90% 80% at 70% 20%,#3b0d3a 0%,#140a30 50%,#03030c 100%)}
+#rcdial .sv-logo-b{--sv:#f472b6;width:min(70cqw,420px)}
+#rcdial .sv-fr{margin-top:5cqmin;max-width:min(86cqw,900px);font:italic 700 clamp(20px,6cqmin,52px)/1.25 Sora,sans-serif;color:#fff;text-wrap:balance;opacity:0;text-shadow:0 0 30px rgba(244,114,182,.35)}
+#rcdial .sv-fr.in{animation:rdin 1s ease forwards}
+#rcdial .sv-ft{display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:4cqmin;font:700 clamp(14px,3cqmin,22px) Sora,sans-serif;color:#f9a8d4}
+#rcdial .sv-ft em{font:700 clamp(12px,2.4cqmin,16px) Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:#c4b5fd}
+@keyframes rdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#rcdial .nv-card,#rcdial .sv-fr{animation:none!important;opacity:1;transform:none}#rcdial .sv-disc,#rcdial .sv-bars,#rcdial .sv-bars i{animation:none!important}#rcdial .sv-mv{transition:none}}
+@container rdial (max-width:640px){
+#rcdial .sv-opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#rcdial .sv-opt .pv{height:46px}
+#rcdial .sv-opt b{font-size:11.5px;padding:6px 2px}
+#rcdial .pv-t{font-size:15px}
+#rcdial .tl-x{flex:1 1 0;padding:0 8px}
+}
+@container rdial (max-width:520px){
+#rcdial .tl-x:not(.on) span{display:none}
+#rcdial .tl-x{min-width:44px}
+}
+
+/* anti-trepidacao 2026-12-18 */
+#rcdial .lcd-main .who{height:152px;min-height:0;overflow:hidden;box-sizing:border-box;align-self:flex-end;contain:layout}
+#rcdial .lcd-main .who strong{display:flex;align-items:safe flex-end;height:2.44em;overflow:hidden}
+#rcdial #rd-lMeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcdial .lcd-main .who .chips{flex-wrap:nowrap;overflow:hidden;min-width:0}
+#rcdial .lcd-main .who .chips .chip{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#rcdial .lcd-main .who .chips .chip.alt{flex-shrink:0}
+#rcdial .lcd-main .who .rate{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+#rcdial .lcd-main .who .rate .rt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@container rdial (max-width:640px){
+#rcdial .lcd-main .who{height:132px}
+}
+@container rdial (max-width:460px){
+#rcdial .lcd-main .who .chips:has(.alt) a.chip{font-size:0;flex-shrink:1}
+#rcdial .lcd-main .who .chips:has(.alt) a.chip::after{content:"\2197";font-size:12px}
+#rcdial .lcd-main .who .chips .chip.g{flex-shrink:0;max-width:40%}
+}
+#rcdial .radio.fs .lcd-main .who{height:calc(2.44 * clamp(22px,3.6vw,48px) + 104px)}
+
+/* 22/12/2026: protetor Motivacao, temperatura de onde estou, modo TV, volume igual */
+#rcdial .saver[data-s=motivacao] .sv-m[data-m=motivacao]{display:flex}
+#rcdial .saver[data-s=motivacao]{background:linear-gradient(130deg,#1e1b4b 0%,#7c2d12 38%,#c2410c 55%,#b45309 68%,#1e3a8a 100%);background-size:320% 320%;animation:rdmobg 45s ease-in-out infinite alternate}
+@keyframes rdmobg{from{background-position:0% 40%}to{background-position:100% 60%}}
+#rcdial .sv-logo-m{--sv:#fdba74;width:min(44cqw,250px)}
+#rcdial .sv-mo-k{margin-top:3cqmin;font:800 clamp(12px,2.6cqmin,18px)/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#fde68a}
+#rcdial .sv-mo{margin-top:3cqmin;max-width:min(88cqw,980px);min-height:2.5em;display:flex;align-items:center;justify-content:center;font:700 clamp(22px,6.6cqmin,60px)/1.25 Sora,sans-serif;color:#fff;text-wrap:balance;opacity:0;text-shadow:0 2px 22px rgba(0,0,0,.35),0 0 40px rgba(253,186,116,.35)}
+#rcdial .sv-mo.in{animation:rdin 1.2s ease forwards}
+#rcdial .sv-m[data-m=motivacao] .sv-ft{color:#fde68a}
+#rcdial .sv-m[data-m=motivacao] .sv-ft em{color:#fed7aa}
+#rcdial .sv-m[data-m=motivacao] .sv-ln b{color:#fff7ed;text-shadow:0 0 14px rgba(251,146,60,.6)}
+@media (prefers-reduced-motion:reduce){#rcdial .saver[data-s=motivacao]{animation:none}#rcdial .sv-mo{animation:none!important;opacity:1}}
+#rcdial .pv-motivacao{background:linear-gradient(135deg,#7c2d12,#c2410c 50%,#1e3a8a)}
+#rcdial .pv-mo{font:700 10.5px/1.2 Sora,sans-serif;font-style:normal;color:#fff7ed;padding:0 6px}
+#rcdial .sv-opts{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+#rcdial .wx-me{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:center;margin-top:2.6cqmin;padding:.5em 1em;border-radius:99px;background:rgba(125,211,252,.1);font:600 clamp(12px,2.6cqmin,19px) Inter,sans-serif;color:#bae6fd}
+#rcdial .wx-me b{font:800 clamp(16px,3.8cqmin,30px) Sora,sans-serif;color:#fff}
+#rcdial .wx-me em{font-style:normal}
+#rcdial .wx-me[hidden]{display:none}
+#rcdial .sv-me{display:flex;gap:9px;align-items:flex-start;margin:12px 0 2px;font:500 13px/1.4 Inter,system-ui,sans-serif;cursor:pointer}
+#rcdial .sv-me input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#3b82f6}
+#rcdial .tl-b[hidden]{display:none!important}
+#rcdial.tv :focus{outline:4px solid #fbbf24!important;outline-offset:3px!important}
+#rcdial.tv .radio.fs .tl-b{min-height:50px}
+#rcdial.tv .radio.fs .rb:focus,#rcdial.tv .radio.fs .tl-b:focus{box-shadow:0 0 0 8px rgba(251,191,36,.28)!important}
+#rcdial .rd-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;width:max-content;max-width:min(92%,540px);padding:12px 16px;border-radius:14px;background:rgba(8,16,40,.95);border:1px solid rgba(125,211,252,.35);color:#f1f6ff;font:600 14px/1.45 Inter,system-ui,sans-serif;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);display:none;cursor:pointer}
+#rcdial .rd-toast.on{display:block}
+#rcdial .radio.fs .rd-toast{position:fixed;bottom:24px;font-size:16px}
+</style>
+<div id="rcForm" hidden></div>
+<div id="rcdial" class="rd-root">
+
+<div class="rd-main">
+<p class="sub rd-intro">Ouça rádios FM, AM e webradios ao vivo. Escolha o estado ou a cidade, gire o botão de sintonia ou use os botões anterior e próxima. Quando a agulha chega a uma frequência com emissoras, o aparelho trava o sinal.</p>
+
+<section class="region" id="rd-regiao" aria-label="Escolha a região">
+ <div class="rg-h"><b>Escolha a região</b><span>O dial passa a mostrar só as rádios da sua seleção.</span></div>
+ <div class="rg-g">
+  <label class="rg-f"><span>Estado</span><select id="rd-fUf" aria-label="Estado"><option value="">Todo o Brasil</option></select></label>
+  <label class="rg-f"><span>Cidade</span><select id="rd-fCid" aria-label="Cidade" disabled><option value="">Escolha um estado</option></select></label>
+ </div>
+ <div class="rg-t"><span>Tipo de emissora</span><div class="seg" id="rd-tseg" role="group" aria-label="Tipo de emissora"><button type="button" data-t="" aria-pressed="true">Todas</button><button type="button" data-t="FM" aria-pressed="false">FM</button><button type="button" data-t="AM" aria-pressed="false">AM</button><button type="button" data-t="Webradio" aria-pressed="false">Webradio</button></div></div>
+ <div class="rg-n" id="rd-nearBox" hidden></div>
+</section>
+
+<section class="radio" id="rd-radio" aria-label="Dial Radiocol">
+ <div class="r-top">
+  <span class="logo" role="img" aria-label="Radiocol Brasil"></span><button type="button" class="tl-b tl-fs tl-ic" id="rd-fsBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tela cheia</span></button><span class="model">Dial Brasil · RC-2000</span>
+  <div class="band" id="rd-band" role="group" aria-label="Faixa"><button type="button" data-b="FM" aria-pressed="true">FM</button><button type="button" data-b="AM" aria-pressed="false">AM</button><button type="button" data-b="WEB" aria-pressed="false">WEB</button></div>
+  <div class="r-fwrap"><div class="r-find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="rd-fcs" type="search" placeholder="Buscar cidade" aria-label="Buscar cidade" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rd-sug"><datalist id="rd-cl"></datalist><ul class="r-sug" id="rd-sug" role="listbox" hidden></ul></div><button type="button" class="tl-b tl-fl tl-ic" id="rd-flBtn" aria-pressed="false" aria-label="Player flutuante" title="Player flutuante: mini player que acompanha você ao rolar a página"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="11.5" y="11.5" width="7" height="5.5" rx="1.2" fill="currentColor" stroke="none"/></svg><span>Flutuante</span></button></div>
+  <div class="leds"><span id="rd-ledPlay" style="--c:#ff5a36"><i></i>No ar</span><span id="rd-ledLock" style="--c:#34d399"><i></i>Sintonia</span><span id="rd-ledSt" style="--c:#7dd3fc"><i></i>ST</span></div>
+ </div>
+ <div class="r-body">
+  <div class="grille" aria-hidden="true"></div>
+  <div class="screen" id="rd-screen">
+   <div class="lcd-top"><span id="rd-lBand">FM</span><span class="sig" id="rd-sig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="st" id="rd-lStat">Carregando…</span></div>
+   <div class="scope" id="rd-lScope" aria-live="polite">Todo o Brasil</div>
+   <div class="lcd-main">
+    <div class="freq"><b id="rd-lFreq">92,9</b><u id="rd-lUnit">MHz</u></div>
+    <div class="who" aria-live="polite">
+     <div class="real"><strong id="rd-lName">—</strong><span id="rd-lMeta"></span><div class="chips" id="rd-lChips"></div><div class="rate" id="rd-rate" role="radiogroup" aria-label="Avaliar esta r\u00e1dio" hidden></div></div>
+     <div class="noise"><strong>Sem estação</strong><span>Continue girando para achar uma rádio.</span></div>
+    </div>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div class="scalewrap"><div class="scale" id="rd-scale" role="presentation"><div id="rd-ticks"></div><div id="rd-marks"></div><div class="needle" id="rd-needle"></div><div class="webmsg" id="rd-webmsg"></div></div>
+   <div class="dens-l" aria-hidden="true"><span>menos</span><i></i><span>mais emissoras</span><b id="rd-dens"></b></div>
+   <div class="range"><span id="rd-rMin">76</span><span id="rd-rMid">MHz</span><span id="rd-rMax">108</span></div></div>
+  </div>
+  <div class="controls">
+   <div class="knobs">
+    <div class="kcol"><div class="knob big" id="rd-knob" tabindex="0" role="slider" aria-label="Sintonia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="ring"></div><div class="rot" id="rd-kRot"></div></div><div class="cap">Sintonia</div></div>
+    <div class="kcol"><div class="knob sm" id="rd-vol" tabindex="0" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><div class="rot" id="rd-vRot"></div></div><div class="cap">Volume</div></div>
+   </div>
+   <div class="btns bmain">
+    <button class="rb" id="rd-prev" type="button" aria-label="Estação anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12l-8.5-6zM21 6v12l-8.5-6z"/></svg></button>
+    <button class="rb pw" id="rd-play" type="button" aria-pressed="false" aria-label="Ouvir"><svg id="rd-icoPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="rb" id="rd-next" type="button" aria-label="Próxima estação"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
+   </div>
+   <div class="btns baux">
+    <button class="rb" id="rd-fine-" type="button" aria-label="Sintonia fina, diminuir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button class="rb" id="rd-fine+" type="button" aria-label="Sintonia fina, aumentar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="rb" id="rd-save" type="button" aria-label="Guardar nos presets" title="Guardar nos presets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div class="r-tools">
+  <label class="tl tl-g"><span>Gênero</span><select id="rd-fGen" aria-label="Gênero da rádio"><option value="">Todos os gêneros</option></select></label>
+  <button type="button" class="tl-b" id="rd-cityTg" hidden aria-label="Alternar entre só a cidade e cidades vizinhas"></button>
+  <button type="button" class="tl-b tl-ok" id="rd-okTg" hidden aria-pressed="true" title="Esconde rádios que o robô do Radiocol detectou sem áudio"><i aria-hidden="true"></i><span>Só rádios no ar</span></button>
+  
+  <button type="button" class="tl-b tl-bm" id="rd-bmBtn" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos do navegador"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/></svg><span>Favoritos</span></button>
+  <button type="button" class="tl-b tl-x" id="rd-slBtn" aria-pressed="false" aria-label="Timer para desligar o rádio" title="Desligar o rádio sozinho depois de um tempo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Timer</span></button><button type="button" class="tl-b tl-x" id="rd-shBtn" aria-pressed="false" aria-expanded="false" aria-controls="rd-shPick" aria-label="Compartilhar ou incorporar esta rádio" title="Compartilhar ou incorporar esta rádio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Compartilhar</span></button><button type="button" class="tl-b tl-x" id="rd-svBtn" aria-pressed="false" aria-expanded="false" aria-controls="rd-svPick" aria-label="Escolher o protetor de tela" title="Escolher o protetor de tela da tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg><span>Protetor</span></button><button type="button" class="tl-b tl-x" id="rd-veBtn" hidden aria-pressed="true" aria-label="Volume igual entre as rádios" title="Volume igual entre as rádios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5c1 1.4 1 3.6 0 5M20 7c2 2.8 2 7.2 0 10"/></svg><span>Volume igual</span></button><button type="button" class="tl-b tl-x" id="rd-tvBtn" aria-pressed="false" aria-label="Modo TV: tela cheia e navegação pelo controle remoto" title="Modo TV: tela cheia e navegação pelo controle remoto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="12.5" rx="2"/><path d="M8 21h8M9 2.5l3 2.5 3-2.5"/></svg><span>Modo TV</span></button><button type="button" class="tl-b tl-x" id="rd-caBtn" hidden aria-label="Transmitir o som para TV ou caixa de som" title="Transmitir o som para TV ou caixa de som (Chromecast, AirPlay)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5a2.5 2.5 0 0 1 2.5 2.5M3 14.5A6.5 6.5 0 0 1 9.5 21M3 10.5A10.5 10.5 0 0 1 13.5 21"/><path d="M6 6.5V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2.5"/></svg><span>Transmitir</span></button>
+  
+ </div>
+ <div class="sv-pick" id="rd-svPick" hidden><div class="sv-ph"><b>Protetor de tela</b><span>Aparece na tela cheia quando o dial fica parado.</span></div><div class="sv-opts"><button type="button" class="sv-opt" data-m="classico" aria-pressed="false"><span class="pv pv-classico" aria-hidden="true"><i class="pv-box"></i></span><b>Clássico</b></button><button type="button" class="sv-opt" data-m="relogio" aria-pressed="false"><span class="pv pv-relogio" aria-hidden="true"><i class="pv-t">21:45</i></span><b>Relógio</b></button><button type="button" class="sv-opt" data-m="tempo" aria-pressed="false"><span class="pv pv-tempo" aria-hidden="true"><i class="pv-t">21:45</i><i class="pv-w">27°</i></span><b>Hora e tempo</b></button><button type="button" class="sv-opt" data-m="novas" aria-pressed="false"><span class="pv pv-novas" aria-hidden="true"><i class="pv-nv"></i></span><b>Rádios novas</b></button><button type="button" class="sv-opt" data-m="frases" aria-pressed="false"><span class="pv pv-frases" aria-hidden="true"><i class="pv-fr">Rádios de todo o Brasil</i></span><b>Frases</b></button><button type="button" class="sv-opt" data-m="motivacao" aria-pressed="false"><span class="pv pv-motivacao" aria-hidden="true"><i class="pv-mo">Você é importante</i></span><b>Motivação</b></button><button type="button" class="sv-opt" data-m="vinil" aria-pressed="false"><span class="pv pv-vinil" aria-hidden="true"><i class="pv-disc"></i></span><b>Vinil</b></button><button type="button" class="sv-opt" data-m="espectro" aria-pressed="false"><span class="pv pv-espectro" aria-hidden="true"><i class="pv-bars"></i></span><b>Espectro</b></button><button type="button" class="sv-opt" data-m="noturno" aria-pressed="false"><span class="pv pv-noturno" aria-hidden="true"><i class="pv-t">21:45</i></span><b>Noturno</b></button></div><label class="sv-me"><input type="checkbox" id="rd-wxMeCk"><span>Em <b>Hora e tempo</b>, mostrar também a temperatura de onde estou (o navegador pede sua localização)</span></label><div class="sv-row"><label>Começa depois de <select id="rd-svDel"><option value="15000">15 segundos</option><option value="30000">30 segundos</option><option value="60000">1 minuto</option><option value="180000">3 minutos</option><option value="0">nunca</option></select></label><button type="button" class="tl-b sv-go">Ver agora</button><button type="button" class="tl-b sv-x">Fechar</button></div></div><div class="sv-pick sh-pick" id="rd-shPick" hidden><div class="sv-ph"><b>Compartilhar</b><span class="sh-t"></span></div><div class="sh-row"><button type="button" class="tl-b sv-go sh-send">Enviar link</button><button type="button" class="tl-b sh-copy">Copiar link</button></div><p class="sh-noemb" hidden>Esta rádio ainda não pode ser incorporada em outros sites.</p><div class="sh-emb"><div class="sh-h">Incorporar em outro site ou blog</div><div class="sh-ch" role="group" aria-label="Tamanho do player"><button type="button" data-sz="resp">Responsivo</button><button type="button" data-sz="card">300 × 250</button><button type="button" data-sz="faixa">320 × 100</button><button type="button" data-sz="media">400 × 180</button><button type="button" data-sz="banner">728 × 90</button><button type="button" data-sz="custom">Personalizado</button></div><div class="sh-cu" hidden><label>Largura <input id="rd-shW" type="number" min="220" max="1200" value="400" inputmode="numeric"> px</label><label>Altura <input id="rd-shH" type="number" min="80" max="600" value="180" inputmode="numeric"> px</label></div><div class="sh-ch" role="group" aria-label="Cor do player"><button type="button" data-th="escuro">Escuro</button><button type="button" data-th="claro">Claro</button></div><label class="sh-mo"><input type="checkbox" id="rd-shMo" checked><span>Deixar trocar para <b class="sh-mon"></b> no player</span></label><div class="sh-pvw"><iframe id="rd-shPv" title="Prévia do player" loading="lazy"></iframe></div><label class="sr" for="rd-shCode">Código do player</label><textarea id="rd-shCode" readonly rows="4"></textarea><div class="sh-row"><button type="button" class="tl-b sv-go sh-cc">Copiar código</button><button type="button" class="tl-b sh-x">Fechar</button></div></div></div>
+ <div class="presets" id="rd-presets"></div>
+ <div class="saver" id="rd-saver" data-s="classico" aria-hidden="true"><i class="sv-w"></i><i class="sv-w"></i><i class="sv-w"></i>
+  <div class="sv-box" id="rd-svBox"><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div><div class="sv-br">BRASIL</div>
+   <div class="sv-now"><div class="sv-f" id="rd-svFreq"></div><div class="sv-n" id="rd-svName"></div><div class="sv-c" id="rd-svCity"></div></div>
+   <div class="sv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="sv-m" data-m="tempo"><div class="sv-mv"><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div><div class="sv-tw"><div class="sv-clk" data-sv="t"></div><div class="sv-wx" id="rd-svWx"><b class="wx-t"></b><span class="wx-d"></span><small class="wx-c"></small></div></div><div class="sv-dt" data-sv="d"></div><div class="wx-me" id="rd-wxMeBox" hidden><span>Onde você está</span><b class="wm-t"></b><em class="wm-d"></em></div><div class="sv-ln sv-on"><b data-sv="f"></b><span data-sv="n"></span></div></div></div><div class="sv-m" data-m="novas"><div class="sv-mv" id="rd-svNv"><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div><div class="nv-h"></div><div class="nv-card"><b class="nv-f"></b><strong class="nv-n"></strong><span class="nv-c"></span><em class="nv-d"></em></div><div class="nv-l"></div><div class="sv-clk sv-clk-s" data-sv="t"></div></div></div><div class="sv-m" data-m="frases"><div class="sv-mv"><div class="sv-logo sv-logo-b" role="img" aria-label="Radiocol Brasil"></div><div class="sv-fr" id="rd-svFr"></div><div class="sv-ft"><span data-sv="t"></span><em>radiocol.com.br</em></div><div class="sv-ln sv-on"><b data-sv="f"></b><span data-sv="n"></span></div></div></div><div class="sv-m" data-m="motivacao"><div class="sv-mv"><div class="sv-logo sv-logo-m" role="img" aria-label="Radiocol Brasil"></div><div class="sv-mo-k" id="rd-svMoK"></div><div class="sv-mo" id="rd-svMo" aria-live="off"></div><div class="sv-ft"><span data-sv="t"></span><em>radiocol.com.br</em></div><div class="sv-ln sv-on"><b data-sv="f"></b><span data-sv="n"></span></div></div></div><div class="sv-m" data-m="relogio"><div class="sv-mv"><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div><div class="sv-clk" data-sv="t"></div><div class="sv-dt" data-sv="d"></div><div class="sv-ln"><b data-sv="f"></b><span data-sv="n"></span><small data-sv="c"></small></div></div></div><div class="sv-m" data-m="vinil"><div class="sv-mv"><div class="sv-dw"><div class="sv-disc"><div class="sv-lbl"><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div></div></div></div><div class="sv-vt"><b data-sv="f"></b><strong data-sv="n"></strong><span data-sv="c"></span><em>radiocol.com.br</em></div></div></div><div class="sv-m" data-m="espectro"><div class="sv-mv"><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div><div class="sv-ln"><b data-sv="f"></b><span data-sv="n"></span><small data-sv="c"></small></div><div class="sv-clk sv-clk-s" data-sv="t"></div></div><div class="sv-bars" aria-hidden="true"></div></div><div class="sv-m" data-m="noturno"><div class="sv-mv"><div class="sv-clk" data-sv="t"></div><div class="sv-ln"><span data-sv="n"></span><small data-sv="f"></small></div><div class="sv-logo" role="img" aria-label="Radiocol Brasil"></div></div></div><div class="sv-hint">Toque para voltar ao dial</div></div>
+</section>
+<div class="hint"><span>Dica: digite <b>929</b> para 92,9 MHz, <b>1470</b> para 1470 kHz ou o nome da rádio. Com uma cidade escolhida, os botões <b>−</b> e <b>+</b> trazem as rádios das cidades vizinhas.</span>
+ <form id="rd-quick"><label class="sr" for="rd-qin">Frequência ou nome da rádio</label><input id="rd-qin" type="search" enterkeyhint="search" placeholder="929 ou nome da rádio" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Sintonizar</button></form></div>
+<div class="msg" id="rd-qmsg" aria-live="polite"></div>
+
+<section class="finder" id="rd-lista">
+ <h2 class="rd-h">Rádios do Brasil</h2>
+ <div class="rd-sub" style="margin:0" id="rd-note">Carregando as rádios do site…</div>
+ <div class="searchbox"><label class="sr" for="rd-fq">Buscar</label><input id="rd-fq" type="search" placeholder="Buscar rádio ou cidade" autocomplete="off"></div>
+ <div class="bar" role="tablist" aria-label="Listas de rádios"><button id="rd-tFreq" type="button" role="tab" aria-selected="true"><svg class="ti ti-w" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 11v2M8 8v8M12 4v16M16 8v8M20 11v2"/></svg><span class="tx">Nesta frequência</span><span class="nb" id="rd-nFreq"></span></button><button id="rd-tAll" type="button" role="tab" aria-selected="false"><svg class="ti ti-g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="tx">Todas</span></button><button id="rd-tFav" type="button" role="tab" aria-selected="false"><svg class="ti ti-h" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3 1.7-1.9 3.4-3 5.4-3 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="tx">Favoritas</span><span class="nb" id="rd-nFav"></span></button><button id="rd-tTop" type="button" role="tab" aria-selected="false"><svg class="ti ti-s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.3 6.3 20.5l1.2-6.4L2.8 9.6l6.4-.9z"/></svg><span class="tx">Mais votadas</span></button><span class="n" id="rd-count"></span></div>
+ <div class="grid" id="rd-grid"></div>
+ <button type="button" class="more" id="rd-more" hidden>Mostrar mais</button>
+</section>
+<section class="seo" aria-labelledby="rd-seoh">
+ <header class="seo-hd"><span class="seo-k">Explore o Radiocol</span><h2 id="rd-seoh">Ouvir rádio online ao vivo: FM, AM e webradios do Brasil</h2>
+ <p>O <strong>Dial Radiocol Brasil</strong> é um sintonizador online gratuito para ouvir milhares de rádios ao vivo, direto no navegador do celular, tablet ou computador. Filtre por estado, cidade, tipo de emissora e gênero. Cada rádio tem sua página no Radiocol Brasil, com informações da emissora e o link da transmissão.</p></header>
+ <nav class="seo-box" aria-label="Rádios por estado"><h3>Ouvir rádios por estado</h3><div class="seo-g" style="--c:#10b981"><h4><i></i>Norte</h4><ul class="seo-t"><li><a href="/search/label/AC" title="Ouvir rádios de Acre ao vivo"><b>AC</b><span>Acre</span></a></li><li><a href="/search/label/AP" title="Ouvir rádios de Amapá ao vivo"><b>AP</b><span>Amapá</span></a></li><li><a href="/search/label/AM" title="Ouvir rádios de Amazonas ao vivo"><b>AM</b><span>Amazonas</span></a></li><li><a href="/search/label/PA" title="Ouvir rádios de Pará ao vivo"><b>PA</b><span>Pará</span></a></li><li><a href="/search/label/RO" title="Ouvir rádios de Rondônia ao vivo"><b>RO</b><span>Rondônia</span></a></li><li><a href="/search/label/RR" title="Ouvir rádios de Roraima ao vivo"><b>RR</b><span>Roraima</span></a></li><li><a href="/search/label/TO" title="Ouvir rádios de Tocantins ao vivo"><b>TO</b><span>Tocantins</span></a></li></ul></div><div class="seo-g" style="--c:#f59e0b"><h4><i></i>Nordeste</h4><ul class="seo-t"><li><a href="/search/label/AL" title="Ouvir rádios de Alagoas ao vivo"><b>AL</b><span>Alagoas</span></a></li><li><a href="/search/label/BA" title="Ouvir rádios de Bahia ao vivo"><b>BA</b><span>Bahia</span></a></li><li><a href="/search/label/CE" title="Ouvir rádios de Ceará ao vivo"><b>CE</b><span>Ceará</span></a></li><li><a href="/search/label/MA" title="Ouvir rádios de Maranhão ao vivo"><b>MA</b><span>Maranhão</span></a></li><li><a href="/search/label/PB" title="Ouvir rádios de Paraíba ao vivo"><b>PB</b><span>Paraíba</span></a></li><li><a href="/search/label/PE" title="Ouvir rádios de Pernambuco ao vivo"><b>PE</b><span>Pernambuco</span></a></li><li><a href="/search/label/PI" title="Ouvir rádios de Piauí ao vivo"><b>PI</b><span>Piauí</span></a></li><li><a href="/search/label/RN" title="Ouvir rádios de Rio Grande do Norte ao vivo"><b>RN</b><span>Rio Grande do Norte</span></a></li><li><a href="/search/label/SE" title="Ouvir rádios de Sergipe ao vivo"><b>SE</b><span>Sergipe</span></a></li></ul></div><div class="seo-g" style="--c:#06b6d4"><h4><i></i>Centro-Oeste</h4><ul class="seo-t"><li><a href="/search/label/DF" title="Ouvir rádios de Distrito Federal ao vivo"><b>DF</b><span>Distrito Federal</span></a></li><li><a href="/search/label/GO" title="Ouvir rádios de Goiás ao vivo"><b>GO</b><span>Goiás</span></a></li><li><a href="/search/label/MT" title="Ouvir rádios de Mato Grosso ao vivo"><b>MT</b><span>Mato Grosso</span></a></li><li><a href="/search/label/MS" title="Ouvir rádios de Mato Grosso do Sul ao vivo"><b>MS</b><span>Mato Grosso do Sul</span></a></li></ul></div><div class="seo-g" style="--c:#6366f1"><h4><i></i>Sudeste</h4><ul class="seo-t"><li><a href="/search/label/ES" title="Ouvir rádios de Espírito Santo ao vivo"><b>ES</b><span>Espírito Santo</span></a></li><li><a href="/search/label/MG" title="Ouvir rádios de Minas Gerais ao vivo"><b>MG</b><span>Minas Gerais</span></a></li><li><a href="/search/label/RJ" title="Ouvir rádios de Rio de Janeiro ao vivo"><b>RJ</b><span>Rio de Janeiro</span></a></li><li><a href="/search/label/SP" title="Ouvir rádios de São Paulo ao vivo"><b>SP</b><span>São Paulo</span></a></li></ul></div><div class="seo-g" style="--c:#ec4899"><h4><i></i>Sul</h4><ul class="seo-t"><li><a href="/search/label/PR" title="Ouvir rádios de Paraná ao vivo"><b>PR</b><span>Paraná</span></a></li><li><a href="/search/label/RS" title="Ouvir rádios de Rio Grande do Sul ao vivo"><b>RS</b><span>Rio Grande do Sul</span></a></li><li><a href="/search/label/SC" title="Ouvir rádios de Santa Catarina ao vivo"><b>SC</b><span>Santa Catarina</span></a></li></ul></div></nav>
+ <nav class="seo-box" aria-label="Rádios por gênero e tipo"><h3>Explorar por gênero e tipo</h3><ul class="seo-c"><li><a href="/search/label/Sertanejo" style="--c:#16a34a" title="Ouvir rádios sertanejo ao vivo"><i aria-hidden="true">🤠</i><span>Sertanejo</span></a></li><li><a href="/search/label/Gospel" style="--c:#06b6d4" title="Ouvir rádios gospel ao vivo"><i aria-hidden="true">🙌</i><span>Gospel</span></a></li><li><a href="/search/label/Evangélica" style="--c:#0891b2" title="Ouvir rádios evangélicas ao vivo"><i aria-hidden="true">📖</i><span>Evangélicas</span></a></li><li><a href="/search/label/Católica" style="--c:#0ea5e9" title="Ouvir rádios católicas ao vivo"><i aria-hidden="true">⛪</i><span>Católicas</span></a></li><li><a href="/search/label/Rock" style="--c:#ec4899" title="Ouvir rádios rock ao vivo"><i aria-hidden="true">🎸</i><span>Rock</span></a></li><li><a href="/search/label/MPB" style="--c:#f97316" title="Ouvir rádios mpb ao vivo"><i aria-hidden="true">🎶</i><span>MPB</span></a></li><li><a href="/search/label/Esportes" style="--c:#ef4444" title="Ouvir rádios esportes ao vivo"><i aria-hidden="true">⚽</i><span>Esportes</span></a></li><li><a href="/search/label/News" style="--c:#3b82f6" title="Ouvir rádios notícias ao vivo"><i aria-hidden="true">📰</i><span>Notícias</span></a></li><li><a href="/search/label/Webradio" style="--c:#8b5cf6" title="Ouvir rádios webradios ao vivo"><i aria-hidden="true">🌐</i><span>Webradios</span></a></li><li><a href="/search/label/Estrangeira" style="--c:#14b8a6" title="Ouvir rádios estrangeiras ao vivo"><i aria-hidden="true">🌎</i><span>Estrangeiras</span></a></li></ul></nav>
+ <div class="seo-box"><h3>Perguntas frequentes</h3><div class="seo-f"><details><summary>Como ouvir rádio online no Dial Radiocol Brasil?</summary><p>Escolha o estado e a cidade (ou digite o nome da cidade no campo de busca do aparelho), gire o botão de sintonia ou use os botões anterior e próxima, e toque em ouvir. O dial trava o sinal quando a agulha chega a uma frequência com emissoras.</p></details><details><summary>O Dial Radiocol tem rádios AM, FM e webradios?</summary><p>Sim. O dial reúne emissoras FM, AM e webradios de todos os estados brasileiros, além de rádios estrangeiras da América do Sul e de outros países. Use o filtro de tipo para ver só FM, só AM ou só webradios.</p></details><details><summary>Posso ouvir rádios de outros países?</summary><p>Sim. Escolha a opção Exterior no seletor de estado para listar as rádios estrangeiras, como emissoras da Argentina, Uruguai, Paraguai e Portugal.</p></details><details><summary>Como avaliar e guardar minhas rádios favoritas?</summary><p>Com a rádio sintonizada, toque de 1 a 5 estrelas para avaliar e use o coração para guardá-la nos presets. A aba Mais votadas mostra o ranking das emissoras melhor avaliadas pelos ouvintes.</p></details></div></div>
+</section>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Dial Radiocol Brasil","url":"https://www.radiocol.com.br/p/dial-radiocol-brasil.html","description":"Sintonizador online gratuito para ouvir rádios FM, AM e webradios do Brasil e do exterior ao vivo, com busca por estado, cidade e gênero.","applicationCategory":"MultimediaApplication","operatingSystem":"Qualquer sistema com navegador","browserRequirements":"Requer JavaScript","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"publisher":{"@type":"Organization","name":"Radiocol Brasil","url":"https://www.radiocol.com.br/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Radiocol Brasil","item":"https://www.radiocol.com.br/"},{"@type":"ListItem","position":2,"name":"Dial Radiocol Brasil","item":"https://www.radiocol.com.br/p/dial-radiocol-brasil.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como ouvir rádio online no Dial Radiocol Brasil?","acceptedAnswer":{"@type":"Answer","text":"Escolha o estado e a cidade (ou digite o nome da cidade no campo de busca do aparelho), gire o botão de sintonia ou use os botões anterior e próxima, e toque em ouvir. O dial trava o sinal quando a agulha chega a uma frequência com emissoras."}},{"@type":"Question","name":"O Dial Radiocol tem rádios AM, FM e webradios?","acceptedAnswer":{"@type":"Answer","text":"Sim. O dial reúne emissoras FM, AM e webradios de todos os estados brasileiros, além de rádios estrangeiras da América do Sul e de outros países. Use o filtro de tipo para ver só FM, só AM ou só webradios."}},{"@type":"Question","name":"Posso ouvir rádios de outros países?","acceptedAnswer":{"@type":"Answer","text":"Sim. Escolha a opção Exterior no seletor de estado para listar as rádios estrangeiras, como emissoras da Argentina, Uruguai, Paraguai e Portugal."}},{"@type":"Question","name":"Como avaliar e guardar minhas rádios favoritas?","acceptedAnswer":{"@type":"Answer","text":"Com a rádio sintonizada, toque de 1 a 5 estrelas para avaliar e use o coração para guardá-la nos presets. A aba Mais votadas mostra o ranking das emissoras melhor avaliadas pelos ouvintes."}}]}]</script>
+</div>
+
+</div>
+<noscript>Ative o JavaScript para usar o Dial Radiocol.</noscript>
+<script src="https://collemes.github.io/radiocol-monitor/app/dial.ff185c06b3.js" integrity="sha256-/xhcBrOS4AsIoxQ/BWilHNBYnTzjF3SU5kG9JpV0F8U=" crossorigin="anonymous" defer onerror="var n=document.getElementById('rd-note');if(n)n.textContent='Não foi possível carregar o dial. Recarregue a página.'"></script>
+<!-- ===== fim Dial Radiocol ===== -->

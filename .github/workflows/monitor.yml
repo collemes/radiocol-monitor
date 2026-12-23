@@ -52,6 +52,9 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python -m monitor.run
 
+      - name: Gerar lista do Dial (dial.json)
+        run: node tools/build_dial_json.js
+
       - name: Salvar resultados no repositório
         env:
           GH_TOKEN: ${{ github.token }}
