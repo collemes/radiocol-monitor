@@ -260,6 +260,21 @@
     else if((uf&&s.uf!==uf)||(city&&s.city!==city))return false;
     return !genre||s.genre===genre;
   }
+  /* ---------- onde o dial comeca ---------- */
+  var STK='rcdial-start',LSK='rcdial-last';
+  function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function startOk(s){return !!s&&!(onlyOk&&DOWNN&&DOWN[s.pid]);}
+  function byPid(p){return p?D.filter(function(x){return x.pid===p;})[0]:null;}
+  function startPref(){var c=lsGet(STK);return(c&&c.m)||(lsGet(LSK)?'last':'default');}
+  function pickStart(){
+    var m=startPref(),c=m==='fixed'?lsGet(STK):m==='last'?lsGet(LSK):null,s=c&&c.pid?byPid(c.pid):null;
+    if(startOk(s))return s;
+    var fm=D.filter(function(x){return x.tipo==='FM'&&startOk(x);});
+    if(!fm.length)return D.filter(startOk)[0]||D[0];
+    return fm.filter(function(x){return x.f>=92.9;})[0]||fm[fm.length-1];
+  }
+  function saveLast(){var s=curSt;if(s&&s.pid)lsSet(LSK,{pid:s.pid,name:s.name,f:s.f,tipo:s.tipo});}
   function useData(rows,isSample,partial){
     var keep=loaded?{b:band,r:raw,w:web&&web.url,u:curSt&&curSt.url}:null;
     D=rows.map(function(r){return{name:r[0],tipo:r[1],f:r[2],city:r[3],uf:r[4],genre:r[5],url:r[6],pid:r[7],pais:r[8]||'',pub:r[9]||'',color:gcol(r[5]),ck:(r[4]==='DF'?'DF|brasilia':r[4]+'|'+nrm(r[3]))};});
@@ -280,7 +295,7 @@
       if(keep.w){var w0=D.filter(function(s){return s.url===keep.w;})[0];if(w0){tuneTo(w0);return;}}
       band=keep.b;[].forEach.call($('band').children,function(x){x.setAttribute('aria-pressed',x.dataset.b===band);});renderScale();setRaw(keep.r);return;
     }
-    var s0=D.filter(function(s){return s.tipo==='FM';})[0]||D[0];
+    var s0=pickStart();
     if(s0)tuneTo(s0,false);else setRaw(92.9);
   }
 
@@ -454,7 +469,7 @@
   var rtN=0,rtT=0,wdT=0,wdN=0;
   function reviveAudio(){clearTimeout(rtT);if(!playing)return;var w=web||curSt;if(!w)return;auFor=null;astat='Reconectando\u2026';wdN=0;syncAudio();}
   function schedRetry(){clearTimeout(rtT);if(!playing)return;var d=Math.min(30000,2000*Math.pow(2,rtN++));rtT=setTimeout(function(){if(navigator.onLine===false){schedRetry();return;}reviveAudio();},d);}
-  auOn('playing',function(){astat='No ar';rtN=0;statText();});
+  auOn('playing',function(){astat='No ar';rtN=0;statText();saveLast();});
   auOn('waiting',function(){astat='Carregando…';statText();});
   auOn('error',function(){if(nvFail())return;if(auFor!==null){astat=navigator.onLine===false?'Sem internet':'\u00c1udio indispon\u00edvel aqui';statText();schedRetry();}});
   auOn('stalled',function(){schedRetry();});
@@ -1478,7 +1493,7 @@
   /* ---------- início ---------- */
   setVol(.6);renderPresets();$('lFreq').textContent='--,-';
   function syncOk(){var b=$('okTg');if(!b)return;b.hidden=!DOWNN;b.setAttribute('aria-pressed',onlyOk);}
-  (function(){fetch(SHARD_BASE+'down.json').then(function(r){return r.ok?r.json():[];}).then(function(a){if(!Array.isArray(a))return;a.forEach(function(k){DOWN[k]=1;});DOWNN=a.length;syncOk();if(loaded&&onlyOk&&DOWNN){lastSig='';scopeSig='';buildFilters();renderMarks();if(web)update();else setRaw(raw);}}).catch(function(){});})();
+  (function(){fetch(SHARD_BASE+'down.json').then(function(r){return r.ok?r.json():[];}).then(function(a){if(!Array.isArray(a))return;a.forEach(function(k){DOWN[k]=1;});DOWNN=a.length;syncOk();if(loaded&&onlyOk&&DOWNN){if(!touched&&!playing&&curSt&&DOWN[curSt.pid]){var n0=pickStart();if(n0&&n0!==curSt)tuneTo(n0,false);}lastSig='';scopeSig='';buildFilters();renderMarks();if(web)update();else setRaw(raw);}}).catch(function(){});})();
   $('okTg').addEventListener('click',function(){onlyOk=!onlyOk;try{localStorage.setItem(OKK,onlyOk?'1':'0');}catch(e){}syncOk();applyRegion(false);$('qmsg').textContent=onlyOk?'Mostrando só rádios com áudio funcionando ('+DOWNN+' ocultadas).':'Mostrando também as rádios sem áudio.';});
   (function(){var m=/[?&]r=([0-9A-Za-z_-]{1,40})/.exec(location.search);if(!m)return;var n=0,t=setInterval(function(){if(++n>180){clearInterval(t);return;}if(!loaded||sample)return;var s=D.filter(function(x){return x.pid===m[1];})[0];if(s){clearInterval(t);tuneTo(s);try{$('radio').scrollIntoView({block:'start'});}catch(e){}}},500);})();
   /* lista pronta publicada pelo robo (1 requisicao); se falhar, cai no feed do Blogger */
@@ -1490,6 +1505,31 @@
       useData(rows,false);writeCache(rows);
     });
   }
+  (function(){
+    var ok=$('okTg');if(!ok||!ok.parentNode)return;
+    var st=document.createElement('style');st.textContent='.rd-st{margin-top:12px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(20,32,62,.96),rgba(10,18,40,.96));border:1px solid rgba(125,211,252,.25);color:#dbe6ff}.rd-st[hidden]{display:none}.rd-st b{display:block;font:700 14px Inter,system-ui,sans-serif}.rd-st small{display:block;margin:2px 0 10px;opacity:.75;font:400 12.5px/1.4 Inter,system-ui,sans-serif}.rd-st .o{display:flex;flex-direction:column;gap:8px}.rd-st button.o1{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid rgba(125,211,252,.25);background:rgba(255,255,255,.04);color:inherit;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}.rd-st button.o1[aria-pressed=true]{border-color:#34d399;background:rgba(52,211,153,.12)}.rd-st button.o1 span{opacity:.7;font-weight:400;font-size:12px;display:block}';
+    document.head.appendChild(st);
+    var b=document.createElement('button');b.type='button';b.className='tl-b';b.id='rd-stBtn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','rd-stPick');b.title='Escolher onde o dial começa';
+    b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Início</span>';
+    ok.parentNode.insertBefore(b,ok.nextSibling);
+    var pk=document.createElement('div');pk.className='rd-st';pk.id='rd-stPick';pk.hidden=true;
+    var tools=ok.parentNode;tools.parentNode.insertBefore(pk,tools.nextSibling);
+    function nm(c){return c&&c.name?c.name+(c.tipo==='Webradio'?'':' · '+(c.tipo==='AM'?c.f+' kHz':String(c.f).replace('.',',')+' MHz')):'';}
+    function draw(){
+      var m=startPref(),fx=lsGet(STK),la=lsGet(LSK),cur=curSt&&curSt.pid?curSt:null;
+      pk.innerHTML='<b>Onde o dial começa</b><small>Vale a partir da próxima visita neste aparelho.</small><div class="o">'+
+       '<button type="button" class="o1" data-m="last" aria-pressed="'+(m==='last')+'">Última rádio que ouvi<span>'+(la?nm(la):'Aparece depois que você ouvir uma rádio')+'</span></button>'+
+       '<button type="button" class="o1" data-m="fixed" aria-pressed="'+(m==='fixed')+'"'+(cur||(fx&&fx.pid)?'':' disabled')+'>'+(cur?'Sempre nesta rádio':'Sempre na mesma rádio')+'<span>'+(cur?nm(cur):fx&&fx.pid?nm(fx):'Sintonize uma rádio e volte aqui')+'</span></button>'+
+       '<button type="button" class="o1" data-m="default" aria-pressed="'+(m==='default')+'">Padrão do Radiocol<span>Uma rádio no ar perto de 92,9 MHz</span></button></div>';
+    }
+    b.addEventListener('click',function(){var o=pk.hidden;pk.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o)draw();});
+    pk.addEventListener('click',function(e){
+      var x=e.target.closest&&e.target.closest('.o1');if(!x||x.disabled)return;var m=x.getAttribute('data-m');
+      if(m==='fixed'){var c=curSt&&curSt.pid?curSt:null,old=lsGet(STK);if(c)lsSet(STK,{m:'fixed',pid:c.pid,name:c.name,f:c.f,tipo:c.tipo});else if(old&&old.pid)lsSet(STK,{m:'fixed',pid:old.pid,name:old.name,f:old.f,tipo:old.tipo});else return;}
+      else{var o2=lsGet(STK)||{};o2.m=m;lsSet(STK,o2);}
+      draw();$('qmsg').textContent=m==='last'?'O dial vai abrir na última rádio que você ouviu.':m==='fixed'?'O dial vai abrir sempre na rádio escolhida.':'O dial vai abrir no padrão do Radiocol.';
+    });
+  })();
   var cached=readCache();
   if(cached)useData(cached,false);
   else loadFast().catch(function(){return loadProgressive();}).catch(function(e){if(!loaded)useData(SAMPLE_ROWS,true);});
