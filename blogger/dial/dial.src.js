@@ -1506,7 +1506,9 @@
     var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},8000);
     return fetch(SHARD_BASE+'dial.json',ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('dial '+r.status);return r.json();}).then(function(j){
       var rows=(j&&j.d)||[];if(rows.length<20)throw new Error('vazio');
-      rows.forEach(function(r){if(r[6]&&r[6].charAt(0)==='/')r[6]='https://www.radiocol.com.br'+r[6];});
+      /* valida cada linha: so aceita caminho do proprio site, id numerico e tipos esperados */
+      rows=rows.filter(function(r){return Array.isArray(r)&&typeof r[0]==='string'&&(r[1]==='FM'||r[1]==='AM'||r[1]==='Webradio')&&(r[1]==='Webradio'||(typeof r[2]==='number'&&r[2]>0&&r[2]<2000))&&/^\/\d{4}\/\d{2}\/[\w.-]+\.html$/.test(r[6]||'')&&/^\d{6,25}$/.test(r[7]||'');}).map(function(r){r=r.slice(0,10);r[0]=r[0].slice(0,120);r[3]=String(r[3]||'').slice(0,80);r[6]='https://www.radiocol.com.br'+r[6];return r;});
+      if(rows.length<20)throw new Error('invalido');
       useData(rows,false);writeCache(rows);
     });
   }

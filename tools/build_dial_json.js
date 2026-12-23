@@ -9,6 +9,7 @@ Object.values(posts).forEach(p => {
   if (!p.title || !p.path) return;
   const r = parsePost(p.title, p.labels || [], p.path, p.id);
   if (!r || seen[p.path]) return;
+  if (!/^\/\d{4}\/\d{2}\/[\w.-]+\.html$/.test(p.path) || !/^\d{6,25}$/.test(String(p.id))) return;
   seen[p.path] = 1;
   const m = /^\/(\d{4})\/(\d{2})\//.exec(p.path);
   r[8] = r[8] || '';
