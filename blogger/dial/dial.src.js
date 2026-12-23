@@ -272,7 +272,7 @@
     if(startOk(s))return s;
     var fm=D.filter(function(x){return x.tipo==='FM'&&startOk(x);});
     if(!fm.length)return D.filter(startOk)[0]||D[0];
-    return fm.filter(function(x){return x.f>=92.9;})[0]||fm[fm.length-1];
+    return fm[0];
   }
   function saveLast(){var s=curSt;if(s&&s.pid)lsSet(LSK,{pid:s.pid,name:s.name,f:s.f,tipo:s.tipo});}
   function useData(rows,isSample,partial){
@@ -843,7 +843,7 @@
     if(dir<0&&lockList.length>1){altI=lockList.length-1;curSt=lockList[altI];lastSig='';update();}
   }
 
-  function pickGenre(g){genre=g;shown=48;if(curSt&&match(curSt)&&(!tipo||curSt.tipo===tipo))applyRegion(false);else applyRegion(true);}
+  function pickGenre(g){genre=g;shown=48;applyRegion(true);}
   ['regiao','radio'].forEach(function(i){['pointerdown','keydown'].forEach(function(ev){$(i).addEventListener(ev,function(){touched=true;},{passive:true});});});
   $('fGen').addEventListener('change',function(){pickGenre(this.value);});
   $('cityTg').addEventListener('click',function(){
@@ -1494,7 +1494,7 @@
   setVol(.6);renderPresets();$('lFreq').textContent='--,-';
   function syncOk(){var b=$('okTg');if(!b)return;b.hidden=!DOWNN;b.setAttribute('aria-pressed',onlyOk);}
   (function(){fetch(SHARD_BASE+'down.json').then(function(r){return r.ok?r.json():[];}).then(function(a){if(!Array.isArray(a))return;a.forEach(function(k){DOWN[k]=1;});DOWNN=a.length;syncOk();if(loaded&&onlyOk&&DOWNN){if(!touched&&!playing&&curSt&&DOWN[curSt.pid]){var n0=pickStart();if(n0&&n0!==curSt)tuneTo(n0,false);}lastSig='';scopeSig='';buildFilters();renderMarks();if(web)update();else setRaw(raw);}}).catch(function(){});})();
-  $('okTg').addEventListener('click',function(){onlyOk=!onlyOk;try{localStorage.setItem(OKK,onlyOk?'1':'0');}catch(e){}syncOk();applyRegion(false);$('qmsg').textContent=onlyOk?'Mostrando só rádios com áudio funcionando ('+DOWNN+' ocultadas).':'Mostrando também as rádios sem áudio.';});
+  $('okTg').addEventListener('click',function(){onlyOk=!onlyOk;try{localStorage.setItem(OKK,onlyOk?'1':'0');}catch(e){}syncOk();applyRegion(!!onlyOk&&(!curSt||!match(curSt)));$('qmsg').textContent=onlyOk?'Mostrando só rádios com áudio funcionando ('+DOWNN+' ocultadas).':'Mostrando também as rádios sem áudio.';});
   (function(){var m=/[?&]r=([0-9A-Za-z_-]{1,40})/.exec(location.search);if(!m)return;var n=0,t=setInterval(function(){if(++n>180){clearInterval(t);return;}if(!loaded||sample)return;var s=D.filter(function(x){return x.pid===m[1];})[0];if(s){clearInterval(t);tuneTo(s);try{$('radio').scrollIntoView({block:'start'});}catch(e){}}},500);})();
   /* lista pronta publicada pelo robo (1 requisicao); se falhar, cai no feed do Blogger */
   function loadFast(){
@@ -1520,7 +1520,7 @@
       pk.innerHTML='<b>Onde o dial começa</b><small>Vale a partir da próxima visita neste aparelho.</small><div class="o">'+
        '<button type="button" class="o1" data-m="last" aria-pressed="'+(m==='last')+'">Última rádio que ouvi<span>'+(la?nm(la):'Aparece depois que você ouvir uma rádio')+'</span></button>'+
        '<button type="button" class="o1" data-m="fixed" aria-pressed="'+(m==='fixed')+'"'+(cur||(fx&&fx.pid)?'':' disabled')+'>'+(cur?'Sempre nesta rádio':'Sempre na mesma rádio')+'<span>'+(cur?nm(cur):fx&&fx.pid?nm(fx):'Sintonize uma rádio e volte aqui')+'</span></button>'+
-       '<button type="button" class="o1" data-m="default" aria-pressed="'+(m==='default')+'">Padrão do Radiocol<span>Uma rádio no ar perto de 92,9 MHz</span></button></div>';
+       '<button type="button" class="o1" data-m="default" aria-pressed="'+(m==='default')+'">Padrão do Radiocol<span>A menor frequência com uma rádio no ar</span></button></div>';
     }
     b.addEventListener('click',function(){var o=pk.hidden;pk.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o)draw();});
     pk.addEventListener('click',function(e){
