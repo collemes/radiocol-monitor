@@ -431,6 +431,17 @@ def variants(url: str, _interno=False):
     if ma and p.port in (None, 80, 443):
         for esq in dict.fromkeys((p.scheme, "http")):
             out.append(f"{esq}://{host}:{ma.group(1)}/{ma.group(2)}")
+    # AzuraCast com ponto GENÉRICO no proxy do painel (/radio/PORTA/, /radio/PORTA/;stream/1, /radio/PORTA/stream,
+    # /radio/PORTA/radio.mp3): quando dá 404, testa os outros pontos padrão da MESMA porta, pelo proxy e direto na
+    # porta. Mesma porta = mesma conta = mesmo stream (ponto com nome da rádio não entra: pode ser outra emissora).
+    mg = re.match(r"^/radio/(\d{4,5})(/.*)?$", path)
+    if mg and (PONTO_COMPOSTO_RE.match(mg.group(2) or "/")
+               or (mg.group(2) or "").lower() in PONTOS_GENERICOS | {"/radio.mp3", "/radio.aac"}):
+        porta, raiz = mg.group(1), f"{p.scheme}://{p.netloc}"
+        out += [f"{raiz}/radio/{porta}/{m}" for m in ("radio.mp3", ";", "stream", ";stream/1")]
+        if p.port in (None, 80, 443):
+            out += [f"{esq}://{host}:{porta}{m}" for esq in dict.fromkeys((p.scheme, "http"))
+                    for m in ("/radio.mp3", "/;", "/stream")]
     if p.scheme == "http":
         out += ["https://" + v[len("http://"):] for v in list(out) if v.startswith("http://")]
     seen, res = set(), []
@@ -440,6 +451,18 @@ def variants(url: str, _interno=False):
             res.append(v)
     # https primeiro (toca no site sem bloqueio de "conteúdo misto")
     return sorted(res, key=lambda v: 0 if v.startswith("https") else 1)
+
+
+def mesma_porta(a, b):
+    """Mesmo servidor e mesma porta (o esquema http/https conta pela porta padrão de cada um)."""
+    try:
+        pa, pb = urlsplit(a or ""), urlsplit(b or "")
+        if not pa.hostname or not pb.hostname:
+            return False
+        porta = lambda p: p.port or (443 if p.scheme == "https" else 80)
+        return pa.hostname.lower() == pb.hostname.lower() and porta(pa) == porta(pb)
+    except ValueError:
+        return False
 
 
 def _host(url):
@@ -1025,6 +1048,11 @@ class Finder:
                     if not pula and sem_resposta:
                         bloq.append(u)
                 rec["_site_mesmo_servidor"] = (rec.get("stream") or "") if mesmo else ""
+                # endereço do site no MESMO servidor e porta do atual, e os dois sem resposta: é a mesma conta (só
+                # muda o ponto, ex. /listen.pls <-> /stream). Trocar não faz tocar e o link ficava alternando a cada
+                # execução (Princesa Serrana, 20-22/12/2026: 6 trocas). Mantém o atual; run.py decide bloqueio/off.
+                if mesmo:
+                    bloq = [u for u in bloq if not mesma_porta(u, rec.get("stream"))]
                 if len(set(bloq)) == 1:
                     return {"url": bloq[0], "source": f"player do site {dominio} (não testável daqui) [navegador]",
                             "confidence": "high", "score": 0.8, "nao_testavel": True}

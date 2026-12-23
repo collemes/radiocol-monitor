@@ -1403,6 +1403,66 @@ async def _site_rede_varios_servidores():
 
 asyncio.run(_site_rede_varios_servidores())
 
+# ----- regra nova (2026-12-23): player do site no MESMO servidor e porta do endereço atual, os dois sem resposta ->
+#       não troca (Princesa Serrana alternava /listen.pls <-> /stream 2x por execução); outro servidor segue valendo
+class _ChkRec:
+    async def check(self, u):
+        return _Res(False, "sem conexão (ConnectionRefusedError)")
+
+
+async def _site_mesma_porta():
+    global bad
+    f = finder.Finder.__new__(finder.Finder)
+    f.c, f.rede = _ChkRec(), set()
+
+    async def _vazio(*a, **k):
+        return []
+    f._site_candidates = _vazio
+    f._lista_servidor = _vazio
+    atual = "https://live8.livemus.com.br:28100/stream"
+    base = {"stream": atual, "sites": ["https://www.princesaserrana.com.br/"], "title": "Rádio Princesa Serrana AM 1000",
+            "loc": ["Timbaúba", "pe"], "url": "https://www.radiocol.com.br/z.html", "reason": "sem conexão"}
+    for nav, espera in (([atual, "http://live8.livemus.com.br:28100/listen.pls"], None),
+                        (["https://outro.srvstm.com/princesa/playlist.m3u8"], "https://outro.srvstm.com/princesa/playlist.m3u8")):
+        f.nav = _NavSR(nav)
+        rec = dict(base)
+        try:
+            achado = await f.from_official_site(rec)
+        except Exception as ex:
+            bad += 1; print("FALHOU from_official_site (mesma porta):", repr(ex)); return
+        if (achado or {}).get("url") != espera:
+            bad += 1; print("FALHOU player do site na mesma porta do atual não pode alternar o link", nav, achado)
+
+asyncio.run(_site_mesma_porta())
+if not finder.mesma_porta("http://a.com:8000/x", "https://a.com:8000/y") or finder.mesma_porta("https://a.com/x", "http://a.com/x") \
+        or finder.mesma_porta("https://a.com:8000/x", "https://b.com:8000/x"):
+    bad += 1; print("FALHOU mesma_porta")
+
+# ----- regra nova (2026-12-23): AzuraCast /radio/PORTA/ com ponto genérico (vazio, ;stream/1, stream, radio.mp3) dá 404
+#       -> outros pontos padrão da MESMA porta, pelo proxy e direto na porta; ponto com nome da rádio não entra
+v = finder.variants("https://radion.jmhost.com.br/radio/8010/;stream/1")
+v2 = finder.variants("https://streammaior.jmhost.com.br/radio/8020/")
+v3 = finder.variants("https://webradio.amsolution.com.br/radio/8100/radio.mp3")
+if "https://radion.jmhost.com.br/radio/8010/radio.mp3" not in v or "https://radion.jmhost.com.br:8010/;" not in v \
+        or "https://streammaior.jmhost.com.br/radio/8020/radio.mp3" not in v2 \
+        or "https://webradio.amsolution.com.br/radio/8100/;" not in v3 \
+        or any(":8010" not in x and "/radio/8010/" not in x for x in v) \
+        or any(x.endswith("/radio.mp3") or x.endswith("/;") for x in finder.variants("https://x.com/radio/8100/meionorte")):
+    bad += 1; print("FALHOU AzuraCast /radio/PORTA/ com ponto genérico -> pontos padrão da mesma porta", v, v2, v3)
+
+# ----- regra nova (2026-12-23): motivo das páginas de post que não abriram aparece no log
+import monitor.blogger as _bl
+_bl.MOTIVOS_FALHA.clear(); _bl.MOTIVOS_FALHA.update({"u1": "HTTP 429", "u2": "HTTP 429"})
+class _P:
+    def __init__(self, url): self.url = url
+if _run.resumo_motivos([_P("u1"), _P("u2"), _P("u3")]) != "HTTP 429: 2, sem conteúdo: 1":
+    bad += 1; print("FALHOU resumo dos motivos das páginas que não abriram", _run.resumo_motivos([_P("u1"), _P("u3")]))
+class _E(Exception):
+    status = 429
+if _bl.motivo_erro(_E()) != "HTTP 429" or _bl.motivo_erro(asyncio.TimeoutError()) != "tempo esgotado":
+    bad += 1; print("FALHOU motivo_erro")
+_bl.MOTIVOS_FALHA.clear()
+
 # Rádio Senado: HLS antigo (radiosenado/…/playlist.m3u8) -> radioaovivo.senado.leg.br/fm.mp3 (link "ao vivo" do site)
 v = finder.variants("https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8")
 if not v or v[0] != "https://radioaovivo.senado.leg.br/fm.mp3":

@@ -245,6 +245,14 @@ def corrigir_popup_de_outro_post(rec, novo_link):
     rec["post_stream"] = None
 
 
+def resumo_motivos(posts):
+    """'HTTP 429: 70, tempo esgotado: 9' — por que as páginas dos posts não abriram."""
+    from collections import Counter
+    from . import blogger
+    c = Counter(blogger.MOTIVOS_FALHA.get(p.url, "sem conteúdo") for p in posts)
+    return ", ".join(f"{m}: {n}" for m, n in c.most_common(4))
+
+
 def manter_link_ja_lido(rec, cands, pagina_falhou=False):
     """O link do post "sumiu" nesta leitura, mas o dono não mexeu no post? Então foi a LEITURA que falhou (página
     do post ou do popup que não abriu ou veio sem o player), não uma edição: vale o link já lido antes.
@@ -807,9 +815,15 @@ async def main():
             await asyncio.gather(*(grab(p) for p in need_page))
             falhou = [p for p in need_page if posts_state[p.id].get("_pagina_falhou")]
             if falhou:
-                log(f"{len(falhou)} páginas de posts não abriram; nova tentativa em 15 s…")
+                log(f"{len(falhou)} páginas de posts não abriram ({resumo_motivos(falhou)}); "
+                    f"nova tentativa em 15 s, com menos conexões ao mesmo tempo…")
                 await asyncio.sleep(15)
+                sem = asyncio.Semaphore(2)     # muitas falhas juntas costumam ser limite de acessos do Blogger
                 await asyncio.gather(*(grab(p) for p in falhou))
+                falhou = [p for p in falhou if posts_state[p.id].get("_pagina_falhou")]
+                if falhou:
+                    log(f"  {len(falhou)} seguem sem abrir ({resumo_motivos(falhou)}): "
+                        f"nesses vale o link já lido antes (posts não editados)")
 
         # Iframes antigos (title="Ao vivo"): descobre o stream que está por trás deles
         iframe_recs = [posts_state[p] for p in seen if posts_state[p].get("_iframe")]

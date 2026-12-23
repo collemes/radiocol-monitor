@@ -81,12 +81,28 @@ BODY_RE = re.compile(r"""class=["'][^"']*post-body[^"']*["'][^>]*>(.*?)(?:class=
                      re.I | re.S)
 
 
+# Motivo de cada página de post que não abriu nesta execução (HTTP 429, 403, tempo esgotado…). Em 22/12/2026
+# 64 de 66 e depois 79 de 79 páginas falharam de uma vez, e o log não dizia por quê: o run.py agora mostra o motivo.
+MOTIVOS_FALHA = {}
+
+
+def motivo_erro(e):
+    st = getattr(e, "status", None)
+    if st:
+        return f"HTTP {st}"
+    if isinstance(e, asyncio.TimeoutError):
+        return "tempo esgotado"
+    return type(e).__name__
+
+
 async def fetch_post_body(session, url):
     """Plano B: abre a página do post (quando o feed vem resumido)."""
     try:
         html = await _get(session, url, as_json=False, tries=2)
-    except Exception:
+    except Exception as e:
+        MOTIVOS_FALHA[url] = motivo_erro(e)
         return ""
+    MOTIVOS_FALHA.pop(url, None)
     m = BODY_RE.search(html)
     return m.group(1) if m else html
 
