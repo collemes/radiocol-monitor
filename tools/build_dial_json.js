@@ -15,6 +15,6 @@ Object.values(posts).forEach(p => {
   r[9] = m ? m[1] + '-' + m[2] + '-01' : '';
   rows.push(r);
 });
-const out = path.join(root, 'docs', 'dial.json');
+const out = path.join(root, 'docs', 'r', 'dial.json');
 fs.writeFileSync(out, JSON.stringify({ v: 1, n: rows.length, d: rows }));
 console.log('dial.json:', rows.length, 'radios,', fs.statSync(out).size, 'bytes');
