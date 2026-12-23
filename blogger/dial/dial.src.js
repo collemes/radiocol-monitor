@@ -261,7 +261,7 @@
     return !genre||s.genre===genre;
   }
   /* ---------- onde o dial comeca ---------- */
-  var STK='rcdial-start',LSK='rcdial-last';
+  var STK='rcdial-start',LSK='rcdial-last',rawStart=false;
   function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function startOk(s){return !!s&&!(onlyOk&&DOWNN&&DOWN[s.pid]);}
@@ -274,7 +274,7 @@
     if(!fm.length)return D.filter(startOk)[0]||D[0];
     return fm[0];
   }
-  function saveLast(){var s=curSt;if(s&&s.pid)lsSet(LSK,{pid:s.pid,name:s.name,f:s.f,tipo:s.tipo});}
+  function saveLast(){if(!loaded||sample)return;var s=web||curSt;if(s&&s.pid)lsSet(LSK,{pid:s.pid,name:s.name,f:s.f,tipo:s.tipo});else if(!web&&raw)lsSet(LSK,{raw:raw,band:band});}
   function useData(rows,isSample,partial){
     var keep=loaded?{b:band,r:raw,w:web&&web.url,u:curSt&&curSt.url}:null;
     D=rows.map(function(r){return{name:r[0],tipo:r[1],f:r[2],city:r[3],uf:r[4],genre:r[5],url:r[6],pid:r[7],pais:r[8]||'',pub:r[9]||'',color:gcol(r[5]),ck:(r[4]==='DF'?'DF|brasilia':r[4]+'|'+nrm(r[3]))};});
@@ -295,7 +295,11 @@
       if(keep.w){var w0=D.filter(function(s){return s.url===keep.w;})[0];if(w0){tuneTo(w0);return;}}
       band=keep.b;[].forEach.call($('band').children,function(x){x.setAttribute('aria-pressed',x.dataset.b===band);});renderScale();setRaw(keep.r);return;
     }
-    var s0=pickStart();
+    var s0=pickStart(),lc=startPref()==='last'?lsGet(LSK):null;
+    if(lc&&!lc.pid&&lc.raw&&(lc.band==='FM'||lc.band==='AM')&&(!s0||!byPid(lc.pid))){
+      if(lc.band!==band){band=lc.band;[].forEach.call($('band').children,function(x){x.setAttribute('aria-pressed',x.dataset.b===band);});renderScale();}
+      rawStart=true;setRaw(lc.raw);return;
+    }
     if(s0)tuneTo(s0,false);else setRaw(92.9);
   }
 
@@ -587,6 +591,7 @@
   }
   loadAgg();
   function update(){
+    if(touched||playing)saveLast();
     var R=RG[band],locked=!!curSt,st=web||curSt,scr=$('screen');
     scr.classList.toggle('isweb',!!web);
     scr.classList.toggle('locked',locked);
@@ -1493,7 +1498,7 @@
   /* ---------- início ---------- */
   setVol(.6);renderPresets();$('lFreq').textContent='--,-';
   function syncOk(){var b=$('okTg');if(!b)return;b.hidden=!DOWNN;b.setAttribute('aria-pressed',onlyOk);}
-  (function(){fetch(SHARD_BASE+'down.json').then(function(r){return r.ok?r.json():[];}).then(function(a){if(!Array.isArray(a))return;a.forEach(function(k){DOWN[k]=1;});DOWNN=a.length;syncOk();if(loaded&&onlyOk&&DOWNN){if(!touched&&!playing&&curSt&&DOWN[curSt.pid]){var n0=pickStart();if(n0&&n0!==curSt)tuneTo(n0,false);}lastSig='';scopeSig='';buildFilters();renderMarks();if(web)update();else setRaw(raw);}}).catch(function(){});})();
+  (function(){fetch(SHARD_BASE+'down.json').then(function(r){return r.ok?r.json():[];}).then(function(a){if(!Array.isArray(a))return;a.forEach(function(k){DOWN[k]=1;});DOWNN=a.length;syncOk();if(loaded&&onlyOk&&DOWNN){if(!touched&&!playing&&!rawStart&&curSt&&DOWN[curSt.pid]){var n0=pickStart();if(n0&&n0!==curSt)tuneTo(n0,false);}lastSig='';scopeSig='';buildFilters();renderMarks();if(web)update();else setRaw(raw);}}).catch(function(){});})();
   $('okTg').addEventListener('click',function(){onlyOk=!onlyOk;try{localStorage.setItem(OKK,onlyOk?'1':'0');}catch(e){}syncOk();applyRegion(!!onlyOk&&(!curSt||!match(curSt)));$('qmsg').textContent=onlyOk?'Mostrando só rádios com áudio funcionando ('+DOWNN+' ocultadas).':'Mostrando também as rádios sem áudio.';});
   (function(){var m=/[?&]r=([0-9A-Za-z_-]{1,40})/.exec(location.search);if(!m)return;var n=0,t=setInterval(function(){if(++n>180){clearInterval(t);return;}if(!loaded||sample)return;var s=D.filter(function(x){return x.pid===m[1];})[0];if(s){clearInterval(t);tuneTo(s);try{$('radio').scrollIntoView({block:'start'});}catch(e){}}},500);})();
   /* lista pronta publicada pelo robo (1 requisicao); se falhar, cai no feed do Blogger */
@@ -1514,11 +1519,11 @@
     ok.parentNode.insertBefore(b,ok.nextSibling);
     var pk=document.createElement('div');pk.className='rd-st';pk.id='rd-stPick';pk.hidden=true;
     var tools=ok.parentNode;tools.parentNode.insertBefore(pk,tools.nextSibling);
-    function nm(c){return c&&c.name?c.name+(c.tipo==='Webradio'?'':' · '+(c.tipo==='AM'?c.f+' kHz':String(c.f).replace('.',',')+' MHz')):'';}
+    function nm(c){if(c&&c.raw&&!c.pid)return (c.band==='AM'?c.raw+' kHz':String(c.raw).replace('.',',')+' MHz');return c&&c.name?c.name+(c.tipo==='Webradio'?'':' · '+(c.tipo==='AM'?c.f+' kHz':String(c.f).replace('.',',')+' MHz')):'';}
     function draw(){
       var m=startPref(),fx=lsGet(STK),la=lsGet(LSK),cur=curSt&&curSt.pid?curSt:null;
       pk.innerHTML='<b>Onde o dial começa</b><small>Vale a partir da próxima visita neste aparelho.</small><div class="o">'+
-       '<button type="button" class="o1" data-m="last" aria-pressed="'+(m==='last')+'">Última rádio que ouvi<span>'+(la?nm(la):'Aparece depois que você ouvir uma rádio')+'</span></button>'+
+       '<button type="button" class="o1" data-m="last" aria-pressed="'+(m==='last')+'">Última frequência que sintonizei<span>'+(la?nm(la):'Aparece depois que você sintonizar')+'</span></button>'+
        '<button type="button" class="o1" data-m="fixed" aria-pressed="'+(m==='fixed')+'"'+(cur||(fx&&fx.pid)?'':' disabled')+'>'+(cur?'Sempre nesta rádio':'Sempre na mesma rádio')+'<span>'+(cur?nm(cur):fx&&fx.pid?nm(fx):'Sintonize uma rádio e volte aqui')+'</span></button>'+
        '<button type="button" class="o1" data-m="default" aria-pressed="'+(m==='default')+'">Padrão do Radiocol<span>A menor frequência com uma rádio no ar</span></button></div>';
     }
@@ -1527,7 +1532,7 @@
       var x=e.target.closest&&e.target.closest('.o1');if(!x||x.disabled)return;var m=x.getAttribute('data-m');
       if(m==='fixed'){var c=curSt&&curSt.pid?curSt:null,old=lsGet(STK);if(c)lsSet(STK,{m:'fixed',pid:c.pid,name:c.name,f:c.f,tipo:c.tipo});else if(old&&old.pid)lsSet(STK,{m:'fixed',pid:old.pid,name:old.name,f:old.f,tipo:old.tipo});else return;}
       else{var o2=lsGet(STK)||{};o2.m=m;lsSet(STK,o2);}
-      draw();$('qmsg').textContent=m==='last'?'O dial vai abrir na última rádio que você ouviu.':m==='fixed'?'O dial vai abrir sempre na rádio escolhida.':'O dial vai abrir no padrão do Radiocol.';
+      draw();$('qmsg').textContent=m==='last'?'O dial vai abrir na última frequência que você sintonizou.':m==='fixed'?'O dial vai abrir sempre na rádio escolhida.':'O dial vai abrir no padrão do Radiocol.';
     });
   })();
   var cached=readCache();
