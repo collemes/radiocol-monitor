@@ -2,6 +2,9 @@
 """
 Coleta indicadores municipais oficiais do IBGE (5.571 municípios / localidades)
 e gera data/ibge_municipios.json + data/ibge_municipios.csv para uso no Radiocol.
+
+Rode no seu computador (python scripts/coletar_ibge.py): o IBGE recusa (HTTP 403) os
+servidores do GitHub. Se faltar dado demais, nada é gravado e a base anterior continua valendo.
 """
 
 import csv
@@ -11,7 +14,7 @@ import sys
 import time
 import unicodedata
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -32,6 +35,8 @@ INDICADORES = {
     "ocupados": 29763,
     "escolarizacao": 60045,
 }
+LOTE = 100               # municípios por consulta na API de Pesquisas
+COBERTURA_MINIMA = 0.8   # abaixo disso em qualquer indicador, a base não é gravada
 
 
 def norm_txt(s: str) -> str:
@@ -78,24 +83,43 @@ def parse_agregado_map(payload) -> dict:
     return out
 
 
-def fetch_indicador_all(ind_id: int) -> dict:
-    url = f"https://servicodados.ibge.gov.br/api/v1/pesquisas/indicadores/{ind_id}/resultados/N6[all]"
+def cod6(cod) -> str:
+    """A API de Pesquisas devolve o código sem o dígito verificador (520620, e não 5206206)."""
+    return str(cod or "").strip()[:6]
+
+
+def fetch_indicadores_lote(codigos: list) -> dict:
+    """Todos os INDICADORES de um lote de municípios: {id do indicador: {código de 6 dígitos: valor}}.
+
+    Esta API não aceita N6[all]; aceita vários indicadores e vários códigos separados por "|".
+    """
+    ids = "%7C".join(str(i) for i in INDICADORES.values())
+    url = f"https://servicodados.ibge.gov.br/api/v1/pesquisas/indicadores/{ids}/resultados/{'%7C'.join(codigos)}"
     payload = fetch_json(url, timeout=90, retries=3)
     out = {}
-    if not isinstance(payload, list) or not payload:
+    if not isinstance(payload, list):
         return out
-    res_list = payload[0].get("res") or []
-    for entry in res_list:
-        cod = str(entry.get("localidade") or "").strip()
-        res_map = entry.get("res") or {}
-        if not cod or not res_map:
-            continue
-        for ano in sorted(res_map.keys(), reverse=True):
-            val = res_map.get(ano)
-            if val not in (None, "", "...", "-", "X"):
-                out[cod] = {"valor": str(val).replace(",", ".").strip(), "ano": str(ano)}
-                break
+    for indicador in payload:
+        valores = out.setdefault(indicador.get("id"), {})
+        for entry in indicador.get("res") or []:
+            cod = cod6(entry.get("localidade"))
+            res_map = entry.get("res") or {}
+            for ano in sorted(res_map.keys(), reverse=True):
+                val = res_map.get(ano)
+                if cod and val not in (None, "", "...", "-", "X"):
+                    valores[cod] = {"valor": str(val).replace(",", ".").strip(), "ano": str(ano)}
+                    break
     return out
+
+
+def conferir_cobertura(mapas: dict, total: int) -> None:
+    faltando = []
+    for nome, mapa in mapas.items():
+        print(f"   {nome}: {len(mapa)}/{total} municípios")
+        if len(mapa) < total * COBERTURA_MINIMA:
+            faltando.append(nome)
+    if faltando:
+        raise RuntimeError(f"Dados incompletos do IBGE ({', '.join(faltando)}). Nada foi gravado; tente de novo mais tarde.")
 
 
 def fmt_pt_num(val_str: str, decimals: int = 2) -> str:
@@ -149,11 +173,15 @@ def main():
 
     print("3. Baixando indicadores da API de Pesquisas do IBGE...")
     ind_maps = {k: {} for k in INDICADORES}
+    codigos = [str(m.get("id") or "").strip() for m in municipios_raw if m.get("id")]
+    lotes = [codigos[i:i + LOTE] for i in range(0, len(codigos), LOTE)]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futuros = {pool.submit(fetch_indicador_all, v): k for k, v in INDICADORES.items()}
-        for fut in as_completed(futuros):
-            chave = futuros[fut]
-            ind_maps[chave] = fut.result()
+        for resultado in pool.map(fetch_indicadores_lote, lotes):
+            for chave, ind_id in INDICADORES.items():
+                ind_maps[chave].update(resultado.get(ind_id) or {})
+
+    print("4. Conferindo a cobertura...")
+    conferir_cobertura({"censo_2022": censo_map, "pop_estimada": pop_map, "pib": pib_map, **ind_maps}, len(codigos))
 
     por_codigo = {}
     indice_cidade_uf = {}
@@ -173,10 +201,10 @@ def main():
         censo = censo_map.get(cod)
         pop = pop_map.get(cod)
         pib = pib_map.get(cod)
-        pib_pc = ind_maps["pib_per_capita"].get(cod)
-        sal = ind_maps["salario_medio"].get(cod)
-        ocup = ind_maps["ocupados"].get(cod)
-        esc = ind_maps["escolarizacao"].get(cod)
+        pib_pc = ind_maps["pib_per_capita"].get(cod6(cod))
+        sal = ind_maps["salario_medio"].get(cod6(cod))
+        ocup = ind_maps["ocupados"].get(cod6(cod))
+        esc = ind_maps["escolarizacao"].get(cod6(cod))
 
         registro = {
             "codigo_ibge": cod,
@@ -188,7 +216,7 @@ def main():
             "pib_per_capita": f"{fmt_brl(pib_pc['valor'])} ({pib_pc['ano']})" if pib_pc else "",
             "salario_medio": f"{fmt_pt_num(sal['valor'], 1)} salários mínimos ({sal['ano']})" if sal else "",
             "ocupados": f"{fmt_pt_num(ocup['valor'], 0)} ({ocup['ano']})" if ocup else "",
-            "escolarizacao": f"{fmt_pt_num(esc['valor'], 1)}% ({esc['ano']})" if esc else "",
+            "escolarizacao": f"{fmt_pt_num(esc['valor'], 2)}% ({esc['ano']})" if esc else "",
         }
         por_codigo[cod] = registro
 
