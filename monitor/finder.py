@@ -176,6 +176,17 @@ FRENTES_SSL = (
 )
 
 
+# Frente SSL "por caminho": o proxy https do painel leva a PORTA da rádio no caminho (host/player-ssl/PORTA/;) e a
+# repassa a UM servidor do provedor, que não aparece no endereço. Mesma ideia das FRENTES_SSL: a porta é única no
+# provedor. Confirmado: Painel Vox player-ssl/8066 -> stm8.painelvox.com:8066 (post) e player-ssl/8052 (Difusora
+# Bagé, post) -> stm8.painelvox.com:8052/; (tudoradio). Em 22/12/2026 o proxy parou de responder (3 posts).
+FRENTES_SSL_CAMINHO = (
+    # (host do proxy, caminho com a porta, servidores, nome para o relatório)
+    ("player.painelvox.com", re.compile(r"^/player-ssl/(\d{4,5})(?:/|/;|/;stream/1|/stream)?$", re.I),
+     tuple(f"stm{n}.painelvox.com" for n in range(1, 13)), "Painel Vox: player-ssl -> stmN"),
+)
+
+
 def frente_ssl(url: str):
     """(servidores, porta, pontos, nome) quando o endereço é uma frente SSL por porta com ponto genérico; senão None.
     Ponto com nome próprio (/radiox) não entra: só a porta identifica a rádio com certeza."""
@@ -185,6 +196,10 @@ def frente_ssl(url: str):
     except ValueError:
         return None
     host = (p.hostname or "").lower()
+    for h, cam_re, servidores, nome in FRENTES_SSL_CAMINHO:
+        mc = cam_re.match(p.path or "") if h == host and porta in (None, 443) and not p.query else None
+        if mc:
+            return servidores, int(mc.group(1)), ["/;", "/stream", "/live"], nome
     fr = next((f for f in FRENTES_SSL if f[0] == host), None)
     if not fr or porta in (None, 80, 443):
         return None

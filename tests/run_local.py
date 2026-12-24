@@ -705,6 +705,20 @@ async def _kshost_porta():
                                "_need_https": True})
     if not r or r["url"] != "https://sv13.hdradios.net:7596/stream":
         bad += 1; print("FALHOU: bloqueio por tempo esgotado deve testar a frente SSL", r)
+    # regra nova (2026-12-24): frente "por caminho" do Painel Vox (player.painelvox.com/player-ssl/PORTA/;)
+    # -> a MESMA porta no servidor stmN.painelvox.com (Difusora Bagé 8052 -> stm8:8052)
+    f.c = _Chk({"https://stm8.painelvox.com:8052/stream"})
+    r = await f.from_variants({"stream": "https://player.painelvox.com/player-ssl/8052/;", "_so_outro_host": True,
+                               "_need_https": True, "reason": "tempo esgotado"})
+    if not r or r["url"] != "https://stm8.painelvox.com:8052/stream" or "Painel Vox" not in r["source"]:
+        bad += 1; print("FALHOU player.painelvox/player-ssl/PORTA -> stmN.painelvox:PORTA", r)
+    f.c = _Chk({"https://stm8.painelvox.com:8052/stream", "https://stm7.painelvox.com:8052/live"})
+    if await f.from_kshost_porta({"stream": "https://player.painelvox.com/player-ssl/8052/;"}):
+        bad += 1; print("FALHOU: Painel Vox com dois servidores tocando na mesma porta não pode trocar")
+    for u in ("https://player.painelvox.com/player-ssl/8052/radiox", "https://player.painelvox.com/proxy/8052/;",
+              "https://player.outro.com/player-ssl/8052/;", "https://player.painelvox.com/player-ssl/8052/;?id=radiox"):
+        if finder.frente_ssl(u):
+            bad += 1; print("FALHOU: frente Painel Vox só com /player-ssl/PORTA e ponto genérico", u)
 
 asyncio.run(_kshost_porta())
 
