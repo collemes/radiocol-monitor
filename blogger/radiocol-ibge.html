@@ -1,81 +1,225 @@
 <!-- ===================================================================
-     RADIOCOL-IBGE — dados do município sempre atualizados nos posts
+     RADIOCOL-IBGE — card "Dados do município" nos posts, sempre atualizado
      Cole este bloco no Tema > Editar HTML, logo ANTES de </body>.
      PARA ATUALIZAR: apague do início deste comentário até a linha
      "FIM DO BLOCO RADIOCOL-IBGE" (inclusive) e cole o bloco novo no lugar.
      O robô (github.com/collemes/radiocol-monitor) busca os dados no IBGE toda semana.
      =================================================================== -->
 <b:if cond='data:view.isPost'>
+<style>/*<![CDATA[*/
+.rcm{container-type:inline-size;margin:22px 0 26px;clear:both}
+.rcm-card{--c:#fff;--tx:#0f1b33;--mut:#5b6b85;--bd:#dbe3f1;--blue:#2563eb;--chip:#eaf1ff;--pl1:#0f2a5c;--pl2:#143a7a;background:var(--c);color:var(--tx);border:1px solid var(--bd);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,40,90,.35);text-align:left;line-height:1.4}
+body.dark .rcm-card{--c:#131c30;--tx:#e8eefb;--mut:#9fb0cc;--bd:#243250;--blue:#5b9bff;--chip:#1b2a4a;--pl1:#0a1c40;--pl2:#10306a}
+.rcm-card,.rcm-card *{box-sizing:border-box}
+.rcm-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end;padding:20px 20px 22px;color:#fff;background:linear-gradient(135deg,var(--pl1),var(--pl2))}
+.rcm-card h3.rcm-t{margin:0!important;padding:0!important;border:0!important;background:none!important;font-size:24px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.01em;color:#fff!important;text-align:left!important}
+.rcm-card h3.rcm-t:before,.rcm-card h3.rcm-t:after{display:none!important}
+.rcm-t span{display:block;margin-bottom:3px;font-size:14px;font-weight:600;letter-spacing:0;color:#bcd2ff}
+.rcm-alt{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13.5px;font-weight:600;color:#fff}
+.rcm-alt svg{width:17px;height:17px;color:#7dd3fc;flex:none}
+.rcm-pop{text-align:right}
+.rcm-pop b{display:block;font-size:38px;line-height:1.05;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rcm-pop span{display:block;margin-top:4px;font-size:13.5px;color:#d5e2ff}
+.rcm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bd);border-bottom:1px solid var(--bd)}
+.rcm-i{display:flex;flex-direction:column;padding:15px 18px 14px;background:var(--c)}
+.rcm-i span{font-size:13px;color:var(--mut);line-height:1.3}
+.rcm-i b{margin-top:auto;padding-top:5px;font-size:20px;line-height:1.2;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums}
+.rcm-i b i{font-style:normal;font-size:13.5px;font-weight:600}
+.rcm-i small{margin-top:2px;font-size:12.5px;color:var(--mut)}
+.rcm-dist{padding:18px 20px 8px}
+.rcm-h{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--tx)}
+.rcm-h i{font-style:normal;font-weight:400;font-size:13px;color:var(--mut)}
+.rcm-d{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 78px;gap:14px;align-items:center;min-height:34px;font-size:14.5px}
+.rcm-d>span{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;font-weight:600}
+.rcm-d em{font-style:normal;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--blue)}
+.rcm-d>i{display:block;height:6px;border-radius:6px;background:var(--chip);overflow:hidden}
+.rcm-d>i u{display:block;height:100%;border-radius:6px;background:var(--blue);text-decoration:none}
+.rcm-d>b{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcm-foot{margin:0;padding:12px 20px 16px;font-size:12.5px;line-height:1.5;color:var(--mut)!important}
+.rcm-foot a{color:var(--blue)!important;text-decoration:underline}
+@container (max-width:560px){
+ .rcm-top{grid-template-columns:minmax(0,1fr);padding:18px 16px}
+ .rcm-pop{text-align:left}.rcm-pop b{font-size:34px}
+ .rcm-card h3.rcm-t{font-size:21px!important}
+ .rcm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rcm-i{padding:13px 14px 12px}.rcm-i b{font-size:18px}
+ .rcm-i:last-child:nth-child(odd){grid-column:1/-1}
+ .rcm-dist{padding:16px 16px 6px}
+ .rcm-d{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 0}
+ .rcm-d>i{grid-column:1/-1;grid-row:2}
+ .rcm-foot{padding:10px 16px 16px}
+}
+/*]]>*/</style>
 <script>
 //<![CDATA[
 (function () {
   if (window.__RADIOCOL_IBGE) return;
   window.__RADIOCOL_IBGE = true;
   var BASE = 'https://collemes.github.io/radiocol-monitor/ibge/';
-  // mesma ordem de CAMPOS em scripts/coletar_ibge.py
-  var ROTULOS = ['População estimada', 'População no Censo', 'PIB do município', 'PIB per capita',
-                 'Salário médio mensal (trabalho formal)', 'Pessoal ocupado em empresas e órgãos formais',
-                 'Escolarização de 6 a 14 anos'];
+  // Dados de um município (scripts/coletar_ibge.py): 0 pop. estimada, 1 Censo, 2 PIB, 3 PIB per capita,
+  // 4 salário, 5 pessoal ocupado, 6 escolarização, 7 altitude, 8 distâncias [nome, UF, km, "c"|"b"|""], 9 nome, 10 UF
+  var LIDOS = [/estimada/i, /censo/i, /^PIB (?!per)/i, /per capita/i, /sal[áa]rio/i, /ocupado|carteira/i, /escolariza/i, /altitude/i];
+
   function chave(s) {
     return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   }
   function baixar(arq) {
     return fetch(BASE + arq + '.json', { cache: 'default' }).then(function (r) { return r.ok ? r.json() : {}; });
   }
-  // Título "Dados do município: Cristalina (GO), Código IBGE: 5206206"
+  function el(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+  function depois(a, b) { return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); }
+
+  // Título "Dados do município: Cristalina (GO), Código IBGE: 5206206" e a primeira lista depois dele
   function acharTitulo(corpo) {
     var hs = corpo.querySelectorAll('h2,h3,h4,h5,h6');
     for (var i = 0; i < hs.length; i++) if (/^\s*dados do munic[ií]pio/i.test(hs[i].textContent || '')) return hs[i];
     return null;
   }
-  // Primeira lista depois do título que tem os indicadores
   function acharLista(corpo, h) {
     var uls = corpo.querySelectorAll('ul');
     for (var i = 0; i < uls.length; i++)
-      if ((h.compareDocumentPosition(uls[i]) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-          /popula[çc][ãa]o|\bPIB\b/i.test(uls[i].textContent || '')) return uls[i];
+      if (depois(h, uls[i]) && /popula[çc][ãa]o|\bPIB\b/i.test(uls[i].textContent || '')) return uls[i];
     return null;
   }
-  function codigo(h) {
-    var t = (h.textContent || '').replace(/\s+/g, ' '), m = t.match(/\b([1-5]\d{6})\b/);
-    if (m) return Promise.resolve(m[1]);
-    m = t.match(/munic[ií]pio\s*:?\s*(?:de\s+)?(.+?)\s*[(\/-]\s*([A-Z]{2})\b/i);   // post sem o código
-    if (!m) return Promise.resolve('');
-    return baixar('uf-' + m[2].toLowerCase()).then(function (d) { return d[chave(m[1])] || ''; });
+  function lerTitulo(h) {
+    var t = (h.textContent || '').replace(/\s+/g, ' '), c = t.match(/\b([1-5]\d{6})\b/),
+        n = t.match(/munic[ií]pio\s*:?\s*(?:de\s+)?(.+?)\s*[(\/-]\s*([A-Z]{2})\b/i);
+    return { cod: c ? c[1] : '', nome: n ? n[1] : '', uf: n ? n[2].toUpperCase() : '' };
   }
-  function atualizar() {
+  // Reserva: o que está escrito no próprio post
+  function lerLista(ul, t) {
+    var v = ['', '', '', '', '', '', '', '', [], t.nome, t.uf];
+    [].forEach.call(ul.querySelectorAll('li'), function (li) {
+      var m = (li.textContent || '').replace(/\s+/g, ' ').trim().match(/^([^:]+):\s*(.+)$/);
+      if (!m || /n[ãa]o informado/i.test(m[2])) return;
+      if (/^dist[âa]ncia/i.test(m[1])) {
+        m[2].split(';').forEach(function (x) {
+          var d = x.trim().match(/^(.+?) \(([A-Z]{2})(, capital)?\), ([\d.]+) km/);
+          if (d) v[8].push([d[1], d[2], +d[4].replace(/\./g, ''), d[3] ? 'c' : d[2] === 'DF' ? 'b' : '']);
+        });
+        return;
+      }
+      for (var i = 0; i < LIDOS.length; i++) if (LIDOS[i].test(m[1])) { v[i] = m[2]; return; }
+    });
+    return v;
+  }
+
+  function separar(s) {                                     // "2,1 salários mínimos (2024)" -> valor, unidade, ano
+    var m = String(s).match(/^(R\$ ?)?([\d.,]+)\s*(%|mi|bi)?\s*([^(]*?)\s*(?:\((\d{4})\))?$/);
+    if (!m) return { v: s, u: '', a: '' };
+    return { v: (m[1] || '') + m[2] + (m[3] === '%' ? '%' : m[3] ? ' ' + m[3] : ''), u: m[4], a: m[5] || '' };
+  }
+  function numero(s) { return parseFloat(separar(s).v.replace(/\./g, '').replace(',', '.')); }
+
+  function montar(v, cod) {
+    var card = el('div', 'rcm-card'), topo = el('div', 'rcm-top'), esq = el('div'), h = el('h3', 'rcm-t'), x;
+    h.setAttribute('data-rc-acc', 'skip');                  // a sanfona do tema não mexe neste título
+    h.appendChild(el('span', '', 'Dados do município'));
+    h.appendChild(document.createTextNode(v[9] + (v[10] ? ', ' + v[10] : '')));
+    esq.appendChild(h);
+    if (v[7]) {
+      var alt = el('div', 'rcm-alt');
+      alt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5 9 7l4 7.5M11 19.5l5.5-9 5 9z"/></svg>';
+      alt.appendChild(document.createTextNode(v[7] + ' de altitude'));
+      esq.appendChild(alt);
+    }
+    topo.appendChild(esq);
+    if (v[0]) {
+      var pop = el('div', 'rcm-pop');
+      x = separar(v[0]);
+      pop.appendChild(el('b', '', x.v));
+      pop.appendChild(el('span', '', 'habitantes' + (x.a ? ' (estimativa ' + x.a + ')' : '')));
+      if (v[1]) {
+        var p = (numero(v[0]) / numero(v[1]) - 1) * 100;
+        if (isFinite(p) && Math.abs(p) >= .05)
+          pop.appendChild(el('span', '', (p > 0 ? '+' : '\u2212') + Math.abs(p).toFixed(1).replace('.', ',') + '% desde o Censo ' + separar(v[1]).a));
+      }
+      topo.appendChild(pop);
+    }
+    card.appendChild(topo);
+
+    var grade = el('div', 'rcm-grid');
+    [['População no Censo', 1], ['PIB do município', 2], ['PIB per capita', 3], ['Salário médio mensal', 4],
+     ['Pessoal ocupado em empresas e órgãos formais', 5], ['Escolarização de 6 a 14 anos', 6]].forEach(function (c) {
+      if (!v[c[1]]) return;
+      var i = el('div', 'rcm-i'), s = separar(v[c[1]]), b = el('b', '', s.v);
+      i.appendChild(el('span', '', c[0]));
+      if (s.u) { b.appendChild(document.createTextNode(' ')); b.appendChild(el('i', '', s.u)); }
+      i.appendChild(b);
+      if (s.a) i.appendChild(el('small', '', s.a));
+      grade.appendChild(i);
+    });
+    if (grade.children.length) card.appendChild(grade);
+
+    var ds = v[8] || [];
+    if (ds.length) {
+      var caixa = el('div', 'rcm-dist'), tit = el('div', 'rcm-h', 'Distância até outras cidades '),
+          max = Math.max.apply(null, ds.map(function (d) { return d[2]; }));
+      tit.appendChild(el('i', '', 'em linha reta'));
+      caixa.appendChild(tit);
+      ds.forEach(function (d) {
+        var l = el('div', 'rcm-d'), n = el('span', '', d[0] + ', ' + d[1]), barra = el('i'), u = el('u');
+        if (d[3] === 'c') n.appendChild(el('em', '', d[1] === 'DF' ? 'Capital federal' : 'Capital do estado'));
+        if (d[3] === 'b') n.appendChild(el('em', '', 'Capital federal'));
+        barra.setAttribute('aria-hidden', 'true');
+        u.style.width = Math.max(3, d[2] / max * 100).toFixed(1) + '%';
+        barra.appendChild(u);
+        l.appendChild(n); l.appendChild(barra);
+        l.appendChild(el('b', '', String(d[2]).replace(/\B(?=(\d{3})+$)/g, '.') + ' km'));
+        caixa.appendChild(l);
+      });
+      card.appendChild(caixa);
+    }
+    var pe = el('p', 'rcm-foot', 'Fonte: IBGE ('), a = el('a', '', 'Sidra');
+    a.href = 'https://sidra.ibge.gov.br/'; a.target = '_blank'; a.rel = 'nofollow noopener';
+    pe.appendChild(a);
+    pe.appendChild(document.createTextNode(ds.length || v[7]
+      ? ' e Localidades). ' + (v[7] && ds.length ? 'Altitude e distâncias referem-se' : v[7] ? 'A altitude refere-se' : 'As distâncias referem-se') + ' à sede do município.' : ').'));
+    if (cod) pe.appendChild(document.createTextNode(' Código IBGE: ' + cod + '.'));
+    card.appendChild(pe);
+    return card;
+  }
+
+  function iniciar() {
     var corpo = document.querySelector('.post-body');
     var h = corpo && acharTitulo(corpo), ul = h && acharLista(corpo, h);
-    if (!ul) return;                                        // post sem o bloco: não baixa nada
-    codigo(h).then(function (cod) {
-      if (!cod) return;
-      return baixar(cod.slice(0, 4)).then(function (d) {
-        var v = d[cod];
-        if (!v || !v[0]) return;                            // sem dado novo: fica o que está no post
-        var frag = document.createDocumentFragment();
-        ROTULOS.forEach(function (r, i) {
-          if (!v[i]) return;
-          var li = document.createElement('li'), b = document.createElement('b');
-          b.textContent = r + ':';
-          li.appendChild(b);
-          li.appendChild(document.createTextNode(' ' + v[i]));
-          frag.appendChild(li);
-        });
-        ul.textContent = '';
-        ul.appendChild(frag);
-        ul.setAttribute('data-rc-ibge', cod);
-        // fonte: os valores vêm do Sidra (posts antigos citavam o IBGE Cidades)
-        [].forEach.call(corpo.querySelectorAll('a[href*="cidades.ibge.gov.br"]'), function (a) {
-          if (!(h.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) ||
-              !(a.compareDocumentPosition(ul) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-          a.href = 'https://sidra.ibge.gov.br/';
-          a.textContent = 'Sidra';
-        });
-      });
-    }).catch(function () { /* sem rede: fica o que está no post */ });
+    if (!ul) return;                                        // post sem a seção: não baixa nada
+    var t = lerTitulo(h);
+    h.setAttribute('data-rc-acc', 'skip');
+    // junta título, frase da fonte e lista numa seção; ela some quando o card fica pronto
+    var pai = h.parentNode;
+    while (pai !== corpo && !pai.contains(ul)) pai = pai.parentNode;
+    var ini = h, fim = ul;
+    while (ini.parentNode !== pai) ini = ini.parentNode;
+    while (fim.parentNode !== pai) fim = fim.parentNode;
+    var sec = el('section', 'rcm'), orig = el('div', 'rcm-orig');
+    pai.insertBefore(sec, ini);
+    sec.appendChild(orig);
+    var outra = 'audio,video,iframe,h1,h2,h3,h4,h5,h6';
+    if (fim.querySelector(outra)) { orig.appendChild(ini); orig.appendChild(ul); }   // a lista divide o bloco com outra seção
+    else for (var n = ini, prox; n; n = prox) { prox = n === fim ? null : n.nextSibling; orig.appendChild(n); }
+
+    function mostrar(v, cod) {
+      if (!v || !v[9] || !(v[0] || v[2])) return false;
+      var card = montar(v, cod);
+      orig.style.display = 'none';
+      sec.insertBefore(card, orig);
+      return true;
+    }
+    (t.cod ? Promise.resolve(t.cod) : t.uf ? baixar('uf-' + t.uf.toLowerCase()).then(function (d) { return d[chave(t.nome)] || ''; }) : Promise.resolve(''))
+      .then(function (cod) {
+        if (!cod) return false;
+        return baixar(cod.slice(0, 4)).then(function (d) { return mostrar(d[cod], cod); });
+      })
+      .catch(function () { return false; })
+      .then(function (ok) { if (!ok) mostrar(lerLista(ul, t), t.cod); });   // sem rede: usa os dados do post
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', atualizar);
-  else atualizar();
+  iniciar();                                                // o bloco fica depois do post: já dá para montar
 })();
 //]]>
 </script>
