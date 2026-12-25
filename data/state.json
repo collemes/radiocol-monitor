@@ -17900,7 +17900,7 @@
   },
   "1028029628274527336": {
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -17919,7 +17919,7 @@
     "SC"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Blumenau",
     "sc"
@@ -17931,14 +17931,14 @@
    "post_link_versao": "2026-12-21T22:41:51.103-03:00",
    "post_stream": "https://cast.radiu.live:6808/stream",
    "post_updated": "2026-12-21T22:41:51.103-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "sites": [
     "https://www.furb.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast.radiu.live:6808/stream",
    "title": "Ouvir a Rádio FURB FM 107,1 de Blumenau SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/01/ouvir-radio-furb-fm-1071-de-blumenau-ao.html"
@@ -18266,14 +18266,14 @@
    "post_link_versao": "2026-12-21T22:31:01.161-03:00",
    "post_stream": "https://radio.saopaulo01.com.br:10929/stream",
    "post_updated": "2026-12-21T22:31:01.161-03:00",
-   "reason": "ok",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
    "search_tried": "2026-12-23",
    "site_checked": "2026-12-23",
    "sites": [
     "https://www.radioconti.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://radio.saopaulo01.com.br:10929/stream",
    "title": "Ouvir a Rádio Conti FM 88,5 de Nova Brasilândia MT Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-conti-fm-88-5-de-nova-brasilandia-mt.html"
@@ -20647,6 +20647,41 @@
    "title": "Ouvir a Rede Aleluia FM 105,5 de São Luís MA Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2016/11/ouvir-rede-aleluia-fm-1055-de-sao-luis.html"
   },
+  "1223981399003454723": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "1223981399003454723",
+   "labels": [
+    "MigraçãoAmFm",
+    "MT",
+    "Popular",
+    "Rede_Massa_FM",
+    "Rondonópolis"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Rondonópolis",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-massa-fm-94-1-de-rondonopolis-mt.html",
+   "post_candidates": [
+    "https://radio.saopaulo01.com.br:10855/stream"
+   ],
+   "post_link_versao": "2026-12-25T16:10:00.115-03:00",
+   "post_stream": "https://radio.saopaulo01.com.br:10855/stream",
+   "post_updated": "2026-12-25T16:10:00.115-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://www.massafm.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://radio.saopaulo01.com.br:10855/stream",
+   "title": "Ouvir a Rádio Massa FM 94,1 de Rondonópolis MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-massa-fm-94-1-de-rondonopolis-mt.html"
+  },
   "1227169905256611342": {
    "confianca": 0.95,
    "fail_count": 0,
@@ -22858,7 +22893,7 @@
    "post_link_versao": "2026-12-21T22:53:32.906-03:00",
    "post_stream": "https://webradio.amsolution.com.br/radio/8230/cocais",
    "post_updated": "2026-12-21T22:53:32.906-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "site_novo": "https://www.meionews.com/",
@@ -25153,6 +25188,40 @@
    "title": "Ouvir a Rádio 89,1 FM 89.1 de Parobé RS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/02/ouvir-radio-891-fm-891-de-parobe-rs-ao.html"
   },
+  "1483174752799432365": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "1483174752799432365",
+   "labels": [
+    "MA",
+    "Popular",
+    "Presidente Dutra",
+    "Rede_Nativa_FM"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Presidente Dutra",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-nativa-fm-96-3-de-presidente-dutra-ma.html",
+   "post_candidates": [
+    "https://01.megadinamica.com:7168/stream"
+   ],
+   "post_link_versao": "2026-12-25T14:34:00.116-03:00",
+   "post_stream": "https://01.megadinamica.com:7168/stream",
+   "post_updated": "2026-12-25T14:34:00.116-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://radionativadigital.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://01.megadinamica.com:7168/stream",
+   "title": "Ouvir a Rádio Nativa FM 96,3 de Presidente Dutra MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-nativa-fm-96-3-de-presidente-dutra-ma.html"
+  },
   "1484798562979652479": {
    "fail_count": 0,
    "first_seen": "2026-12-15",
@@ -25585,6 +25654,8 @@
    "url": "https://www.radiocol.com.br/2022/08/ouvir-radio-modao-fm-913-de-pitanga-pr-ao-vivo-e-online.html"
   },
   "1506869734628621456": {
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 1,
    "conferido_radiocol": "2026-12-25",
    "confianca": 0.8,
    "fail_count": 0,
@@ -25633,9 +25704,13 @@
    "post_link_versao": "2026-12-21T22:45:21.708-03:00",
    "post_stream": "https://superaudio.radio.br/radio/8360/stream",
    "post_updated": "2026-12-21T22:45:21.708-03:00",
-   "reason": "endereço do player do site da emissora; o servidor não responde ao robô (fora do Brasil)",
+   "reason": "o site da emissora ainda toca neste servidor, que não responde ao robô (fora do Brasil) — sem conexão (ConnectionRefusedError)",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
+   "site_confirma": {
+    "data": "2026-12-25",
+    "url": "http://server1.ivanribas.com.br:8008/;stream.mp3"
+   },
    "sites": [
     "https://www.radioestacaoportao.com.br/"
    ],
@@ -26009,7 +26084,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 3,
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "1535468961873441375",
    "labels": [
@@ -26270,9 +26345,43 @@
    "title": "Ouvir a Rádio Atalaia AM 1310 de Maringá PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/05/ouvir-radio-atalaia-am-1310-de-londrina.html"
   },
+  "1554727941860273870": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "1554727941860273870",
+   "labels": [
+    "MT",
+    "Popular",
+    "Rede_Clube_Brasil",
+    "Vera"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Vera",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-clube-fm-90-9-de-vera-mt.html",
+   "post_candidates": [
+    "https://live.paineldj.com.br/proxy/vera?mp=/stream"
+   ],
+   "post_link_versao": "2026-12-25T18:50:00.116-03:00",
+   "post_stream": "https://live.paineldj.com.br/proxy/vera?mp=/stream",
+   "post_updated": "2026-12-25T18:50:00.116-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://clube.fm/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://live.paineldj.com.br/proxy/vera?mp=/stream",
+   "title": "Ouvir a Rádio Clube FM 90,9 de Vera MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-clube-fm-90-9-de-vera-mt.html"
+  },
   "1557984140072869384": {
    "alerted": "2026-12-14",
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "1557984140072869384",
    "labels": [
@@ -28493,7 +28602,7 @@
   "1664489794677251995": {
    "alerted": "2026-12-21",
    "editado_em": "2026-11-19",
-   "fail_count": 11,
+   "fail_count": 12,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -30326,7 +30435,7 @@
   },
   "1775844703136565991": {
    "alerted": "2026-12-14",
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "1775844703136565991",
    "labels": [
@@ -30443,6 +30552,39 @@
    "stream": "https://server3.webradios.com.br:19436/9436",
    "title": "Ouvir a Rádio Santelenense FM 90,5 de Santa Helena de Goiás GO",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-santelenense-fm-90-5-de-santa-helena-de-goias-go.html"
+  },
+  "1788370018654705860": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "1788370018654705860",
+   "labels": [
+    "MT",
+    "Popular",
+    "Rondonópolis"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Rondonópolis",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-104-1-fm-de-rondonopolis-mt.html",
+   "post_candidates": [
+    "https://s32.maxcast.com.br:8080/live"
+   ],
+   "post_link_versao": "2026-12-25T16:58:00.124-03:00",
+   "post_stream": "https://s32.maxcast.com.br:8080/live",
+   "post_updated": "2026-12-25T16:58:00.124-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://ligana104.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://s32.maxcast.com.br:8080/live",
+   "title": "Ouvir a Rádio 104,1 FM de Rondonópolis MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-104-1-fm-de-rondonopolis-mt.html"
   },
   "1789776245217508022": {
    "busca_dir": "2026-11-23: achou tudoradio: Estância FM (São Lourenço/MG, 94.3 FM)",
@@ -31452,7 +31594,7 @@
    "url": "https://www.radiocol.com.br/2012/03/ouvir-radio-lider-fm-931-de-uberlandia.html"
   },
   "184527177528737902": {
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -31485,9 +31627,9 @@
    "post_link_versao": "2026-12-21T22:41:14.451-03:00",
    "post_stream": "https://8014.brasilstream.com.br/stream",
    "post_updated": "2026-12-21T22:41:14.451-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-11",
-   "site_checked": "2026-12-11",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "site_fora": "domínio não existe mais",
    "site_novo": "https://culturanoticias.com.br/",
    "site_tried": "2026-11-23",
@@ -31495,8 +31637,13 @@
     "http://cultura97.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://8014.brasilstream.com.br/stream",
+   "suggestion": {
+    "score": 0.59,
+    "source": "Radio Browser: Web Rádio Chapadão do Sul (estado, cidade ou frequência não conferem)",
+    "url": "https://stream.zeno.fm/1ww2q3nt45quv"
+   },
    "title": "Ouvir a Rádio Cultura FM 97,3 de Chapadão do Sul MS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/09/ouvir-radio-cultura-fm-973-de-chapadao.html",
    "wayback_tried": "2026-11-16"
@@ -33424,9 +33571,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mania-fm-103-3-de-nova-friburgo-rj.html"
   },
   "1950097847180837664": {
+   "alerted": "2026-12-25",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 11,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1950097847180837664",
@@ -34890,7 +35038,7 @@
   },
   "2055352343873998575": {
    "editado_em": "2026-11-26",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -34921,14 +35069,14 @@
    "post_link_versao": "2026-12-21T22:37:09.132-03:00",
    "post_stream": "https://radio02.logicahost.com.br/8044/stream",
    "post_updated": "2026-12-21T22:37:09.132-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-13",
-   "site_checked": "2026-12-12",
+   "reason": "responde página HTML, não áudio",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "sites": [
     "https://www.fm101fm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://radio02.logicahost.com.br/8044/stream",
    "title": "Ouvir a Rádio 101 FM 101,1 de Presidente Prudente SP",
    "url": "https://www.radiocol.com.br/2015/06/ouvir-radio-101-fm-1011-de-presidente.html"
@@ -35869,7 +36017,7 @@
    "busca_vazia_em": "2026-11-24",
    "buscas_vazias": 1,
    "editado_em": "2026-11-26",
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -37818,7 +37966,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 3,
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "2204283168886215892",
    "labels": [
@@ -43040,10 +43188,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cultura-fm-997-de-tapera-rs.html"
   },
   "2566786566626018347": {
-   "busca_vazia_em": "2026-12-17",
-   "buscas_vazias": 2,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 3,
    "confianca": 0.95,
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -43084,15 +43232,15 @@
    "post_link_versao": "2026-12-21T22:44:03.471-03:00",
    "post_stream": "https://cast.youngtech.radio.br/listen/araucariamangueirinha/radio",
    "post_updated": "2026-12-21T22:44:03.471-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-17",
-   "site_checked": "2026-12-17",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "site_tried": "2026-11-25",
    "sites": [
     "http://www.radioaraucaria.com.br/"
    ],
    "source": "radios.com.br: Rádio Araucária FM 95.1 (Mangueirinha/PR, 95.1 FM) — cidade, UF e frequência conferem",
-   "status": "ok",
+   "status": "off",
    "stream": "https://cast.youngtech.radio.br/listen/araucariamangueirinha/radio",
    "title": "Ouvir a Rádio Araucária FM 95,1 de Mangueirinha PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/12/radio-araucaria-fm-951-de-mangueirinha-pr-online.html",
@@ -43911,7 +44059,7 @@
   "2634107275744675637": {
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "2634107275744675637",
@@ -43921,7 +44069,7 @@
     "SP"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Santa Fé do Sul",
     "sp"
@@ -43933,14 +44081,14 @@
    "post_link_versao": "2026-12-21T22:47:48.204-03:00",
    "post_stream": "https://8905.brasilstream.com.br/stream",
    "post_updated": "2026-12-21T22:47:48.204-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "sites": [
     "https://www.mega.fm.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://8905.brasilstream.com.br/stream",
    "title": "Ouvir a Rádio Mega FM 103,9 de Santa Fé do Sul SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-mega-fm-1039-de-santa-fe-do-sul-sp-ao-vivo.html"
@@ -44665,6 +44813,53 @@
    "title": "Ouvir a Rádio Novo Tempo FM 95,7 de Rio de Janeiro RJ",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-novo-tempo-fm-957-de-rio-de.html"
   },
+  "2682500975572278921": {
+   "conferido_radiocol": "2026-12-25",
+   "confianca": 1.0,
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "from": "https://cast.hoost.com.br:9180/stream",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://cast.hoost.com.br:9180/live"
+    }
+   ],
+   "http_only": false,
+   "id": "2682500975572278921",
+   "labels": [
+    "Itiquira",
+    "MigraçãoAmFm",
+    "MT",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Itiquira",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-bambina-fm-98-9-de-itiquira-mt.html",
+   "post_candidates": [
+    "https://cast.hoost.com.br:9180/stream"
+   ],
+   "post_link_versao": "2026-12-25T16:26:00.142-03:00",
+   "post_stream": "https://cast.hoost.com.br:9180/stream",
+   "post_updated": "2026-12-25T16:26:00.142-03:00",
+   "reason": "corrigido automaticamente",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
+   "sites": [
+    "https://bambina.fm/"
+   ],
+   "source": "variação do endereço",
+   "status": "ok",
+   "stream": "https://cast.hoost.com.br:9180/live",
+   "title": "Ouvir a Rádio Bambina FM 98,9 de Itiquira MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-bambina-fm-98-9-de-itiquira-mt.html"
+  },
   "2684800852866828604": {
    "editado_em": "2026-11-19",
    "fail_count": 0,
@@ -45211,8 +45406,9 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-maravilha-fm-89-1-de-belo-horizonte-mg.html"
   },
   "2723396932360421002": {
+   "alerted": "2026-12-25",
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -47209,7 +47405,7 @@
    "alerted": "2026-12-25",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-02",
    "http_only": false,
    "id": "2842455385085863042",
@@ -47326,7 +47522,7 @@
    "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-19",
    "buscas_vazias": 4,
-   "fail_count": 48,
+   "fail_count": 49,
    "first_seen": "2026-12-04",
    "id": "2845982161795083279",
    "labels": [
@@ -49639,7 +49835,7 @@
    "buscas_vazias": 1,
    "conferido_radiocol": "2026-12-21",
    "confianca": 0.8,
-   "fail_count": 8,
+   "fail_count": 9,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -51787,7 +51983,7 @@
    "alerted": "2026-12-21",
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 1,
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-24",
    "http_only": false,
    "id": "3138406583488198240",
@@ -52545,7 +52741,7 @@
    "alerted": "2026-12-24",
    "busca_vazia_em": "2026-12-24",
    "buscas_vazias": 2,
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-12-09",
    "http_only": false,
    "id": "3181012994301392344",
@@ -53356,6 +53552,39 @@
    "title": "Ouvir a Rádio Ypuarana FM 87,9 de Lagoa Seca PB Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/03/ouvir-radio-ypuarana-fm-879-de-lagoa-seca-pb-ao-vivo.html"
   },
+  "3224573162949130991": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "3224573162949130991",
+   "labels": [
+    "MT",
+    "Paranaíta",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Paranaíta",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-rota-fm-88-5-de-paranaita-mt.html",
+   "post_candidates": [
+    "https://stream.wgrav.link:8050/aovivo"
+   ],
+   "post_link_versao": "2026-12-25T17:46:00.113-03:00",
+   "post_stream": "https://stream.wgrav.link:8050/aovivo",
+   "post_updated": "2026-12-25T17:46:00.113-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://radiorota.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stream.wgrav.link:8050/aovivo",
+   "title": "Ouvir a Rádio Rota FM 88,5 de Paranaíta MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rota-fm-88-5-de-paranaita-mt.html"
+  },
   "3225157282823073664": {
    "fail_count": 0,
    "first_seen": "2026-12-09",
@@ -54033,7 +54262,7 @@
   },
   "3284522658000391152": {
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -54052,7 +54281,7 @@
     "Rio Verde"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Rio Verde",
     "go"
@@ -54064,14 +54293,14 @@
    "post_link_versao": "2026-12-21T22:45:05.867-03:00",
    "post_stream": "https://virtues.live:2020/stream/radio96fmlive",
    "post_updated": "2026-12-21T22:45:05.867-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "sites": [
     "http://www.radio96fm.com/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://virtues.live:2020/stream/radio96fmlive",
    "title": "Ouvir a Rádio 96 FM 96,9 de Rio Verde GO Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2011/08/ouvir-radio-96-fm-969-de-rio-verde-ao.html"
@@ -54174,7 +54403,7 @@
   "3285911845395731256": {
    "alerted": "2026-12-23",
    "editado_em": "2026-11-19",
-   "fail_count": 6,
+   "fail_count": 7,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -57299,9 +57528,9 @@
    "url": "https://www.radiocol.com.br/2019/05/radio-monteiro-fm-975-de-monteiro-pb-online.html"
   },
   "3479100631050199770": {
-   "busca_vazia_em": "2026-12-22",
-   "buscas_vazias": 3,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 4,
+   "fail_count": 1,
    "first_seen": "2026-12-04",
    "http_only": false,
    "id": "3479100631050199770",
@@ -57325,15 +57554,15 @@
    "post_link_versao": "2026-12-21T22:38:36.293-03:00",
    "post_stream": "https://radios.plus/rbc3",
    "post_updated": "2026-12-21T22:38:36.293-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-22",
-   "site_checked": "2026-12-16",
+   "reason": "certificado SSL inválido (unable to get local issuer certificate)",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "site_fora": "sem conexão",
    "sites": [
     "https://radios.plus/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://radios.plus/rbc3",
    "title": "Ouvir a Rádio Arrocha 85,7 de Goiânia GO Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-radio-arrocha-857-de-goiania-go.html"
@@ -57484,6 +57713,40 @@
    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/BA_RADIOONLINEAAC_SC",
    "title": "Ouvir a Rádio Deus é Amor FM 93,1 de Macarani BA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-deus-e-amor-fm-93-1-de-macarani-ba.html"
+  },
+  "348416452009458844": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "348416452009458844",
+   "labels": [
+    "Coroatá",
+    "MA",
+    "Popular",
+    "Pública"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Coroatá",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-educativa-fm-106-3-de-coroata-ma.html",
+   "post_candidates": [
+    "https://stream.hospedandosites.com.br/8026/stream"
+   ],
+   "post_link_versao": "2026-12-25T13:14:00.120-03:00",
+   "post_stream": "https://stream.hospedandosites.com.br/8026/stream",
+   "post_updated": "2026-12-25T13:14:00.120-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://coroataagora.blogspot.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stream.hospedandosites.com.br/8026/stream",
+   "title": "Ouvir a Rádio Educativa FM 106,3 de Coroatá MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-educativa-fm-106-3-de-coroata-ma.html"
   },
   "3499919682312882903": {
    "fail_count": 0,
@@ -59005,7 +59268,7 @@
    "busca_dir": "2026-12-12: achou site oficial (radiomaranata.com.br)",
    "conferido_radiocol": "2026-12-12",
    "editado_em": "2026-12-13",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-12",
    "history": [
     {
@@ -60316,7 +60579,9 @@
    "url": "https://www.radiocol.com.br/2012/06/ouvir-radio-95-fm-957-de-mossoro-ao.html"
   },
   "3650777422939927255": {
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 1,
+   "fail_count": 1,
    "first_seen": "2026-12-09",
    "http_only": false,
    "id": "3650777422939927255",
@@ -60339,10 +60604,11 @@
    "post_link_versao": "2026-12-21T22:33:29.668-03:00",
    "post_stream": "https://www.quinsanbroadcast.com.br:8040/101FM_LITORAL",
    "post_updated": "2026-12-21T22:33:29.668-03:00",
-   "reason": "ok",
+   "reason": "tempo esgotado",
+   "search_tried": "2026-12-25",
    "sites": [],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://www.quinsanbroadcast.com.br:8040/101FM_LITORAL",
    "title": "Ouvir a Rádio Onda FM 101,1 de Caraguatatuba SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-onda-fm-1011-de.html"
@@ -60382,10 +60648,11 @@
    "url": "https://www.radiocol.com.br/2016/10/ouvir-radio-liberal-am-900-de-belem-pa.html"
   },
   "3653677968611523915": {
+   "alerted": "2026-12-25",
    "busca_dir": "2026-11-23: achou tudoradio: 95 FM (Macaé/RJ, 95.3 FM)",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 3,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -61437,7 +61704,7 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rtl-fm-917-de-santos-sp.html"
   },
   "3713035740554249965": {
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "3713035740554249965",
@@ -61460,13 +61727,20 @@
    "post_link_versao": "2026-12-21T22:47:05.728-03:00",
    "post_stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_BHAAC.aac",
    "post_updated": "2026-12-21T22:47:05.728-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "sites": [
     "https://radiomixfm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_BHAAC.aac",
+   "suggestion": {
+    "score": 0.59,
+    "source": "Radio Browser: TMC Belo Horizonte (estado, cidade ou frequência não conferem)",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RT_BH.mp3"
+   },
    "title": "Ouvir a Rádio Mix FM 90,3 de Belo Horizonte MG Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2022/10/ouvir-radio-mix-fm-903-de-belo-horizonte-mg-ao-vivo-e-online.html"
   },
@@ -66278,7 +66552,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 3,
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "3973684843102402970",
    "labels": [
@@ -74865,7 +75139,7 @@
    "alerted": "2026-12-24",
    "busca_vazia_em": "2026-12-24",
    "buscas_vazias": 2,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-12",
    "http_only": false,
    "id": "4433930778102846682",
@@ -74930,9 +75204,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-alternativa-fm-98-7-de-itauna-mg.html"
   },
   "4435514955470308855": {
+   "alerted": "2026-12-25",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-12-23",
    "http_only": false,
    "id": "4435514955470308855",
@@ -75241,6 +75516,39 @@
    "stream": "https://radio.saopaulo01.com.br/8198/stream",
    "title": "Ouvir a Rádio Massa FM 93,3 de Ecoporanga ES Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rradio-massa-fm-93-3-de-ecoporanga-es-ao-vivo.html"
+  },
+  "4444719071707563870": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "4444719071707563870",
+   "labels": [
+    "MT",
+    "Popular",
+    "Poxoréu"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Poxoréu",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-gazeta-fm-91-5-de-poxoreu-mt.html",
+   "post_candidates": [
+    "https://5a2b083e9f360.streamlock.net/rsomhd/rsomhd.stream/playlist.m3u8"
+   ],
+   "post_link_versao": "2026-12-25T15:38:00.116-03:00",
+   "post_stream": "https://5a2b083e9f360.streamlock.net/rsomhd/rsomhd.stream/playlist.m3u8",
+   "post_updated": "2026-12-25T15:38:00.116-03:00",
+   "reason": "ok (HLS)",
+   "sites": [
+    "https://www.gazetafmpoxoreu.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://5a2b083e9f360.streamlock.net/rsomhd/rsomhd.stream/playlist.m3u8",
+   "title": "Ouvir a Rádio Gazeta FM 91,5 de Poxoréu MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-gazeta-fm-91-5-de-poxoreu-mt.html"
   },
   "4447167048999684905": {
    "busca_vazia_em": "2026-12-05",
@@ -76462,7 +76770,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-23",
    "buscas_vazias": 2,
-   "fail_count": 6,
+   "fail_count": 7,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -77138,7 +77446,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 3,
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "4567639350352380674",
    "labels": [
@@ -79277,9 +79585,9 @@
    "url": "https://www.radiocol.com.br/2022/06/ouvir-radio-rio-claro-fm-919-de-ipora-go-ao-vivo-e-online.html"
   },
   "4695460790211512307": {
-   "busca_vazia_em": "2026-12-24",
-   "buscas_vazias": 1,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 2,
+   "fail_count": 1,
    "first_seen": "2026-12-24",
    "http_only": false,
    "id": "4695460790211512307",
@@ -79301,13 +79609,14 @@
    "post_link_versao": "2026-12-25T04:15:10.881-03:00",
    "post_stream": "https://casthttps1.suaradionanet.net/10304/stream",
    "post_updated": "2026-12-25T04:15:10.881-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-24",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "sites": [
     "https://radiocultura820.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://casthttps1.suaradionanet.net/10304/stream",
    "title": "Ouvir a Rádio Cultura AM 820 de Utinga BA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cultura-am-820-de-utinga-ba.html"
@@ -84921,7 +85230,7 @@
   },
   "4997855642829401180": {
    "alerted": "2026-12-14",
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "4997855642829401180",
    "labels": [
@@ -85024,6 +85333,39 @@
    "stream": "https://ice.fabricahost.com.br/jpblumenau",
    "title": "Ouvir a Rádio Jovem Pan FM 88,7 de Blumenau SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/07/ouvir-a-radio-jovem-pan-fm-887-de-blumenau-sc-ao-vivo-e-online.html"
+  },
+  "4999232303690293285": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "4999232303690293285",
+   "labels": [
+    "Barra do Corda",
+    "MA",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Barra do Corda",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-mirante-fm-95-5-de-barra-do-corda-ma.html",
+   "post_candidates": [
+    "https://01.megadinamica.com:7360/stream"
+   ],
+   "post_link_versao": "2026-12-25T14:18:00.113-03:00",
+   "post_stream": "https://01.megadinamica.com:7360/stream",
+   "post_updated": "2026-12-25T14:18:00.113-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://www.mirantefm95.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://01.megadinamica.com:7360/stream",
+   "title": "Ouvir a Rádio Mirante FM 95,5 de Barra do Corda MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mirante-fm-95-5-de-barra-do-corda-ma.html"
   },
   "5000601362774974150": {
    "fail_count": 0,
@@ -88367,6 +88709,40 @@
    "title": "Ouvir a Rádio CBN FM 101,5 de Manaus AM Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/10/ouvir-radio-cbn-915-de-manaus-am-ao-vivo.html"
   },
+  "5168862619515631481": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "5168862619515631481",
+   "labels": [
+    "GO",
+    "MigraçãoAmFm",
+    "Popular",
+    "Uruaçu"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Uruaçu",
+    "go"
+   ],
+   "path": "/2026/12/ouvir-radio-nova-era-fm-99-5-de-uruacu-go.html",
+   "post_candidates": [
+    "https://cast-control.com.br/8038/stream"
+   ],
+   "post_link_versao": "2026-12-25T10:38:17.326-03:00",
+   "post_stream": "https://cast-control.com.br/8038/stream",
+   "post_updated": "2026-12-25T10:38:17.326-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://www.novaerauruacu.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast-control.com.br/8038/stream",
+   "title": "Ouvir a Rádio Nova Era FM 99,5 de Uruaçu GO",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-nova-era-fm-99-5-de-uruacu-go.html"
+  },
   "5173940037298971956": {
    "conferido_radiocol": "2026-11-24",
    "editado_em": "2026-11-26",
@@ -89376,10 +89752,11 @@
    "url": "https://www.radiocol.com.br/2015/07/ouvir-radio-clube-fm-1009-de-foz-do.html"
   },
   "5218229830875041417": {
+   "alerted": "2026-12-25",
    "busca_dir": "2026-12-22: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "id": "5218229830875041417",
    "labels": [
@@ -89468,6 +89845,40 @@
    },
    "title": "Ouvir a Rádio Atalaia FM 96,1 de Guarapuava PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2018/06/ouvir-radio-atalaia-fm-961-de.html"
+  },
+  "5222790680341350249": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "5222790680341350249",
+   "labels": [
+    "MT",
+    "Popular",
+    "Primavera do Leste",
+    "Rede_Band_FM"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Primavera do Leste",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-band-fm-97-5-de-primavera-do-leste-mt.html",
+   "post_candidates": [
+    "https://stm24.xcast.com.br:7256/stream"
+   ],
+   "post_link_versao": "2026-12-25T17:30:00.116-03:00",
+   "post_stream": "https://stm24.xcast.com.br:7256/stream",
+   "post_updated": "2026-12-25T17:30:00.116-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://bandfmprimavera.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm24.xcast.com.br:7256/stream",
+   "title": "Ouvir a Rádio Band FM 97,5 de Primavera do Leste MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-band-fm-97-5-de-primavera-do-leste-mt.html"
   },
   "522748648575283189": {
    "fail_count": 0,
@@ -89719,7 +90130,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-23",
    "buscas_vazias": 1,
-   "fail_count": 6,
+   "fail_count": 7,
    "first_seen": "2026-12-23",
    "id": "5236958678983905219",
    "labels": [
@@ -90521,6 +90932,39 @@
    "title": "Ouvir a Rádio Olga FM 102,9 de Cianorte PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/06/ouvir-radio-olga-fm-1029-de-cianorte-pr.html"
   },
+  "5290978675762750139": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "5290978675762750139",
+   "labels": [
+    "Chapadinha",
+    "MA",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Chapadinha",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-mirante-fm-98-1-de-chapadinha-ma.html",
+   "post_candidates": [
+    "https://sv10.hdradios.net:7498/stream"
+   ],
+   "post_link_versao": "2026-12-25T13:46:00.111-03:00",
+   "post_stream": "https://sv10.hdradios.net:7498/stream",
+   "post_updated": "2026-12-25T13:46:00.111-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://portaldachapada.com/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://sv10.hdradios.net:7498/stream",
+   "title": "Ouvir a Rádio Mirante FM 98,1 de Chapadinha MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mirante-fm-98-1-de-chapadinha-ma.html"
+  },
   "5292561538262224662": {
    "busca_vazia_em": "2026-12-13",
    "buscas_vazias": 1,
@@ -91195,10 +91639,11 @@
    "url": "https://www.radiocol.com.br/2022/04/ouvir-maxima-fm-899-de-guaratingueta-sp-ao-vivo-e-online.html"
   },
   "5333327738987696222": {
+   "alerted": "2026-12-25",
    "busca_vazia_em": "2026-11-24",
    "buscas_vazias": 1,
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -91968,7 +92413,7 @@
   },
   "5366777677023707644": {
    "alerted": "2026-12-24",
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-13",
    "http_only": false,
    "id": "5366777677023707644",
@@ -92200,7 +92645,7 @@
    "busca_dir": "2026-12-16: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "busca_vazia_em": "2026-12-23",
    "buscas_vazias": 5,
-   "fail_count": 7,
+   "fail_count": 8,
    "first_seen": "2026-12-16",
    "id": "5392353768715448643",
    "labels": [
@@ -92516,7 +92961,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-23",
    "buscas_vazias": 7,
-   "fail_count": 7,
+   "fail_count": 8,
    "first_seen": "2026-12-15",
    "id": "5421440127770276585",
    "labels": [
@@ -92800,6 +93245,42 @@
    "title": "Ouvir a Rádio Diplomata FM 105,3 de Brusque SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/01/ouvir-radio-diplomata-fm-1053-de.html",
    "wayback_tried": "2026-11-16"
+  },
+  "5436247986778212803": {
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 1,
+   "fail_count": 1,
+   "first_seen": "2026-12-25",
+   "id": "5436247986778212803",
+   "labels": [
+    "MigraçãoAmFm",
+    "MT",
+    "Popular",
+    "Primavera do Leste"
+   ],
+   "last_check": "2026-12-25",
+   "loc": [
+    "Primavera do Leste",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-primavera-fm-93-5-de-primavera-do-leste-mt.html",
+   "post_candidates": [
+    "https://5a2b083e9f360.streamlock.net/primaverafm/primaverafm.stream/playlist.m3u8"
+   ],
+   "post_link_versao": "2026-12-25T17:14:00.120-03:00",
+   "post_stream": "https://5a2b083e9f360.streamlock.net/primaverafm/primaverafm.stream/playlist.m3u8",
+   "post_updated": "2026-12-25T17:14:00.120-03:00",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
+   "sites": [
+    "https://www.radioprimaverafm.com.br/"
+   ],
+   "source": "post",
+   "status": "off",
+   "stream": "https://5a2b083e9f360.streamlock.net/primaverafm/primaverafm.stream/playlist.m3u8",
+   "title": "Ouvir a Rádio Primavera FM 93,5 de Primavera do Leste MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-primavera-fm-93-5-de-primavera-do-leste-mt.html"
   },
   "5437406153061599870": {
    "editado_em": "2026-11-20",
@@ -94972,9 +95453,9 @@
    "url": "https://www.radiocol.com.br/2014/04/ouvir-radio-iracema-am-1240-de-cunha.html"
   },
   "5579416648674406210": {
-   "busca_vazia_em": "2026-12-24",
-   "buscas_vazias": 15,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 16,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "5579416648674406210",
@@ -94997,11 +95478,11 @@
    "post_link_versao": "2026-12-21T22:57:35.839-03:00",
    "post_stream": "https://radion.jmhost.com.br/radio/8010/;stream/1",
    "post_updated": "2026-12-21T22:57:35.839-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-24",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
    "sites": [],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://radion.jmhost.com.br/radio/8010/;stream/1",
    "title": "Ouvir a Rádio Mel FM 101,7 de Tefé AM Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2016/09/ouvir-radio-mel-fm-1017-de-tefe-am-ao.html"
@@ -97604,9 +98085,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-monte-alegre-fm-87-9-de-monte-alegre-de-sergipe-se.html"
   },
   "5733529393325907225": {
+   "alerted": "2026-12-25",
    "conferido_radiocol": "2026-12-23",
    "editado_em": "2026-12-24",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-12-15",
    "history": [
     {
@@ -98238,7 +98720,7 @@
   "5753295784853452700": {
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "5753295784853452700",
@@ -98249,7 +98731,7 @@
     "SP"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Santa Fé do Sul",
     "sp"
@@ -98261,14 +98743,14 @@
    "post_link_versao": "2026-12-21T22:47:46.417-03:00",
    "post_stream": "https://9643.brasilstream.com.br/stream",
    "post_updated": "2026-12-21T22:47:46.417-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "sites": [
     "https://www.jovempansantafe.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://9643.brasilstream.com.br/stream",
    "title": "Ouvir a Rádio Jovem Pan FM 92,5 de Santa Fé do Sul SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2022/06/ouvir-radio-jovem-pan-fm-925-de-santa-fe-do-sul-sp-ao-vivo-e-online.html"
@@ -100857,6 +101339,40 @@
    "title": "Ouvir a Rede Aleluia FM 98,3 de Franca SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/04/ouvir-rede-aleluia-fm-983-de-franca-sp-online.html"
   },
+  "588679382027067349": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "588679382027067349",
+   "labels": [
+    "MA",
+    "MigraçãoAmFm",
+    "Popular",
+    "Presidente Dutra"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Presidente Dutra",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-nutri-mais-fm-105-3-de-presidente-dutra-ma.html",
+   "post_candidates": [
+    "https://centova2.svdns.com.br:20013/stream"
+   ],
+   "post_link_versao": "2026-12-25T15:22:00.136-03:00",
+   "post_stream": "https://centova2.svdns.com.br:20013/stream",
+   "post_updated": "2026-12-25T15:22:00.136-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://nutri.cadena.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://centova2.svdns.com.br:20013/stream",
+   "title": "Ouvir a Rádio Nutri Mais FM 105,3 de Presidente Dutra MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-nutri-mais-fm-105-3-de-presidente-dutra-ma.html"
+  },
   "5889537598438715493": {
    "fail_count": 0,
    "first_seen": "2026-12-22",
@@ -101319,6 +101835,40 @@
    "title": "Ouvir a Rádio 107 FM 107,3 de Três Rios RJ Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-107-fm-1073-de-tres-rios-rj-ao-vivo.html"
   },
+  "5936639363824203619": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "5936639363824203619",
+   "labels": [
+    "Coelho Neto",
+    "MA",
+    "MigraçãoAmFm",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Coelho Neto",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-jornal-fm-91-1-de-coelho-neto-ma.html",
+   "post_candidates": [
+    "https://player.rpmhost.com.br/proxy/8100"
+   ],
+   "post_link_versao": "2026-12-25T13:30:00.119-03:00",
+   "post_stream": "https://player.rpmhost.com.br/proxy/8100",
+   "post_updated": "2026-12-25T13:30:00.119-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://www.grupofranly.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://player.rpmhost.com.br/proxy/8100",
+   "title": "Ouvir a Rádio Jornal FM 91,1 de Coelho Neto MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-jornal-fm-91-1-de-coelho-neto-ma.html"
+  },
   "5940286431984668177": {
    "conferido_radiocol": "2026-11-24",
    "editado_em": "2026-12-03",
@@ -101487,8 +102037,10 @@
    "url": "https://www.radiocol.com.br/2019/02/ouvir-radio-educadora-fm-1029-de-montes-claros-mg.html"
   },
   "5949905922347901601": {
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 1,
    "conferido_radiocol": "2026-11-28",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -101520,15 +102072,15 @@
    "post_link_versao": "2026-12-21T22:59:06.499-03:00",
    "post_stream": "http://ice11.crossradio.com.br:8182/live.mp3",
    "post_updated": "2026-12-21T22:59:06.499-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-28",
-   "site_checked": "2026-11-23",
+   "reason": "tempo esgotado",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "site_fora": "domínio não existe mais",
    "sites": [
     "http://radiooceanicaam.com.br/"
    ],
    "source": "sucessora: tudoradio: Onda FM (Caraguatatuba/SP, 101.1 FM) — cidade, UF e frequência conferem",
-   "status": "ok",
+   "status": "off",
    "stream": "https://www.quinsanbroadcast.com.br:8040/101FM_LITORAL",
    "sucessora": {
     "antigo": "Rádio Oceânica FM 101,1",
@@ -101642,7 +102194,7 @@
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 11,
    "editado_em": "2026-12-22",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -101682,15 +102234,15 @@
    "post_link_versao": "2026-12-22T10:04:07.504-03:00",
    "post_stream": "https://streammaior.jmhost.com.br/radio/8020/",
    "post_updated": "2026-12-22T10:04:07.504-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-24",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
    "site_checked": "2026-12-20",
    "site_tried": "2026-11-23",
    "sites": [
     "https://sistemamaior.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://streammaior.jmhost.com.br/radio/8020/",
    "title": "Ouvir a Rádio Canudos FM 106,7 de Quixeramobim CE Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2017/07/ouvir-radio-canudos-fm-1067-de.html",
@@ -101874,7 +102426,7 @@
    "buscas_vazias": 2,
    "conferido_radiocol": "2026-11-24",
    "editado_em": "2026-12-24",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -101895,7 +102447,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Goiânia",
     "go"
@@ -101907,7 +102459,7 @@
    "post_link_versao": "2026-12-24T01:17:00.977-03:00",
    "post_stream": "https://hts07.brascast.com:13484/live",
    "post_updated": "2026-12-24T01:17:00.977-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "site_fora": "HTTP 403",
@@ -101915,7 +102467,7 @@
     "https://sarabrasilfm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://hts07.brascast.com:13484/live",
    "title": "Ouvir a Rádio Sara Brasil FM 93,9 de Goiânia GO Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2013/12/ouvir-radio-sara-brasil-fm-939-de.html"
@@ -102248,7 +102800,7 @@
   "5991498269639549983": {
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 1,
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "5991498269639549983",
@@ -102258,7 +102810,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Belo Horizonte",
     "mg"
@@ -102270,14 +102822,14 @@
    "post_link_versao": "2026-12-21T22:47:03.732-03:00",
    "post_stream": "https://s33.maxcast.com.br:8102/live",
    "post_updated": "2026-12-21T22:47:03.732-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "sites": [
     "https://dance100parar.com/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://s33.maxcast.com.br:8102/live",
    "title": "Ouvir a Web Rádio Dance 100 Parar de Belo Horizonte MG Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2013/06/ouvir-web-radio-dance-100-parar-de-belo.html"
@@ -102520,7 +103072,7 @@
    "busca_vazia_em": "2026-12-19",
    "buscas_vazias": 1,
    "confianca": 0.95,
-   "fail_count": 16,
+   "fail_count": 17,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -102968,6 +103520,41 @@
    "stream": "https://live.virtualcast.com.br/massatubarao",
    "title": "Ouvir a Rádio Massa FM 98,9 de Tubarão SC Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/08/ouvir-radio-massa-fm-989-de-tubarao-sc-ao-vivo-e-online.html"
+  },
+  "6051562521421387257": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "6051562521421387257",
+   "labels": [
+    "Guarantã do Norte",
+    "Jovem",
+    "MigraçãoAmFm",
+    "MT",
+    "Rede_Jovem_Pan_FM"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Guarantã do Norte",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-jovem-pan-fm-105-7-de-guaranta-do-norte-mt.html",
+   "post_candidates": [
+    "https://sc4s.cdn.upx.com:8043/stream"
+   ],
+   "post_link_versao": "2026-12-25T18:18:00.116-03:00",
+   "post_stream": "https://sc4s.cdn.upx.com:8043/stream",
+   "post_updated": "2026-12-25T18:18:00.116-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://jovempan.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://sc4s.cdn.upx.com:8043/stream",
+   "title": "Ouvir a Rádio Jovem Pan FM 105,7 de Guarantã do Norte MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-jovem-pan-fm-105-7-de-guaranta-do-norte-mt.html"
   },
   "6051677372158563623": {
    "fail_count": 0,
@@ -103474,7 +104061,7 @@
   "607400714167370591": {
    "busca_dir": "2026-11-23: achou tudoradio: Rádio Querência FM (Santana do Livramento/RS, 97.7 FM)",
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -103494,7 +104081,7 @@
     "Santana do Livramento"
    ],
    "last_check": "2026-12-25",
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "loc": [
     "Santana do Livramento",
     "rs"
@@ -103506,14 +104093,14 @@
    "post_link_versao": "2026-12-21T22:41:22.956-03:00",
    "post_stream": "https://azura2.cmaudioevideo.com:8160/radio.mp3",
    "post_updated": "2026-12-21T22:41:22.956-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-25",
    "sites": [
     "https://www.querenciafmlivramento.com/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://azura2.cmaudioevideo.com:8160/radio.mp3",
    "title": "Ouvir a Rádio Querência FM 97,7 de Santana do Livramento RS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2014/11/ouvir-radio-querencia-fm-977-de-santana.html"
@@ -105880,7 +106467,7 @@
   "622649409071504744": {
    "alerted": "2026-12-12",
    "editado_em": "2026-11-26",
-   "fail_count": 33,
+   "fail_count": 34,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -106843,10 +107430,11 @@
    "url": "https://www.radiocol.com.br/2020/01/ouvir-radio-amorada-fm-949-araraquara-sp-online.html"
   },
   "6271453955840424918": {
+   "alerted": "2026-12-25",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 1,
    "confianca": 0.95,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -109727,7 +110315,7 @@
   "6430859121718440364": {
    "alerted": "2026-12-18",
    "editado_em": "2026-11-26",
-   "fail_count": 19,
+   "fail_count": 20,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -111471,10 +112059,11 @@
    "url": "https://www.radiocol.com.br/2019/08/ouvir-web-radio-mensageiros-da-paz-de-deodapolis-ms-online.html"
   },
   "6553874944331816804": {
+   "alerted": "2026-12-25",
    "busca_dir": "2026-12-22: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "id": "6553874944331816804",
    "labels": [
@@ -112467,6 +113056,40 @@
    "title": "Ouvir a Rádio Maravilha FM 94,7 de João Pinheiro MG Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-maravilha-fm-947-de-joao.html"
   },
+  "663828384081552320": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "663828384081552320",
+   "labels": [
+    "Colinas",
+    "MA",
+    "MigraçãoAmFm",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Colinas",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-itapecuru-fm-100-3-de-colinas-ma.html",
+   "post_candidates": [
+    "https://stm15.xcast.com.br:7320/stream"
+   ],
+   "post_link_versao": "2026-12-25T15:06:00.113-03:00",
+   "post_stream": "https://stm15.xcast.com.br:7320/stream",
+   "post_updated": "2026-12-25T15:06:00.113-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://radioitapecurufm.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://stm15.xcast.com.br:7320/stream",
+   "title": "Ouvir a Rádio Itapecuru FM 100,3 de Colinas MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-itapecuru-fm-100-3-de-colinas-ma.html"
+  },
   "6641033145392536934": {
    "fail_count": 0,
    "first_seen": "2026-11-16",
@@ -113299,7 +113922,7 @@
    "alerted": "2026-12-24",
    "busca_vazia_em": "2026-12-24",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-24",
    "id": "6667580954050869484",
    "labels": [
@@ -115554,9 +116177,9 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-antena-1-fm-106-5-de-uberlandia-mg.html"
   },
   "6811635695232355842": {
-   "busca_vazia_em": "2026-12-21",
-   "buscas_vazias": 3,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 4,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "6811635695232355842",
@@ -115578,14 +116201,14 @@
    "post_link_versao": "2026-12-21T22:48:27.025-03:00",
    "post_stream": "https://wms5.webradios.com.br:18974/8974",
    "post_updated": "2026-12-21T22:48:27.025-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-21",
-   "site_checked": "2026-12-15",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "sites": [
     "https://www.radiojovemprata.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://wms5.webradios.com.br:18974/8974",
    "title": "Ouvir a Rádio Jovem Prata FM 90,3 de Nova Prata do Iguaçu PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2015/02/ouvir-radio-jovem-prata-fm-903-de-nova.html"
@@ -116583,7 +117206,7 @@
    "alerted": "2026-12-13",
    "busca_vazia_em": "2026-12-20",
    "buscas_vazias": 2,
-   "fail_count": 30,
+   "fail_count": 31,
    "first_seen": "2026-12-13",
    "id": "6863231681360628831",
    "labels": [
@@ -116723,9 +117346,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cacique-fm-80-9-de-taubate-sp.html"
   },
   "6871486596842136460": {
+   "alerted": "2026-12-25",
    "contact_auto_em": "2026-12-10",
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -117566,7 +118190,7 @@
    "post_link_versao": "2026-12-21T23:00:16.011-03:00",
    "post_stream": "http://sceua.softhost.com.br:8012/;stream.mp3",
    "post_updated": "2026-12-21T23:00:16.011-03:00",
-   "reason": "rádio com outro nome — nova emissora na mesma frequência (revisar)",
+   "reason": "ok",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-21",
    "site_fora": "HTTP 403",
@@ -119732,6 +120356,40 @@
    "stream": "https://stm3.jnbhost.com.br:7108/stream",
    "title": "Ouvir a Rádio Boa Esperança FM 99,5 de Barro CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boa-esperanca-fm-99-5-de-barro-ce.html"
+  },
+  "7029449366534436672": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "7029449366534436672",
+   "labels": [
+    "MigraçãoAmFm",
+    "MT",
+    "Popular",
+    "Rondonópolis"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Rondonópolis",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-agora-fm-92-5-de-rondonopolis-mt.html",
+   "post_candidates": [
+    "https://paineldj.com.br:20178/stream"
+   ],
+   "post_link_versao": "2026-12-25T15:54:00.108-03:00",
+   "post_stream": "https://paineldj.com.br:20178/stream",
+   "post_updated": "2026-12-25T15:54:00.108-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://agora92.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://paineldj.com.br:20178/stream",
+   "title": "Ouvir a Rádio Agora FM 92,5 de Rondonópolis MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-agora-fm-92-5-de-rondonopolis-mt.html"
   },
   "7032432103870633246": {
    "conferido_radiocol": "2026-11-25",
@@ -125607,7 +126265,7 @@
    "alerted": "2026-12-17",
    "conferido_radiocol": "2026-12-09",
    "confianca": 0.95,
-   "fail_count": 22,
+   "fail_count": 23,
    "first_seen": "2026-12-09",
    "history": [
     {
@@ -126893,7 +127551,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-23",
    "buscas_vazias": 1,
-   "fail_count": 6,
+   "fail_count": 7,
    "first_seen": "2026-12-23",
    "id": "7467730553106594834",
    "labels": [
@@ -128497,7 +129155,7 @@
    "alerted": "2026-12-25",
    "busca_dir": "2026-11-23: achou tudoradio: Panorâmica FM (Campina Grande/PB, 97.3 FM)",
    "editado_em": "2026-12-24",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -128905,6 +129563,41 @@
    "stream": "https://ssl.xcast.com.br:8000/live",
    "title": "Ouvir a Web Rádio PHS Gospel de Piranhas GO Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2013/11/ouvir-web-radio-phs-gospel-de-piranhas.html"
+  },
+  "7566207482189758445": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "7566207482189758445",
+   "labels": [
+    "Colíder",
+    "MigraçãoAmFm",
+    "MT",
+    "Popular",
+    "Rede_Clube_Brasil"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Colíder",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-clube-fm-89-7-de-colider-mt.html",
+   "post_candidates": [
+    "https://cast2.hoost.com.br:20075/stream"
+   ],
+   "post_link_versao": "2026-12-25T18:02:00.110-03:00",
+   "post_stream": "https://cast2.hoost.com.br:20075/stream",
+   "post_updated": "2026-12-25T18:02:00.110-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://clube.fm/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://cast2.hoost.com.br:20075/stream",
+   "title": "Ouvir a Rádio Clube FM 89,7 de Colíder MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-clube-fm-89-7-de-colider-mt.html"
   },
   "7571667099997706350": {
    "fail_count": 0,
@@ -133222,6 +133915,40 @@
    "title": "Ouvir a Rádio Cidade Tropical FM 99,3 de Manaus AM Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2012/06/ouvir-radio-cidade-tropical-fm-993-de.html"
   },
+  "7788132236419688958": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "7788132236419688958",
+   "labels": [
+    "MT",
+    "Popular",
+    "Rede_Band_FM",
+    "Rondonópolis"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Rondonópolis",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-band-fm-99-3-de-rondonopolis-mt.html",
+   "post_candidates": [
+    "https://sonicpanel.oficialserver.com/8016/stream"
+   ],
+   "post_link_versao": "2026-12-25T16:42:00.114-03:00",
+   "post_stream": "https://sonicpanel.oficialserver.com/8016/stream",
+   "post_updated": "2026-12-25T16:42:00.114-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://bandnewsmt.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://sonicpanel.oficialserver.com/8016/stream",
+   "title": "Ouvir a Rádio Band FM 99,3 de Rondonópolis MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-band-fm-99-3-de-rondonopolis-mt.html"
+  },
   "7790165516602930392": {
    "fail_count": 0,
    "first_seen": "2026-11-16",
@@ -134559,7 +135286,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-23",
    "buscas_vazias": 1,
-   "fail_count": 6,
+   "fail_count": 7,
    "first_seen": "2026-12-23",
    "id": "788688650438240008",
    "labels": [
@@ -134776,6 +135503,39 @@
    "stream": "https://stm20.srvstm.com:7264/;?type=https&nocache=1",
    "title": "Ouvir a Rádio Universidade FM 105,1 de Patos PB Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-universidade-fm-1051-de.html"
+  },
+  "7900950142128119834": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "7900950142128119834",
+   "labels": [
+    "Barra do Garças",
+    "MT",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Barra do Garças",
+    "mt"
+   ],
+   "path": "/2026/12/ouvir-radio-gazeta-fm-96-1-de-barra-do-garcas-mt.html",
+   "post_candidates": [
+    "https://5a2b083e9f360.streamlock.net/garcashd/garcashd.stream/playlist.m3u8"
+   ],
+   "post_link_versao": "2026-12-25T18:34:00.115-03:00",
+   "post_stream": "https://5a2b083e9f360.streamlock.net/garcashd/garcashd.stream/playlist.m3u8",
+   "post_updated": "2026-12-25T18:34:00.115-03:00",
+   "reason": "ok (HLS)",
+   "sites": [
+    "https://www.gazetafmbarra.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://5a2b083e9f360.streamlock.net/garcashd/garcashd.stream/playlist.m3u8",
+   "title": "Ouvir a Rádio Gazeta FM 96,1 de Barra do Garças MT",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-gazeta-fm-96-1-de-barra-do-garcas-mt.html"
   },
   "7901361765373375555": {
    "busca_dir": "2026-11-30: achou tudoradio: Rádio Rio de Janeiro (Rio de Janeiro/RJ, 1400 AM)",
@@ -135149,8 +135909,9 @@
    "url": "https://www.radiocol.com.br/2012/11/ouvir-radio-antena-1-fm-1075-de.html"
   },
   "7928456544531624761": {
+   "alerted": "2026-12-25",
    "editado_em": "2026-11-28",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -135606,7 +136367,9 @@
    "url": "https://www.radiocol.com.br/2013/07/ouvir-radio-jovem-pan-fm-941-de.html"
   },
   "7961392749486071505": {
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-25",
+   "buscas_vazias": 1,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "7961392749486071505",
@@ -135630,15 +136393,14 @@
    "post_link_versao": "2026-12-21T22:48:31.850-03:00",
    "post_stream": "https://ice.fabricahost.com.br/radiotirati",
    "post_updated": "2026-12-21T22:48:31.850-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-19",
-   "site_checked": "2026-12-13",
-   "site_fora": "tempo esgotado",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "sites": [
     "http://radiot.fm/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://ice.fabricahost.com.br/radiotirati",
    "title": "Ouvir a Rádio T FM 107,9 de Irati PR Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2021/11/ouvir-radio-t-fm-1079-de-irati-pr-ao-vivo-e-online.html"
@@ -140065,6 +140827,39 @@
    "title": "Ouvir a Rede Aleluia FM 95,5 de Piracicaba SP Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-955-de-piracicaba.html"
   },
+  "8217108169515306368": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "8217108169515306368",
+   "labels": [
+    "MA",
+    "Popular",
+    "São Mateus do Maranhão"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "São Mateus do Maranhão",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-mirante-fm-98-7-de-sao-mateus-do-maranhao-ma.html",
+   "post_candidates": [
+    "https://8420.brasilstream.com.br/stream"
+   ],
+   "post_link_versao": "2026-12-25T12:58:00.110-03:00",
+   "post_stream": "https://8420.brasilstream.com.br/stream",
+   "post_updated": "2026-12-25T12:58:00.110-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://mirantesamas.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://8420.brasilstream.com.br/stream",
+   "title": "Ouvir a Rádio Mirante FM 98,7 de São Mateus do Maranhão MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mirante-fm-98-7-de-sao-mateus-do-maranhao-ma.html"
+  },
   "8217431162030031530": {
    "fail_count": 0,
    "first_seen": "2026-11-27",
@@ -141269,7 +142064,7 @@
   },
   "8279485869922154392": {
    "alerted": "2026-12-21",
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-12-11",
    "http_only": false,
    "id": "8279485869922154392",
@@ -142732,7 +143527,8 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-tmc-fm-88-7-de-belo-horizonte-mg.html"
   },
   "8355330125277259533": {
-   "fail_count": 1,
+   "alerted": "2026-12-25",
+   "fail_count": 2,
    "first_seen": "2026-12-12",
    "http_only": false,
    "id": "8355330125277259533",
@@ -143367,6 +144163,39 @@
    "stream": "https://stm1.xcast.com.br:9538/stream",
    "title": "Ouvir a Rádio Parahyba FM 103,9 de João Pessoa PB Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-parahyba-fm-103-9-de-joao-pessoa-pb.html"
+  },
+  "8376847659785647738": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "8376847659785647738",
+   "labels": [
+    "Balsas",
+    "MA",
+    "Popular"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Balsas",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-mirante-fm-98-3-de-balsas-ma.html",
+   "post_candidates": [
+    "https://whd1.webradios.com.br:18528/8528"
+   ],
+   "post_link_versao": "2026-12-25T14:02:00.116-03:00",
+   "post_stream": "https://whd1.webradios.com.br:18528/8528",
+   "post_updated": "2026-12-25T14:02:00.116-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://imirante.com/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://whd1.webradios.com.br:18528/8528",
+   "title": "Ouvir a Rádio Mirante FM 98,3 de Balsas MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mirante-fm-98-3-de-balsas-ma.html"
   },
   "8383269294365307865": {
    "busca_dir": "2026-11-30: achou tudoradio: IND 104 FM (Limeira/SP, 104.5 FM)",
@@ -145916,7 +146745,7 @@
    "alerted": "2026-12-12",
    "conferido_radiocol": "2026-11-23",
    "editado_em": "2026-11-26",
-   "fail_count": 33,
+   "fail_count": 34,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -149054,6 +149883,39 @@
    "title": "Ouvir a Rádio Nova Pauta FM 100,7 de Santiago RS Ao Vivo e Online",
    "url": "https://www.radiocol.com.br/2019/08/ouvir-radio-nova-pauta-fm-1007-de-santiago-rs-online.html"
   },
+  "8690759031097104033": {
+   "fail_count": 0,
+   "first_seen": "2026-12-25",
+   "http_only": false,
+   "id": "8690759031097104033",
+   "labels": [
+    "MA",
+    "Popular",
+    "Presidente Dutra"
+   ],
+   "last_check": "2026-12-25",
+   "last_ok": "2026-12-25",
+   "loc": [
+    "Presidente Dutra",
+    "ma"
+   ],
+   "path": "/2026/12/ouvir-radio-mirante-fm-99-7-de-presidente-dutra-ma.html",
+   "post_candidates": [
+    "https://01.megadinamica.com:7180/stream"
+   ],
+   "post_link_versao": "2026-12-25T14:50:00.117-03:00",
+   "post_stream": "https://01.megadinamica.com:7180/stream",
+   "post_updated": "2026-12-25T14:50:00.117-03:00",
+   "reason": "ok",
+   "sites": [
+    "https://mirantefmoficial.com.br/"
+   ],
+   "source": "post",
+   "status": "ok",
+   "stream": "https://01.megadinamica.com:7180/stream",
+   "title": "Ouvir a Rádio Mirante FM 99,7 de Presidente Dutra MA",
+   "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mirante-fm-99-7-de-presidente-dutra-ma.html"
+  },
   "8690921468204643438": {
    "conferido_radiocol": "2026-11-23",
    "editado_em": "2026-12-24",
@@ -149500,7 +150362,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 3,
-   "fail_count": 29,
+   "fail_count": 30,
    "first_seen": "2026-12-13",
    "id": "870998767384634498",
    "labels": [
@@ -149535,9 +150397,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-tiradentes-fm-97-1-de-belem-pa.html"
   },
   "8712011345642931855": {
+   "alerted": "2026-12-25",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 1,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-12-09",
    "http_only": false,
    "id": "8712011345642931855",
@@ -151581,7 +152444,7 @@
   "8814917821074583601": {
    "alerted": "2026-12-21",
    "editado_em": "2026-11-25",
-   "fail_count": 10,
+   "fail_count": 11,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -152653,9 +153516,10 @@
    "url": "https://www.radiocol.com.br/2020/02/ouvir-web-radio-master-fly-digital-de-itapevi-sp-ao-vivo.html"
   },
   "8878880208106472078": {
+   "alerted": "2026-12-25",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 3,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "8878880208106472078",
@@ -153980,8 +154844,6 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-93-9-de-parintins-am.html"
   },
   "8957039167869087530": {
-   "busca_vazia_em": "2026-12-13",
-   "buscas_vazias": 2,
    "confianca": 0.95,
    "fail_count": 0,
    "first_seen": "2026-11-16",
@@ -154016,9 +154878,9 @@
    "post_link_versao": "2026-12-21T22:41:04.597-03:00",
    "post_stream": "https://8496.brasilstream.com.br/stream",
    "post_updated": "2026-12-21T22:41:04.597-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-13",
-   "site_checked": "2026-12-13",
+   "reason": "ok na reconferência do fim da execução (no início: tempo esgotado)",
+   "search_tried": "2026-12-25",
+   "site_checked": "2026-12-25",
    "site_fora": "domínio não existe mais",
    "site_tried": "2026-11-24",
    "sites": [
@@ -160725,5 +161587,5 @@
   }
  },
  "site": "https://www.radiocol.com.br",
- "updated": "2026-12-25 13:02"
+ "updated": "2026-12-25 19:13"
 }
