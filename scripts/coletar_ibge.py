@@ -43,7 +43,7 @@ CAPITAIS = {"RO": "1100205", "AC": "1200401", "AM": "1302603", "RR": "1400100", 
             "PE": "2611606", "AL": "2704302", "SE": "2800308", "BA": "2927408", "MG": "3106200", "ES": "3205309",
             "RJ": "3304557", "SP": "3550308", "PR": "4106902", "SC": "4205407", "RS": "4314902", "MS": "5002704",
             "MT": "5103403", "GO": "5208707", "DF": BRASILIA}
-CIDADE_GRANDE = 200_000   # habitantes: outras cidades de referência, além da capital e de Brasília
+CIDADE_GRANDE = 60_000    # habitantes: outras cidades de referência, além da capital e de Brasília
 OUTRAS = 3                # quantas dessas cidades mostrar
 AFASTAMENTO = 50          # km entre as cidades mostradas (evita listar várias da mesma região metropolitana)
 
