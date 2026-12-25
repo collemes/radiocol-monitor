@@ -1,0 +1,76 @@
+<!-- ===================================================================
+     RADIOCOL-IBGE — dados do município sempre atualizados nos posts
+     Cole este bloco no Tema > Editar HTML, logo ANTES de </body>.
+     PARA ATUALIZAR: apague do início deste comentário até a linha
+     "FIM DO BLOCO RADIOCOL-IBGE" (inclusive) e cole o bloco novo no lugar.
+     O robô (github.com/collemes/radiocol-monitor) busca os dados no IBGE toda semana.
+     =================================================================== -->
+<b:if cond='data:view.isPost'>
+<script>
+//<![CDATA[
+(function () {
+  if (window.__RADIOCOL_IBGE) return;
+  window.__RADIOCOL_IBGE = true;
+  var BASE = 'https://collemes.github.io/radiocol-monitor/ibge/';
+  // mesma ordem de CAMPOS em scripts/coletar_ibge.py
+  var ROTULOS = ['População estimada', 'População no Censo', 'PIB do município', 'PIB per capita',
+                 'Salário médio mensal (trabalho formal)', 'Pessoal ocupado em empresas e órgãos formais',
+                 'Escolarização de 6 a 14 anos'];
+  function chave(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function baixar(arq) {
+    return fetch(BASE + arq + '.json', { cache: 'default' }).then(function (r) { return r.ok ? r.json() : {}; });
+  }
+  // Título "Dados do município: Cristalina (GO), Código IBGE: 5206206"
+  function acharTitulo(corpo) {
+    var hs = corpo.querySelectorAll('h2,h3,h4,h5,h6');
+    for (var i = 0; i < hs.length; i++) if (/^\s*dados do munic[ií]pio/i.test(hs[i].textContent || '')) return hs[i];
+    return null;
+  }
+  // Primeira lista depois do título que tem os indicadores
+  function acharLista(corpo, h) {
+    var uls = corpo.querySelectorAll('ul');
+    for (var i = 0; i < uls.length; i++)
+      if ((h.compareDocumentPosition(uls[i]) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+          /popula[çc][ãa]o|\bPIB\b/i.test(uls[i].textContent || '')) return uls[i];
+    return null;
+  }
+  function codigo(h) {
+    var t = (h.textContent || '').replace(/\s+/g, ' '), m = t.match(/\b([1-5]\d{6})\b/);
+    if (m) return Promise.resolve(m[1]);
+    m = t.match(/munic[ií]pio\s*:?\s*(?:de\s+)?(.+?)\s*[(\/-]\s*([A-Z]{2})\b/i);   // post sem o código
+    if (!m) return Promise.resolve('');
+    return baixar('uf-' + m[2].toLowerCase()).then(function (d) { return d[chave(m[1])] || ''; });
+  }
+  function atualizar() {
+    var corpo = document.querySelector('.post-body');
+    var h = corpo && acharTitulo(corpo), ul = h && acharLista(corpo, h);
+    if (!ul) return;                                        // post sem o bloco: não baixa nada
+    codigo(h).then(function (cod) {
+      if (!cod) return;
+      return baixar(cod.slice(0, 4)).then(function (d) {
+        var v = d[cod];
+        if (!v || !v[0]) return;                            // sem dado novo: fica o que está no post
+        var frag = document.createDocumentFragment();
+        ROTULOS.forEach(function (r, i) {
+          if (!v[i]) return;
+          var li = document.createElement('li'), b = document.createElement('b');
+          b.textContent = r + ':';
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(' ' + v[i]));
+          frag.appendChild(li);
+        });
+        ul.textContent = '';
+        ul.appendChild(frag);
+        ul.setAttribute('data-rc-ibge', cod);
+      });
+    }).catch(function () { /* sem rede: fica o que está no post */ });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', atualizar);
+  else atualizar();
+})();
+//]]>
+</script>
+</b:if>
+<!-- ======== FIM DO BLOCO RADIOCOL-IBGE ======== -->

@@ -232,6 +232,14 @@ Formulário do site ──► Apps Script ──► Planilha Google (privada) �
 Se você acrescentar campos ao formulário, inclua o `name` deles em `CAMPOS` ou `ROTULOS` no início do
 `Code.gs`.
 
+## Dados do município (IBGE)
+
+Toda segunda-feira, `scripts/coletar_ibge.py` lê no SIDRA (IBGE) os 7 indicadores dos 5.571 municípios e grava em
+`docs/ibge/` só o que mudou. O bloco `blogger/radiocol-ibge.html`, colado no tema antes de `</body>`, troca a lista
+da seção "Dados do município" de cada post pelos valores atuais: **não é preciso editar os posts**.
+O município é reconhecido pelo código IBGE no título da seção ou, sem ele, pelo nome e UF, como "Cristalina (GO)".
+Se a coleta falhar, os últimos dados continuam no ar e chega um e-mail. O gerador de posts lê `data/ibge_municipios.json`.
+
 ## LGPD — sem telefone/WhatsApp (21/12/2026)
 
 O Radiocol **não publica nem guarda** telefone/WhatsApp das emissoras: os posts foram limpos, o cartão do tema não mostra mais

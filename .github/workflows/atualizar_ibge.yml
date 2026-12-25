@@ -1,41 +1,72 @@
 name: Atualizar dados IBGE (Radiocol)
 
 on:
-  # Só manual: o IBGE recusa (HTTP 403) os servidores do GitHub, então o agendamento mensal foi tirado.
-  workflow_dispatch:
+  schedule:
+    - cron: "43 11 * * 1"     # toda segunda-feira às 08:43 (horário de Brasília)
+  workflow_dispatch:           # botão "Run workflow" para rodar na hora
 
 permissions:
   contents: write
 
+concurrency:
+  group: radiocol-ibge
+  cancel-in-progress: false
+
 jobs:
   coletar-ibge:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Checkout repositório
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           persist-credentials: false   # o token não fica gravado no disco durante a execução
 
-      - name: Configurar Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: "3.12"
 
-      - name: Coletar dados oficiais do IBGE (5.571 localidades)
+      - name: Coletar dados do IBGE (SIDRA)
         run: python scripts/coletar_ibge.py
 
-      - name: Commit se houver alteração
+      - name: Salvar se algum dado mudou
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
+          git config user.name  "radiocol-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ibge_municipios.json data/ibge_municipios.csv
-          if git diff --staged --quiet; then
-            echo "Sem alterações nos dados do IBGE."
-          else
-            git commit -m "chore(ibge): atualiza base municipal (JSON/CSV)"
-            # o robô do monitor também grava no main; pega o que ele subiu antes de enviar
-            git pull --rebase || true
-            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          git add docs/ibge data/ibge_municipios.json data/ibge_municipios.csv
+          if git diff --cached --quiet; then
+            echo "Sem mudanças nos dados do IBGE."
+            exit 0
           fi
+          git commit -m "Dados do IBGE atualizados ($(date -u +%F))"
+          # o robô dos streams também grava no main: se ele subiu algo no meio, tenta de novo
+          for i in 1 2 3; do
+            git pull --rebase && git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Avisar por e-mail se falhou
+        if: failure()
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'P'
+          import os, smtplib
+          from email.message import EmailMessage
+          e = os.environ
+          if not (e["SMTP_USER"] and e["SMTP_PASS"] and e["MAIL_TO"]):
+              raise SystemExit("E-mail não configurado.")
+          m = EmailMessage()
+          m["Subject"] = "Radiocol: a atualização dos dados do IBGE falhou"
+          m["From"], m["To"] = e["SMTP_USER"], e["MAIL_TO"]
+          m.set_content("Os posts continuam mostrando os últimos dados que deram certo.\n"
+                        "O robô tenta de novo na próxima segunda-feira.\n\nDetalhes: " + e["LINK"])
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+              s.login(e["SMTP_USER"], e["SMTP_PASS"])
+              s.send_message(m)
+          P

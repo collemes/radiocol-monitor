@@ -1,254 +1,164 @@
 #!/usr/bin/env python3
 """
-Coleta indicadores municipais oficiais do IBGE (5.571 municípios / localidades)
-e gera data/ibge_municipios.json + data/ibge_municipios.csv para uso no Radiocol.
+Dados dos municípios (IBGE) para o Radiocol. Roda toda semana no GitHub (.github/workflows/atualizar_ibge.yml).
 
-Rode no seu computador (python scripts/coletar_ibge.py): o IBGE recusa (HTTP 403) os
-servidores do GitHub. Se faltar dado demais, nada é gravado e a base anterior continua valendo.
+Fonte: SIDRA (apisidra.ibge.gov.br), a base oficial de tabelas do IBGE. A outra API
+(servicodados.ibge.gov.br) recusa os servidores do GitHub (HTTP 403), por isso não é usada.
+
+Gera:
+  docs/ibge/<4 primeiros dígitos do código>.json   lido pelo tema: {"5206206": [7 textos prontos]}
+  docs/ibge/uf-<uf>.json                           nome do município -> código (posts sem o código)
+  data/ibge_municipios.json e .csv                 base completa, lida pelo gerador de posts
+
+Só grava se algum dado mudou. Se vier dado de menos, não grava nada: vale o que já estava publicado.
 """
-
 import csv
 import json
-import os
+import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-
-LOCALIDADES_URL = "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
-
-# Agregados SIDRA / API v3
-AGREGADO_CENSO_2022 = "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/2022/variaveis/93?localidades=N6[all]"
-AGREGADO_POP_EST = "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/-1/variaveis/9324?localidades=N6[all]"
-AGREGADO_PIB = "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/-1/variaveis/37?localidades=N6[all]"
-
-# Indicadores IBGE Cidades / Pesquisas v1
-INDICADORES = {
-    "pib_per_capita": 47001,
-    "salario_medio": 29765,
-    "ocupados": 29763,
-    "escolarizacao": 60045,
-}
-LOTE = 100               # municípios por consulta na API de Pesquisas
-COBERTURA_MINIMA = 0.8   # abaixo disso em qualquer indicador, a base não é gravada
+RAIZ = Path(__file__).resolve().parent.parent
+SIDRA = "https://apisidra.ibge.gov.br/values"
+COBERTURA_MINIMA = 0.95
+# Ordem dos textos em docs/ibge/*.json: a mesma do blogger/radiocol-ibge.html
+CAMPOS = ["pop_estimada", "censo_2022", "pib", "pib_per_capita", "salario_medio", "ocupados", "escolarizacao"]
 
 
-def norm_txt(s: str) -> str:
-    nfkd = unicodedata.normalize("NFD", s or "")
-    sem_acento = "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
-    return " ".join(sem_acento.lower().strip().split())
-
-
-def fetch_json(url: str, timeout: int = 60, retries: int = 3):
-    last_err = None
-    for attempt in range(1, retries + 1):
+def baixar(caminho: str, tentativas: int = 4) -> list:
+    url = SIDRA + caminho
+    erro = None
+    for n in range(1, tentativas + 1):
         try:
-            req = urllib.request.Request(
-                url,
-                headers={"User-Agent": "Radiocol-IBGE-Sync/1.0 (+https://radiocol.com.br)"},
-            )
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except Exception as err:
-            last_err = err
-            time.sleep(1.5 * attempt)
-    print(f"[WARN] Falha ao baixar {url}: {last_err}", file=sys.stderr)
-    return None
+            req = urllib.request.Request(url, headers={"User-Agent": "Radiocol-IBGE-Sync/2.0 (+https://www.radiocol.com.br)"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            erro = e
+            if n < tentativas:
+                time.sleep(10 * n)
+    raise RuntimeError(f"SIDRA não respondeu: {url} ({erro})")
 
 
-def parse_agregado_map(payload) -> dict:
-    out = {}
-    if not isinstance(payload, list) or not payload:
-        return out
-    resultados = payload[0].get("resultados") or []
-    for res in resultados:
-        series = res.get("series") or []
-        for item in series:
-            loc = item.get("localidade") or {}
-            cod = str(loc.get("id") or "").strip()
-            serie = item.get("serie") or {}
-            if not cod or not serie:
-                continue
-            for ano in sorted(serie.keys(), reverse=True):
-                val = serie.get(ano)
-                if val not in (None, "", "...", "-", "X"):
-                    out[cod] = {"valor": str(val).strip(), "ano": str(ano)}
-                    break
-    return out
+def tabela(t: int, v: int, extra: str = "", periodo: str = "last") -> tuple:
+    """Uma variável para todos os municípios: ({código: número}, {código: "Nome (UF)"}, ano)."""
+    linhas = baixar(f"/t/{t}/n6/all/v/{v}/p/{periodo}{extra}")
+    cab = linhas[0]
+    col = {rotulo: chave for chave, rotulo in cab.items()}
+    c_cod, c_nome, c_ano = col["Município (Código)"], col["Município"], col["Ano (Código)"]
+    valores, nomes, anos = {}, {}, set()
+    for x in linhas[1:]:
+        nomes[x[c_cod]] = x[c_nome]
+        anos.add(x[c_ano])
+        try:
+            valores[x[c_cod]] = float(x["V"])
+        except ValueError:
+            pass                      # "...", "-", "X": o IBGE não informa este município
+    if len(anos) != 1:
+        raise RuntimeError(f"Tabela {t}: esperava um ano só, veio {sorted(anos)}")
+    print(f"  tabela {t}, variável {v}: {len(valores)} municípios, {next(iter(anos))}")
+    return valores, nomes, next(iter(anos))
 
 
-def cod6(cod) -> str:
-    """A API de Pesquisas devolve o código sem o dígito verificador (520620, e não 5206206)."""
-    return str(cod or "").strip()[:6]
+def num(v: float, casas: int = 0) -> str:
+    return f"{v:,.{casas}f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-def fetch_indicadores_lote(codigos: list) -> dict:
-    """Todos os INDICADORES de um lote de municípios: {id do indicador: {código de 6 dígitos: valor}}.
-
-    Esta API não aceita N6[all]; aceita vários indicadores e vários códigos separados por "|".
-    """
-    ids = "%7C".join(str(i) for i in INDICADORES.values())
-    url = f"https://servicodados.ibge.gov.br/api/v1/pesquisas/indicadores/{ids}/resultados/{'%7C'.join(codigos)}"
-    payload = fetch_json(url, timeout=90, retries=3)
-    out = {}
-    if not isinstance(payload, list):
-        return out
-    for indicador in payload:
-        valores = out.setdefault(indicador.get("id"), {})
-        for entry in indicador.get("res") or []:
-            cod = cod6(entry.get("localidade"))
-            res_map = entry.get("res") or {}
-            for ano in sorted(res_map.keys(), reverse=True):
-                val = res_map.get(ano)
-                if cod and val not in (None, "", "...", "-", "X"):
-                    valores[cod] = {"valor": str(val).replace(",", ".").strip(), "ano": str(ano)}
-                    break
-    return out
+def pib_texto(mil_reais: float) -> str:
+    reais = mil_reais * 1000
+    return f"R$ {num(reais / 1e9, 2)} bi" if reais >= 1e9 else f"R$ {num(reais / 1e6, 2)} mi"
 
 
-def conferir_cobertura(mapas: dict, total: int) -> None:
-    faltando = []
-    for nome, mapa in mapas.items():
-        print(f"   {nome}: {len(mapa)}/{total} municípios")
-        if len(mapa) < total * COBERTURA_MINIMA:
-            faltando.append(nome)
-    if faltando:
-        raise RuntimeError(f"Dados incompletos do IBGE ({', '.join(faltando)}). Nada foi gravado; tente de novo mais tarde.")
+def sem_acento(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower().strip()
 
 
-def fmt_pt_num(val_str: str, decimals: int = 2) -> str:
-    try:
-        num = float(str(val_str).replace(",", "."))
-        if num.is_integer():
-            return f"{int(num):,}".replace(",", ".")
-        formatted = f"{num:,.{decimals}f}".replace(",", "X").replace(".", ",").replace("X", ".")
-        return formatted.rstrip("0").rstrip(",") if decimals > 2 else formatted
-    except Exception:
-        return str(val_str)
+def coletar() -> dict:
+    pop, n1, a_pop = tabela(6579, 9324)
+    censo, n2, a_censo = tabela(4714, 93, periodo="2022")
+    pib, _, a_pib = tabela(5938, 37)
+    sal, _, a_sal = tabela(9509, 1606)
+    ocu, _, a_ocu = tabela(9509, 707)
+    esc, _, a_esc = tabela(10056, 3795, "/c2/6794/c58/31615/c86/95251")
+    # PIB per capita = PIB / população do mesmo ano. Em 2022 e 2023 não houve estimativa: o IBGE usa o Censo.
+    if a_pib in ("2022", "2023"):
+        base_pc = censo
+    elif a_pib == a_pop:
+        base_pc = pop
+    else:
+        base_pc, _, _ = tabela(6579, 9324, periodo=a_pib)
 
+    nomes = {**n2, **n1}
+    if len(nomes) < 5500:
+        raise RuntimeError(f"Lista de municípios incompleta: {len(nomes)}")
+    for rotulo, mapa in (("população", pop), ("Censo", censo), ("PIB", pib), ("população do PIB", base_pc),
+                         ("salário", sal), ("ocupados", ocu), ("escolarização", esc)):
+        if len(mapa) < len(nomes) * COBERTURA_MINIMA:
+            raise RuntimeError(f"Dados incompletos ({rotulo}): {len(mapa)} de {len(nomes)}. Nada foi gravado.")
 
-def fmt_brl(val_str: str) -> str:
-    try:
-        num = float(str(val_str).replace(",", "."))
-        s = f"{num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-        return f"R$ {s}"
-    except Exception:
-        return str(val_str)
-
-
-def fmt_pib_mil(val_str: str, ano: str) -> str:
-    try:
-        reais = float(str(val_str).replace(",", ".")) * 1000.0
-        if reais >= 1e9:
-            v = f"{reais / 1e9:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-            return f"R$ {v} bi ({ano})"
-        if reais >= 1e6:
-            v = f"{reais / 1e6:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-            return f"R$ {v} mi ({ano})"
-        return f"{fmt_brl(str(reais))} ({ano})"
-    except Exception:
-        return f"{val_str} ({ano})"
-
-
-def main():
-    print("1. Baixando lista de municípios/localidades do IBGE...")
-    municipios_raw = fetch_json(LOCALIDADES_URL, timeout=60, retries=3)
-    if not municipios_raw:
-        raise RuntimeError("Não foi possível obter a lista de municípios do IBGE.")
-
-    print("2. Baixando agregados SIDRA (Censo 2022, Pop. estimada, PIB)...")
-    censo_raw = fetch_json(AGREGADO_CENSO_2022, timeout=120, retries=3)
-    pop_raw = fetch_json(AGREGADO_POP_EST, timeout=120, retries=3)
-    pib_raw = fetch_json(AGREGADO_PIB, timeout=120, retries=3)
-
-    censo_map = parse_agregado_map(censo_raw)
-    pop_map = parse_agregado_map(pop_raw)
-    pib_map = parse_agregado_map(pib_raw)
-
-    print("3. Baixando indicadores da API de Pesquisas do IBGE...")
-    ind_maps = {k: {} for k in INDICADORES}
-    codigos = [str(m.get("id") or "").strip() for m in municipios_raw if m.get("id")]
-    lotes = [codigos[i:i + LOTE] for i in range(0, len(codigos), LOTE)]
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for resultado in pool.map(fetch_indicadores_lote, lotes):
-            for chave, ind_id in INDICADORES.items():
-                ind_maps[chave].update(resultado.get(ind_id) or {})
-
-    print("4. Conferindo a cobertura...")
-    conferir_cobertura({"censo_2022": censo_map, "pop_estimada": pop_map, "pib": pib_map, **ind_maps}, len(codigos))
-
-    por_codigo = {}
-    indice_cidade_uf = {}
-    csv_rows = []
-
-    for m in municipios_raw:
-        cod = str(m.get("id") or "").strip()
-        nome = (m.get("nome") or "").strip()
-        uf = ""
-        regiao_inter = (m.get("regiao-imediata") or {}).get("regiao-intermediaria") or {}
-        uf_obj = regiao_inter.get("UF") or {}
-        uf = (uf_obj.get("sigla") or "").strip().upper()
-        if not uf:
-            micro = (m.get("microrregiao") or {}).get("mesorregiao") or {}
-            uf = ((micro.get("UF") or {}).get("sigla") or "").strip().upper()
-
-        censo = censo_map.get(cod)
-        pop = pop_map.get(cod)
-        pib = pib_map.get(cod)
-        pib_pc = ind_maps["pib_per_capita"].get(cod6(cod))
-        sal = ind_maps["salario_medio"].get(cod6(cod))
-        ocup = ind_maps["ocupados"].get(cod6(cod))
-        esc = ind_maps["escolarizacao"].get(cod6(cod))
-
-        registro = {
+    municipios = {}
+    for cod in sorted(nomes):
+        m = re.match(r"^(.*?)\s*(?:\(([A-Z]{2})\)|-\s*([A-Z]{2}))$", nomes[cod].strip())
+        if not m:
+            raise RuntimeError(f"Nome de município inesperado: {nomes[cod]!r}")
+        pc = pib[cod] * 1000 / base_pc[cod] if cod in pib and base_pc.get(cod) else None
+        municipios[cod] = {
             "codigo_ibge": cod,
-            "nome": nome,
-            "uf": uf,
-            "censo_2022": f"{fmt_pt_num(censo['valor'], 0)} (2022)" if censo else "",
-            "pop_estimada": f"{fmt_pt_num(pop['valor'], 0)} ({pop['ano']})" if pop else "",
-            "pib": fmt_pib_mil(pib["valor"], pib["ano"]) if pib else "",
-            "pib_per_capita": f"{fmt_brl(pib_pc['valor'])} ({pib_pc['ano']})" if pib_pc else "",
-            "salario_medio": f"{fmt_pt_num(sal['valor'], 1)} salários mínimos ({sal['ano']})" if sal else "",
-            "ocupados": f"{fmt_pt_num(ocup['valor'], 0)} ({ocup['ano']})" if ocup else "",
-            "escolarizacao": f"{fmt_pt_num(esc['valor'], 2)}% ({esc['ano']})" if esc else "",
+            "nome": m.group(1),
+            "uf": m.group(2) or m.group(3),
+            "pop_estimada": f"{num(pop[cod])} ({a_pop})" if cod in pop else "",
+            "censo_2022": f"{num(censo[cod])} ({a_censo})" if cod in censo else "",
+            "pib": f"{pib_texto(pib[cod])} ({a_pib})" if cod in pib else "",
+            "pib_per_capita": f"R$ {num(pc)} ({a_pib})" if pc else "",
+            "salario_medio": f"{num(sal[cod], 1)} salários mínimos ({a_sal})" if cod in sal else "",
+            "ocupados": f"{num(ocu[cod])} ({a_ocu})" if cod in ocu else "",
+            "escolarizacao": f"{num(esc[cod], 2)}% ({a_esc})" if cod in esc else "",
         }
-        por_codigo[cod] = registro
+    return municipios
 
-        if nome and uf:
-            chave_loc = f"{norm_txt(nome)}|{uf}"
-            indice_cidade_uf[chave_loc] = cod
 
-        csv_rows.append(registro)
+def gravar(municipios: dict) -> int:
+    """Grava só os arquivos que mudaram; devolve quantos."""
+    mudou = 0
 
-    json_out = {
-        "gerado_em": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "total_localidades": len(por_codigo),
-        "indice_cidade_uf": indice_cidade_uf,
-        "municipios": por_codigo,
-    }
+    def escreve(caminho: Path, texto: str):
+        nonlocal mudou
+        if caminho.exists() and caminho.read_text(encoding="utf-8") == texto:
+            return
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+        caminho.write_text(texto, encoding="utf-8", newline="\n")
+        mudou += 1
 
-    json_path = DATA_DIR / "ibge_municipios.json"
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(json_out, f, ensure_ascii=False, separators=(",", ":"))
+    def js(o):
+        return json.dumps(o, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
-    csv_path = DATA_DIR / "ibge_municipios.csv"
-    fieldnames = [
-        "codigo_ibge", "nome", "uf", "pop_estimada", "censo_2022",
-        "pib", "pib_per_capita", "salario_medio", "ocupados", "escolarizacao",
-    ]
-    with open(csv_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=";")
-        writer.writeheader()
-        writer.writerows(csv_rows)
+    fatias, ufs, indice = {}, {}, {}
+    for cod, m in municipios.items():
+        fatias.setdefault(cod[:4], {})[cod] = [m[c] for c in CAMPOS]
+        ufs.setdefault(m["uf"].lower(), {})[re.sub(r"[^a-z0-9]", "", sem_acento(m["nome"]))] = cod
+        indice[f"{sem_acento(m['nome'])}|{m['uf']}"] = cod
+    for k, v in fatias.items():
+        escreve(RAIZ / "docs" / "ibge" / f"{k}.json", js(v))
+    for k, v in ufs.items():
+        escreve(RAIZ / "docs" / "ibge" / f"uf-{k}.json", js(v))
+    escreve(RAIZ / "data" / "ibge_municipios.json", js({"indice_cidade_uf": indice, "municipios": municipios}))
 
-    print(f"Concluído: {len(por_codigo)} localidades salvas em {json_path} e {csv_path}.")
+    csv_arq = RAIZ / "data" / "ibge_municipios.csv"
+    if mudou or not csv_arq.exists():
+        with open(csv_arq, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, ["codigo_ibge", "nome", "uf"] + CAMPOS, delimiter=";", lineterminator="\n")
+            w.writeheader()
+            w.writerows(municipios.values())
+    return mudou
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        dados = coletar()
+    except RuntimeError as e:
+        sys.exit(f"ERRO: {e}")
+    print(f"{len(dados)} municípios; arquivos alterados: {gravar(dados)}")
