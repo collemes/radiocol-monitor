@@ -6,20 +6,25 @@ Fonte: SIDRA (apisidra.ibge.gov.br), a base oficial de tabelas do IBGE. A outra 
 (servicodados.ibge.gov.br) recusa os servidores do GitHub (HTTP 403), por isso não é usada.
 
 Gera:
-  docs/ibge/<4 primeiros dígitos do código>.json   lido pelo tema: {"5206206": [7 textos prontos]}
+  docs/ibge/<4 primeiros dígitos do código>.json   lido pelo tema: {"5206206": [7 textos, altitude, distâncias, nome, UF]}
   docs/ibge/uf-<uf>.json                           nome do município -> código (posts sem o código)
   data/ibge_municipios.json e .csv                 base completa, lida pelo gerador de posts
+  data/ibge_geo.json                               coordenadas e altitude das sedes (só baixa se não existir)
 
 Só grava se algum dado mudou. Se vier dado de menos, não grava nada: vale o que já estava publicado.
 """
 import csv
+import io
 import json
+import math
 import re
+import struct
 import sys
 import time
 import unicodedata
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -29,19 +34,36 @@ COBERTURA_MINIMA = 0.95
 CAMPOS = ["pop_estimada", "censo_2022", "pib", "pib_per_capita", "salario_medio", "ocupados", "escolarizacao"]
 
 
-def baixar(caminho: str, tentativas: int = 4) -> list:
-    url = SIDRA + caminho
+GEO = "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/"
+GEO_2022 = GEO + "Localidades_do_Brasil/2022/Localidades_Brasil_shp.zip"            # coordenadas das sedes
+GEO_2010 = GEO + "cadastro_de_localidades_selecionadas_2010/Shapefile_SHP/BR_Localidades_2010_v1.dbf"   # altitude
+BRASILIA = "5300108"
+CAPITAIS = {"RO": "1100205", "AC": "1200401", "AM": "1302603", "RR": "1400100", "PA": "1501402", "AP": "1600303",
+            "TO": "1721000", "MA": "2111300", "PI": "2211001", "CE": "2304400", "RN": "2408102", "PB": "2507507",
+            "PE": "2611606", "AL": "2704302", "SE": "2800308", "BA": "2927408", "MG": "3106200", "ES": "3205309",
+            "RJ": "3304557", "SP": "3550308", "PR": "4106902", "SC": "4205407", "RS": "4314902", "MS": "5002704",
+            "MT": "5103403", "GO": "5208707", "DF": BRASILIA}
+CIDADE_GRANDE = 100_000   # habitantes: outras cidades de referência, além da capital e de Brasília
+OUTRAS = 3                # quantas dessas cidades mostrar
+AFASTAMENTO = 60          # km entre as cidades mostradas (evita listar várias da mesma região metropolitana)
+
+
+def baixar(caminho: str) -> list:
+    return json.loads(baixar_url(SIDRA + caminho).decode("utf-8"))
+
+
+def baixar_url(url: str, tentativas: int = 4) -> bytes:
     erro = None
     for n in range(1, tentativas + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Radiocol-IBGE-Sync/2.0 (+https://www.radiocol.com.br)"})
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return json.loads(r.read().decode("utf-8"))
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.read()
         except (urllib.error.URLError, OSError, ValueError) as e:
             erro = e
             if n < tentativas:
                 time.sleep(10 * n)
-    raise RuntimeError(f"SIDRA não respondeu: {url} ({erro})")
+    raise RuntimeError(f"O IBGE não respondeu: {url} ({erro})")
 
 
 def tabela(t: int, v: int, extra: str = "", periodo: str = "last") -> tuple:
@@ -77,6 +99,69 @@ def sem_acento(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower().strip()
 
 
+def ler_dbf(b: bytes, codificacao: str):
+    """Linhas de uma tabela .dbf como dicionários."""
+    n, inicio, tam = struct.unpack("<IHH", b[4:12])
+    campos, p = [], 32
+    while b[p] != 13:
+        campos.append((b[p:p + 11].split(b"\0")[0].decode("latin1"), b[p + 16]))
+        p += 32
+    for i in range(n):
+        linha, q, o = b[inicio + i * tam:inicio + (i + 1) * tam], 1, {}
+        for nome, larg in campos:
+            o[nome] = linha[q:q + larg].decode(codificacao, "replace").strip()
+            q += larg
+        yield o
+
+
+def localizacao() -> dict:
+    """{código: [latitude, longitude, altitude em metros ou None]} da sede de cada município."""
+    arq = RAIZ / "data" / "ibge_geo.json"
+    if arq.exists():
+        return json.loads(arq.read_text(encoding="utf-8"))
+    alt = {}
+    for x in ler_dbf(baixar_url(GEO_2010), "latin1"):
+        if x["NM_CATEGOR"] == "CIDADE" and x["ALT"]:
+            alt.setdefault(x["CD_GEOCODM"], round(float(x["ALT"])))
+    z = zipfile.ZipFile(io.BytesIO(baixar_url(GEO_2022)))
+    dbf = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+    geo = {}
+    for x in ler_dbf(z.read(dbf), "utf-8"):
+        if x["CT_LOCALID"] in ("Cidade", "Distrito Estadual de Fernando de Noronha") and (
+                x["SCT_LOCALI"] in ("Sede Municipal", "Capital Estadual", "Capital Federal") or x["CT_LOCALID"] != "Cidade"):
+            geo[x["CD_MUN"]] = [float(x["LAT_LOCALI"]), float(x["LONG_LOCAL"]), alt.get(x["CD_MUN"])]
+    print(f"  localização: {len(geo)} sedes, {sum(1 for g in geo.values() if g[2] is not None)} com altitude")
+    if len(geo) < 5500 or any(c not in geo for c in CAPITAIS.values()):
+        raise RuntimeError(f"Localização incompleta: {len(geo)} sedes. Nada foi gravado.")
+    arq.write_text(json.dumps(geo, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    return geo
+
+
+def km(a: list, b: list) -> float:
+    """Distância em linha reta (haversine)."""
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0088 * math.asin(math.sqrt(h))
+
+
+def distancias(cod: str, uf: str, geo: dict, grandes: list) -> list:
+    """[código, km, tipo]: capital da UF ("c"), Brasília ("b") e as grandes cidades mais próximas ("")."""
+    if cod not in geo:
+        return []
+    aqui, lista = geo[cod], []
+    for alvo, tipo in ((CAPITAIS[uf], "c"), (BRASILIA, "b")):
+        if alvo != cod and all(alvo != x[0] for x in lista):
+            lista.append([alvo, km(aqui, geo[alvo]), tipo])
+    outras = 0
+    for d, g in sorted((km(aqui, geo[g]), g) for g in grandes if g != cod):
+        if outras == OUTRAS:
+            break
+        if all(km(geo[g], geo[x[0]]) >= AFASTAMENTO for x in lista):
+            lista.append([g, d, ""])
+            outras += 1
+    return [[c, max(1, round(d)), t] for c, d, t in lista]
+
+
 def coletar() -> dict:
     pop, n1, a_pop = tabela(6579, 9324)
     censo, n2, a_censo = tabela(4714, 93, periodo="2022")
@@ -100,6 +185,8 @@ def coletar() -> dict:
         if len(mapa) < len(nomes) * COBERTURA_MINIMA:
             raise RuntimeError(f"Dados incompletos ({rotulo}): {len(mapa)} de {len(nomes)}. Nada foi gravado.")
 
+    geo = localizacao()
+    grandes = [c for c, v in pop.items() if v >= CIDADE_GRANDE and c in geo]
     municipios = {}
     for cod in sorted(nomes):
         m = re.match(r"^(.*?)\s*(?:\(([A-Z]{2})\)|-\s*([A-Z]{2}))$", nomes[cod].strip())
@@ -118,6 +205,11 @@ def coletar() -> dict:
             "ocupados": f"{num(ocu[cod])} ({a_ocu})" if cod in ocu else "",
             "escolarizacao": f"{num(esc[cod], 2)}% ({a_esc})" if cod in esc else "",
         }
+    for cod, m in municipios.items():
+        alt = geo.get(cod, [0, 0, None])[2]
+        m["altitude"] = f"{num(alt)} m" if alt else ""
+        m["distancias"] = [[municipios[c]["nome"], municipios[c]["uf"], d, t]
+                           for c, d, t in distancias(cod, m["uf"], geo, grandes)]
     return municipios
 
 
@@ -138,7 +230,7 @@ def gravar(municipios: dict) -> int:
 
     fatias, ufs, indice = {}, {}, {}
     for cod, m in municipios.items():
-        fatias.setdefault(cod[:4], {})[cod] = [m[c] for c in CAMPOS]
+        fatias.setdefault(cod[:4], {})[cod] = [m[c] for c in CAMPOS] + [m["altitude"], m["distancias"], m["nome"], m["uf"]]
         ufs.setdefault(m["uf"].lower(), {})[re.sub(r"[^a-z0-9]", "", sem_acento(m["nome"]))] = cod
         indice[f"{sem_acento(m['nome'])}|{m['uf']}"] = cod
     for k, v in fatias.items():
@@ -150,7 +242,8 @@ def gravar(municipios: dict) -> int:
     csv_arq = RAIZ / "data" / "ibge_municipios.csv"
     if mudou or not csv_arq.exists():
         with open(csv_arq, "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, ["codigo_ibge", "nome", "uf"] + CAMPOS, delimiter=";", lineterminator="\n")
+            w = csv.DictWriter(f, ["codigo_ibge", "nome", "uf"] + CAMPOS + ["altitude"], delimiter=";",
+                               lineterminator="\n", extrasaction="ignore")
             w.writeheader()
             w.writerows(municipios.values())
     return mudou

@@ -12,4 +12,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           persist-credentials: false
-      - run: python3 -u probe.py
+      - run: |
+          python3 -u scripts/coletar_ibge.py; python3 -u scripts/coletar_ibge.py | tail -1
+          python3 - <<'P'
+          import json
+          d=json.load(open('data/ibge_municipios.json'));m=d['municipios']
+          for k in ('cristalina|GO','goiania|GO','sao paulo|SP','brasilia|DF','boa esperanca do norte|MT','morada nova|CE','fernando de noronha|PE','sao caetano do sul|SP','sao gabriel da cachoeira|AM','campos do jordao|SP'):
+              x=m[d['indice_cidade_uf'][k]];print('@',x['nome'],x['altitude'],x['distancias'])
+          print('@sem altitude',[x['nome']+'/'+x['uf'] for x in m.values() if not x['altitude']]);print('@sem dist',[x['nome'] for x in m.values() if not x['distancias']])
+          P
