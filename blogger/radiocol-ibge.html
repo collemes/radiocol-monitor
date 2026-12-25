@@ -1,5 +1,7 @@
 <!-- ===================================================================
-     RADIOCOL-IBGE — card "Dados do município" nos posts, sempre atualizado
+     RADIOCOL-IBGE — card "Dados do município" em todos os posts de rádio, sempre atualizado
+     Post com a seção "Dados do município": ela vira o card, no mesmo lugar.
+     Post sem a seção (os antigos): o card entra sozinho no fim do texto, com a cidade que o robô já conhece.
      Cole este bloco no Tema > Editar HTML, logo ANTES de </body>.
      PARA ATUALIZAR: apague do início deste comentário até a linha
      "FIM DO BLOCO RADIOCOL-IBGE" (inclusive) e cole o bloco novo no lugar.
@@ -185,10 +187,12 @@ body.dark .rcm-card{--c:#131c30;--tx:#e8eefb;--mut:#9fb0cc;--bd:#243250;--blue:#
     return card;
   }
 
-  function iniciar() {
-    var corpo = document.querySelector('.post-body');
-    var h = corpo && acharTitulo(corpo), ul = h && acharLista(corpo, h);
-    if (!ul) return;                                        // post sem a seção: não baixa nada
+  function codigoDe(nome, uf) {
+    return nome && /^[a-z]{2}$/i.test(uf) ? baixar('uf-' + uf.toLowerCase()).then(function (d) { return d[chave(nome)] || ''; }) : Promise.resolve('');
+  }
+
+  // ---------- 1) Post com a seção escrita: ela vira o card ----------
+  function comSecao(corpo, h, ul) {
     var t = lerTitulo(h);
     h.setAttribute('data-rc-acc', 'skip');
     // junta título, frase da fonte e lista numa seção; ela some quando o card fica pronto
@@ -211,13 +215,58 @@ body.dark .rcm-card{--c:#131c30;--tx:#e8eefb;--mut:#9fb0cc;--bd:#243250;--blue:#
       sec.insertBefore(card, orig);
       return true;
     }
-    (t.cod ? Promise.resolve(t.cod) : t.uf ? baixar('uf-' + t.uf.toLowerCase()).then(function (d) { return d[chave(t.nome)] || ''; }) : Promise.resolve(''))
+    (t.cod ? Promise.resolve(t.cod) : codigoDe(t.nome, t.uf))
       .then(function (cod) {
         if (!cod) return false;
         return baixar(cod.slice(0, 4)).then(function (d) { return mostrar(d[cod], cod); });
       })
       .catch(function () { return false; })
       .then(function (ok) { if (!ok) mostrar(lerLista(ul, t), t.cod); });   // sem rede: usa os dados do post
+  }
+
+  // ---------- 2) Post sem a seção: card no fim do texto ----------
+  // Cidade da rádio: base do robô (a mesma do "Ouça também"); post novo, ainda fora da base: linha "Cidade: X/UF"
+  function cidadeDoPost(corpo) {
+    var meta = document.querySelector('meta[itemprop="postId"]'),
+        pid = String(window.RC_POST_ID || (meta && meta.content) || '').replace(/\D/g, ''), h = 0;
+    for (var i = 0; i < pid.length; i++) h = (Math.imul(h, 31) + pid.charCodeAt(i)) >>> 0;
+    var linha = function () {
+      var ls = corpo.querySelectorAll('div,p');
+      for (var i = 0; i < ls.length; i++) {
+        var m = (ls[i].textContent || '').replace(/\s+/g, ' ').trim().match(/^Cidade\s*:\s*([^:\/(]{2,40}?)\s*(?:\/|-|\()\s*([A-Z]{2})\)?$/);
+        if (m) return [m[2], m[1]];
+      }
+      return null;
+    };
+    if (!pid) return Promise.resolve(linha());
+    return fetch(BASE.replace('ibge/', 'r/') + ('0' + (h % 32)).slice(-2) + '.json', { cache: 'default' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { return d[pid] && d[pid].l ? d[pid].l.split('|') : linha(); }, linha);
+  }
+  function semSecao(corpo) {
+    if (corpo.querySelector('#rcForm')) return;
+    cidadeDoPost(corpo).then(function (l) {
+      if (!l) return;                                       // não é post de rádio brasileira
+      return codigoDe(l[1], l[0]).then(function (cod) {
+        if (!cod) return;
+        return baixar(cod.slice(0, 4)).then(function (d) {
+          if (!d[cod] || corpo.querySelector('.rcm')) return;
+          var sec = el('section', 'rcm'), texto = document.getElementById('adsense-target');
+          sec.appendChild(montar(d[cod], cod));
+          (texto && corpo.contains(texto) ? texto : corpo).appendChild(sec);
+        });
+      });
+    }).catch(function () { /* sem rede: o post fica como está */ });
+  }
+
+  function iniciar() {
+    var corpo = document.querySelector('.post-body');
+    if (!corpo) return;
+    var h = acharTitulo(corpo), ul = h && acharLista(corpo, h);
+    if (ul) return comSecao(corpo, h, ul);
+    // o player tem prioridade: este card só começa depois que a página terminou de carregar
+    var vai = function () { setTimeout(function () { semSecao(corpo); }, 600); };
+    if (document.readyState === 'complete') vai(); else window.addEventListener('load', vai);
   }
   iniciar();                                                // o bloco fica depois do post: já dá para montar
 })();

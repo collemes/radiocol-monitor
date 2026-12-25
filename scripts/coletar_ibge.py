@@ -43,6 +43,14 @@ CAPITAIS = {"RO": "1100205", "AC": "1200401", "AM": "1302603", "RR": "1400100", 
             "PE": "2611606", "AL": "2704302", "SE": "2800308", "BA": "2927408", "MG": "3106200", "ES": "3205309",
             "RJ": "3304557", "SP": "3550308", "PR": "4106902", "SC": "4205407", "RS": "4314902", "MS": "5002704",
             "MT": "5103403", "GO": "5208707", "DF": BRASILIA}
+# Nomes que os posts usam e que diferem do nome oficial (UF do post, nome sem acento nem espaço): código
+APELIDOS = {("df", "ceilandia"): BRASILIA, ("df", "gama"): BRASILIA, ("df", "paranoa"): BRASILIA,
+            ("df", "taguatinga"): BRASILIA, ("df", "luziania"): "5212501", ("df", "aguaslindasdegoias"): "5200258",
+            ("df", "santoantoniododescoberto"): "5219753", ("go", "santahelena"): "5219308",
+            ("ms", "rioverde"): "5007406", ("mt", "pontes"): "5106752",
+            ("mt", "poxoreo"): "5107008", ("mt", "terranova"): "5108055", ("pr", "paraguacupaulista"): "3535507",
+            ("rs", "palmeiradamissoes"): "4313706", ("sp", "joaomonlevade"): "3136207",
+            ("am", "manacupuru"): "1302504"}
 CIDADE_GRANDE = 60_000    # habitantes: outras cidades de referência, além da capital e de Brasília
 OUTRAS = 3                # quantas dessas cidades mostrar
 AFASTAMENTO = 50          # km entre as cidades mostradas (evita listar várias da mesma região metropolitana)
@@ -233,6 +241,9 @@ def gravar(municipios: dict) -> int:
         fatias.setdefault(cod[:4], {})[cod] = [m[c] for c in CAMPOS] + [m["altitude"], m["distancias"], m["nome"], m["uf"]]
         ufs.setdefault(m["uf"].lower(), {})[re.sub(r"[^a-z0-9]", "", sem_acento(m["nome"]))] = cod
         indice[f"{sem_acento(m['nome'])}|{m['uf']}"] = cod
+    for (uf, nome), cod in APELIDOS.items():
+        if cod in municipios:
+            ufs[uf].setdefault(nome, cod)
     for k, v in fatias.items():
         escreve(RAIZ / "docs" / "ibge" / f"{k}.json", js(v))
     for k, v in ufs.items():
