@@ -64,6 +64,13 @@
         ul.textContent = '';
         ul.appendChild(frag);
         ul.setAttribute('data-rc-ibge', cod);
+        // fonte: os valores vêm do Sidra (posts antigos citavam o IBGE Cidades)
+        [].forEach.call(corpo.querySelectorAll('a[href*="cidades.ibge.gov.br"]'), function (a) {
+          if (!(h.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) ||
+              !(a.compareDocumentPosition(ul) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+          a.href = 'https://sidra.ibge.gov.br/';
+          a.textContent = 'Sidra';
+        });
       });
     }).catch(function () { /* sem rede: fica o que está no post */ });
   }
