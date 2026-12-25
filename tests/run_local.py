@@ -656,6 +656,16 @@ if "https://play.wisestream.io/maximafmpr" not in finder.variants("https://ice.f
 if any("wisestream" in x for x in finder.variants("https://ice.fabricahost.com.br/live")
        + finder.variants("https://ice.fabricahost.com.br/radio/abc") + finder.variants("https://outro.com.br/maximafmpr")):
     bad += 1; print("FALHOU: wisestream só com nome próprio no ice.fabricahost")
+# ----- regra nova (2026-12-25): Brasil Stream NNNN/stream <-> NNNN/mp3 (mesma conta = mesmo subdomínio)
+if "https://9437.brasilstream.com.br/mp3" not in finder.variants("https://9437.brasilstream.com.br/stream") \
+        or "https://9105.brasilstream.com.br/stream" not in finder.variants("https://9105.brasilstream.com.br/mp3") \
+        or "https://8214.brasilstream.com.br/mp3" not in finder.variants("https://8214.brasilstream.com.br/stream?rand=SEp0t"):
+    bad += 1; print("FALHOU brasilstream /stream <-> /mp3")
+if any(finder.urlsplit(x).hostname != "9437.brasilstream.com.br" for x in finder.variants("https://9437.brasilstream.com.br/stream")) \
+        or any(x.endswith("/mp3") for x in finder.variants("https://hls.brasilstream.com.br/live/utv/utv/index.m3u8")
+               + finder.variants("https://princesa2.brasilstream.com.br/hls/princesa2/index.m3u8")
+               + finder.variants("https://9437.brasilstream.com.br/outra")):
+    bad += 1; print("FALHOU: brasilstream /mp3 só no mesmo subdomínio numérico e nos pontos /stream e /mp3")
 # ----- regra nova (2026-12-07): Fábrica Host ice <-> ice-br/play com o MESMO nome de ponto
 if "https://ice-br.fabricahost.com.br/play/sucessocanapolis" not in finder.variants("https://ice.fabricahost.com.br/sucessocanapolis") \
         or "https://ice.fabricahost.com.br/radioviolafoz" not in finder.variants("https://ice-br.fabricahost.com.br/play/radioviolafoz"):

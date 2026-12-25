@@ -396,6 +396,12 @@ def variants(url: str, _interno=False):
         # ...e a frente nacional do MESMO provedor, ice-br.fabricahost.com.br/play/NOME, com o MESMO nome de ponto
         # (a Viola FM de Foz está nos dois endereços com o mesmo nome; 23 posts/diretórios já usam o ice-br)
         out.append(f"https://ice-br.fabricahost.com.br/play/{mw.group(1)}")
+    # Brasil Stream: cada conta tem o PRÓPRIO subdomínio numérico (NNNN.brasilstream.com.br) com dois pontos de
+    # montagem, /stream e /mp3 (a Rádio Clube de Foz está em 9105…/stream no tudoradio e em 9105…/mp3 no
+    # radios.com.br; a Jovem Pan Ijuí, 8454, idem). Quando um dá 404, o outro da MESMA conta é o mesmo stream.
+    if re.match(r"^\d{3,5}\.brasilstream\.com\.br$", host) and path.lower() in ("/stream", "/mp3") \
+            and p.port in (None, 443):
+        out.append(f"https://{host}" + ("/mp3" if path.lower() == "/stream" else "/stream"))
     mib = re.match(r"^/play/([A-Za-z0-9_-]{4,})/?$", path)
     if host == "ice-br.fabricahost.com.br" and mib and mib.group(1).lower() not in PONTOS_GENERICOS_NOMES:
         out.append(f"https://ice.fabricahost.com.br/{mib.group(1)}")
