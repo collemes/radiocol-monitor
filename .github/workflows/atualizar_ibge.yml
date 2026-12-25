@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name  "radiocol-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/ibge data/ibge_municipios.json data/ibge_municipios.csv
+          git add docs/ibge data/ibge_municipios.json data/ibge_municipios.csv data/ibge_geo.json
           if git diff --cached --quiet; then
             echo "Sem mudanças nos dados do IBGE."
             exit 0
