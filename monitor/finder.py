@@ -405,6 +405,26 @@ def variants(url: str, _interno=False):
     mib = re.match(r"^/play/([A-Za-z0-9_-]{4,})/?$", path)
     if host == "ice-br.fabricahost.com.br" and mib and mib.group(1).lower() not in PONTOS_GENERICOS_NOMES:
         out.append(f"https://ice.fabricahost.com.br/{mib.group(1)}")
+    # Fábrica Host, outras frentes do MESMO provedor com o MESMO nome de ponto: link assinado que vence
+    # (f100.fabricahost.com.br/NOME?f=…&tid=… dá HTTP 401 quando o token expira — Aline FM, 25/12/2026) e o
+    # player m-cp.fabricahost.com.br/stream/NOME (404 — Hiper FM Criciúma). O nome do ponto é a conta da rádio no
+    # provedor (o mesmo nas frentes ice, ice-br/play e wisestream), então é o mesmo stream. Só nome próprio;
+    # AzuraCast (/listen/…, /radio/…) do provedor não entra (lá o nome é outro esquema).
+    mfh = re.match(r"^/(?:stream/)?([A-Za-z0-9_-]{4,})/?$", path)
+    if host.endswith(".fabricahost.com.br") and host not in ("ice.fabricahost.com.br", "ice-br.fabricahost.com.br") \
+            and mfh and mfh.group(1).lower() not in PONTOS_GENERICOS_NOMES and not _interno:
+        nome = mfh.group(1)
+        if p.query:
+            out.append(f"https://{host}/{path.strip('/')}")          # o mesmo ponto, sem o token vencido
+        out += [f"https://ice.fabricahost.com.br/{nome}", f"https://play.wisestream.io/{nome}",
+                f"https://ice-br.fabricahost.com.br/play/{nome}"]
+    # Proxy https do painel com a PORTA da rádio no caminho (host/PORTA/stream) e o mesmo servidor também atende
+    # direto na porta (host:PORTA/stream): painel.radiosms.com.br/8058/stream e :8024/stream, radio01.zas.media/8020
+    # e :8056 nos posts. Quando o proxy devolve página HTML ou 404, a MESMA porta no MESMO host é a mesma conta.
+    mpp = re.match(r"^/(\d{4,5})(/|/;|/stream|/live|/;stream\.mp3|/;stream/1)?$", path, re.I)
+    if mpp and p.port in (None, 443) and 1024 <= int(mpp.group(1)) <= 65535 and not p.query and not _interno:
+        raiz = f"https://{host}:{mpp.group(1)}"
+        out += [raiz + m for m in ("/stream", "/;", "/live")]
     # Rede Novo Tempo: o Wowza antigo stream.novotempo.com/radio/NOME/playlist.m3u8 saiu do ar; as emissoras
     # tocam em streamradio.novotempo.com/CDN-RADIO-PT/smil:NOME.smil/playlist.m3u8 com o MESMO nome da praça
     # (rntRioRJ, rntCuritibaPR…: o nome traz cidade e UF, então nunca cai em outra cidade).

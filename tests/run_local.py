@@ -1568,4 +1568,27 @@ if _ml(_pp(url="https://www.radiocol.com.br/2020/01/ouvir-a.html",
            popup="https://www.radiocol.com.br/2020/01/ouvir-radio-b.html"), []) != []:
     bad += 1; print("FALHOU: link que veio do post de OUTRA rádio não é mantido")
 
+# Fábrica Host: link assinado (token vencido, HTTP 401) e player m-cp/stream/NOME -> mesmo nome nas frentes do provedor
+_v = finder.variants("https://f100.fabricahost.com.br/alinefmpr?f=1798127160N01&tid=01MAM")
+if _v[:4] != ["https://f100.fabricahost.com.br/alinefmpr", "https://ice.fabricahost.com.br/alinefmpr",
+              "https://play.wisestream.io/alinefmpr", "https://ice-br.fabricahost.com.br/play/alinefmpr"]:
+    bad += 1; print("FALHOU: Fábrica Host com token vencido -> mesmo ponto sem token e frentes do provedor", _v)
+if "https://ice.fabricahost.com.br/hiperativacriciuma" not in finder.variants(
+        "https://m-cp.fabricahost.com.br/stream/hiperativacriciuma"):
+    bad += 1; print("FALHOU: m-cp.fabricahost /stream/NOME -> ice.fabricahost/NOME")
+if any("ice.fabricahost" in x or "wisestream" in x for x in
+       finder.variants("https://m-cp.fabricahost.com.br/stream/live")
+       + finder.variants("https://painel-a-01.fabricahost.com.br/listen/metrosantarem/stream")
+       + finder.variants("https://outro.com.br/stream/hiperativacriciuma")):
+    bad += 1; print("FALHOU: frentes Fábrica Host só com nome próprio, fora do AzuraCast e só no provedor")
+# proxy do painel com a porta no caminho -> a MESMA porta direto no MESMO host
+_v = finder.variants("https://painel.radiosms.com.br/8032/stream")
+if "https://painel.radiosms.com.br:8032/stream" not in _v or "https://painel.radiosms.com.br:8032/;" not in _v:
+    bad += 1; print("FALHOU: host/PORTA/stream -> host:PORTA/stream", _v)
+if any(":8032" in x or ":123" in x for x in finder.variants("https://radio.exemplo.com.br/8032/radiox")
+       + finder.variants("https://radio.exemplo.com.br:9000/8032/stream")
+       + finder.variants("https://radio.exemplo.com.br/123/stream")
+       + finder.variants("https://radio.exemplo.com.br/8032/stream?id=radiox")):
+    bad += 1; print("FALHOU: porta do caminho só com ponto genérico, sem outra porta e sem query que escolhe a rádio")
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
