@@ -1593,28 +1593,31 @@
     });
   })();
 
-  /* 28/12: auto play. Toca a radio inicial assim que o dial carrega; se o navegador bloquear, toca no primeiro toque ou tecla */
+  /* 28/12: auto play. Toca a radio inicial quando o dial carrega. O Chrome costuma bloquear som sem toque: nesse caso o primeiro toque, clique ou tecla em qualquer lugar da pagina liga a radio */
   (function(){
     try{if(localStorage.getItem('rdAuto')==='0')return;}catch(e){}
-    var n=0,iv=setInterval(function(){
-      if(touched||playing){clearInterval(iv);return;}
-      if(++n>60){clearInterval(iv);return;}
-      if(!loaded||!(web||curSt))return;
-      clearInterval(iv);
+    var n=0,sent=false,armed=false,EV=['mousedown','pointerup','touchend','keydown'];
+    function off(){EV.forEach(function(x){document.removeEventListener(x,arm,true);});armed=false;}
+    function arm(e){
+      if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'||e.key==='Shift'||e.key==='Control'||e.key==='Alt'||e.key==='Meta'))return;
+      off();
+      if(playing||!(web||curSt))return;
+      if(e.target&&e.target.closest&&e.target.closest('#rd-play'))return;
       $('play').click();
-      setTimeout(function(){
-        if(!playing||!au||!au.paused||astat!=='Toque em ouvir novamente')return;
-        playing=false;astat='';auFor=null;update();
-        var arm=function(e){
-          if(playing)return off();
-          if(e.target&&e.target.closest&&e.target.closest('#rd-play,#rd-fsBtn,#rd-tvBtn'))return off();
-          off();$('play').click();
-        };
-        var ev=['pointerdown','keydown','touchstart'];
-        function off(){ev.forEach(function(x){document.removeEventListener(x,arm,true);});}
-        ev.forEach(function(x){document.addEventListener(x,arm,true);});
-      },1800);
-    },400);
+    }
+    function listen(){if(armed)return;armed=true;EV.forEach(function(x){document.addEventListener(x,arm,true);});}
+    var iv=setInterval(function(){
+      if(++n>80){clearInterval(iv);return;}
+      if(!loaded||!(web||curSt)){if(touched)clearInterval(iv);return;}
+      if(!sent){
+        if(touched||playing){clearInterval(iv);return;}
+        sent=true;$('play').click();return;
+      }
+      if(playing&&astat==='No ar'){clearInterval(iv);off();return;}
+      if(playing&&au&&au.paused&&astat==='Toque em ouvir novamente'){
+        clearInterval(iv);playing=false;astat='';auFor=null;update();listen();
+      }
+    },500);
   })();
   var cached=readCache();
   if(cached)useData(cached,false);
