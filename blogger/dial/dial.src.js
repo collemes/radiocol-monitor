@@ -1037,7 +1037,7 @@
   $('saver').addEventListener('pointerleave',function(){svLast=null;});
 
   /* ---------- 18/12: mais protetores, timer, compartilhar, atalhos ---------- */
-  var SVM=['classico','relogio','tempo','novas','frases','motivacao','vinil','espectro','noturno'],svMode='classico',svDelay=30000,svTk=0,svN=0;
+  var SVM=['classico','relogio','tempo','novas','ondas','motivacao','vinil','espectro','noturno'],svMode='classico',svDelay=30000,svTk=0,svN=0;
   try{var m0=localStorage.getItem('rdSvMode');if(SVM.indexOf(m0)>=0)svMode=m0;var d0=localStorage.getItem('rdSvDelay');if(d0!==null&&d0!==''&&isFinite(+d0))svDelay=+d0;}catch(e){}
   (function(){var b=$('saver').querySelector('.sv-bars');if(!b)return;var h='';for(var i=0;i<40;i++){var c=Math.abs(i-19.5)/20,a=(.06+Math.random()*.14).toFixed(2),bb=Math.min(1,.3+.65*(1-c*c)*(.55+Math.random()*.45)).toFixed(2);h+='<i style="--d:'+(.45+Math.random()*1.1).toFixed(2)+'s;--a:'+a+';--b:'+bb+';animation-delay:-'+(Math.random()*2).toFixed(2)+'s"></i>';}b.innerHTML=h;})();
   function svAll(k,v){[].forEach.call($('saver').querySelectorAll('[data-sv='+k+']'),function(x){if(x.textContent!==v)x.textContent=v;});}
@@ -1054,11 +1054,10 @@
     var sv=$('saver');sv.setAttribute('data-s',svMode);clearInterval(svTk);svN=0;
     if(svMode==='classico')return;
     svMoveAlt(true);svFillAlt();
-    if(svMode==='tempo')wxGet();if(svMode==='novas'){nvBuild();nvShow();}if(svMode==='frases')frShow();if(svMode==='motivacao')moShow();
+    if(svMode==='tempo')wxGet();if(svMode==='novas'){nvBuild();nvShow();}if(svMode==='motivacao')moShow();
     svTk=setInterval(function(){if(!svOn){clearInterval(svTk);return;}svClock();sv.classList.toggle('pl',!!playing);++svN;
       if(svN%20===0)svMoveAlt();
       if(svMode==='novas'&&svN%7===0)nvShow();
-      if(svMode==='frases'&&svN%8===0)frShow();
       if(svMode==='motivacao'&&svN>=moAt)moShow();
       if(svMode==='tempo'&&svN%600===0)wxGet();
     },1000);
@@ -1305,10 +1304,12 @@
    '#rcdial .sv-m[data-m=motivacao] .sv-logo-m{--sv:rgba(255,255,255,.55);width:min(52cqw,300px);filter:drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 6px 16px rgba(6,12,32,.45)) drop-shadow(0 0 26px rgba(255,255,255,.45))}'+
    '#rcdial .sv-m[data-m=motivacao] .sv-mo-k{margin-top:3.2cqmin;color:#fff;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.35)}'+
    '#rcdial .sv-m[data-m=motivacao] .sv-mo{margin-top:2.4cqmin;display:block;max-width:min(92cqw,1040px);font:800 clamp(26px,7.4cqmin,74px)/1.18 Sora,Inter,sans-serif;letter-spacing:-.01em;text-wrap:balance;color:#fff;opacity:1;animation:none;text-shadow:0 3px 26px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}'+
-   '#rcdial .sv-mo .w{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) scale(.96);filter:blur(8px);animation:mow .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.075s + .15s);margin:0 .12em}@keyframes mow{to{opacity:1;transform:none;filter:blur(0)}}'+
+   '#rcdial .sv-mo .w{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) scale(.96);animation:mow .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.075s + .15s);margin:0 .12em}@keyframes mow{to{opacity:1;transform:none}}'+
    '#rcdial .sv-mo mark{background:linear-gradient(100deg,#ffe66d,#ffb347 55%,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(255,190,80,.5));font-weight:900}'+
    '#rcdial .mo-bar{position:relative;width:min(240px,46cqw);height:4px;margin-top:3.4cqmin;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}#rcdial .mo-bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ffe66d,#ff9f6b);border-radius:3px}#rcdial .mo-bar.run i{animation:mobar var(--d,12s) linear forwards}@keyframes mobar{to{transform:scaleX(1)}}'+
    '#rcdial .sv-m[data-m=motivacao] .sv-ft{margin-top:2.6cqmin;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}#rcdial .sv-m[data-m=motivacao] .sv-ft em{color:#fff;opacity:.85}#rcdial .sv-m[data-m=motivacao] .sv-ln b{color:#fff}'+
+   '#rcdial.tv .mo-sc.on{animation:none}#rcdial.tv .mo-sc,#rcdial.tv .mo-sc *{animation:none!important}#rcdial.tv .mo-sc{transition:opacity 1.2s linear;will-change:auto}#rcdial.tv .mo-p,#rcdial.tv .mo-vg{display:none}'+
+   '#rcdial.tv .sv-m[data-m=motivacao] .sv-logo-m{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 4px 12px rgba(6,12,32,.5))}#rcdial.tv .sv-m[data-m=motivacao] .sv-mo{text-shadow:0 2px 10px rgba(0,0,0,.55)}#rcdial.tv .sv-mo mark{filter:none}#rcdial.tv .mo-brand{backdrop-filter:none;-webkit-backdrop-filter:none}#rcdial.tv .sv-mo .w{animation-duration:.5s;animation-delay:calc(var(--i)*.05s + .1s)}'+
    '@media (prefers-reduced-motion:reduce){#rcdial .mo-sc,#rcdial .mo-sc *,#rcdial .mo-p,#rcdial .sv-mo .w,#rcdial .mo-bar i{animation:none!important}#rcdial .sv-mo .w{opacity:1;transform:none;filter:none}}';
   function moBuild(){
     if(moInit)return;moInit=true;
@@ -1447,34 +1448,7 @@
   function dialMsg(t,ms){$('qmsg').textContent=t;dTo.textContent=t;dTo.classList.add('on');clearTimeout(dToT);dToT=setTimeout(function(){dTo.classList.remove('on');},ms||7000);}
   dTo.addEventListener('click',function(){dTo.classList.remove('on');});
 
-  /* transmitir o som para Chromecast / AirPlay (quando o navegador oferece) */
-  (function(){
-    var b=$('caBtn'),rp=!!(auP.remote&&auP.remote.prompt),ap=typeof auP.webkitShowPlaybackTargetPicker==='function';
-    if(!rp&&!ap)return;b.hidden=false;
-    var PC=/Windows|Macintosh|Linux x86|CrOS/.test(navigator.userAgent||'')&&!/Android/.test(navigator.userAgent||'');
-    var DICA=PC?' No computador, use o menu do Chrome (\u22ee) > Transmitir > Transmitir guia, com a TV ou o Chromecast na mesma rede Wi-Fi.':' No celular, use \u201cTransmitir tela\u201d (ou Smart View/Espelhar) nas configura\u00e7\u00f5es r\u00e1pidas.';
-    [auP].forEach(function(el){if(!el.remote)return;
-      el.remote.addEventListener('connect',function(){dialMsg('Transmitindo o som para a TV ou caixa de som.');});
-      el.remote.addEventListener('disconnect',function(){dialMsg('Transmiss\u00e3o encerrada. O som voltou para este aparelho.');});
-    });
-    b.addEventListener('click',function(){
-      if(!playing||!(web||curSt)){dialMsg('Primeiro toque em ouvir uma r\u00e1dio. Depois toque em Transmitir.');return;}
-      if(!au.src||astat==='Abra a p\u00e1gina para ouvir'||astat==='\u00c1udio indispon\u00edvel aqui'){dialMsg('Esta r\u00e1dio n\u00e3o est\u00e1 tocando neste aparelho, ent\u00e3o n\u00e3o h\u00e1 som para enviar. Escolha uma r\u00e1dio que esteja tocando.',8000);return;}
-      if(/^blob:/i.test(au.currentSrc||au.src||'')){dialMsg('Esta r\u00e1dio n\u00e3o pode ser enviada pelo bot\u00e3o.'+DICA,10000);return;}
-      if(au===auN&&NV.u)nvPlain(NV.u);
-      dialMsg('Procurando TVs e caixas de som na sua rede\u2026',4000);
-      try{
-        if(ap&&typeof au.webkitShowPlaybackTargetPicker==='function'){au.webkitShowPlaybackTargetPicker();return;}
-        au.remote.prompt().then(function(){},function(er){
-          var n=er&&er.name;
-          if(n==='NotFoundError')dialMsg('Nenhuma TV, Chromecast ou caixa de som compat\u00edvel foi encontrada na sua rede.'+DICA,10000);
-          else if(n==='InvalidStateError')dialMsg('O som j\u00e1 est\u00e1 sendo transmitido. Para parar, toque em Transmitir de novo e escolha parar.');
-          else if(n==='NotAllowedError')dialMsg('O navegador n\u00e3o abriu a lista de aparelhos (ou ela foi fechada).'+DICA,10000);
-          else dialMsg('Este navegador n\u00e3o transmite a r\u00e1dio pelo bot\u00e3o.'+DICA,10000);
-        });
-      }catch(er){dialMsg('Este navegador n\u00e3o transmite a r\u00e1dio pelo bot\u00e3o.'+DICA,10000);}
-    });
-  })();
+
 
   /* atalhos de teclado (computador) */
   document.addEventListener('keydown',function(e){
@@ -1617,6 +1591,30 @@
       else{var o2=lsGet(STK)||{};o2.m=m;lsSet(STK,o2);}
       draw();$('qmsg').textContent=m==='last'?'O dial vai abrir na última frequência que você sintonizou.':m==='fixed'?'O dial vai abrir sempre na rádio escolhida.':'O dial vai abrir no padrão do Radiocol.';
     });
+  })();
+
+  /* 28/12: auto play. Toca a radio inicial assim que o dial carrega; se o navegador bloquear, toca no primeiro toque ou tecla */
+  (function(){
+    try{if(localStorage.getItem('rdAuto')==='0')return;}catch(e){}
+    var n=0,iv=setInterval(function(){
+      if(touched||playing){clearInterval(iv);return;}
+      if(++n>60){clearInterval(iv);return;}
+      if(!loaded||!(web||curSt))return;
+      clearInterval(iv);
+      $('play').click();
+      setTimeout(function(){
+        if(!playing||!au||!au.paused||astat!=='Toque em ouvir novamente')return;
+        playing=false;astat='';auFor=null;update();
+        var arm=function(e){
+          if(playing)return off();
+          if(e.target&&e.target.closest&&e.target.closest('#rd-play,#rd-fsBtn,#rd-tvBtn'))return off();
+          off();$('play').click();
+        };
+        var ev=['pointerdown','keydown','touchstart'];
+        function off(){ev.forEach(function(x){document.removeEventListener(x,arm,true);});}
+        ev.forEach(function(x){document.addEventListener(x,arm,true);});
+      },1800);
+    },400);
   })();
   var cached=readCache();
   if(cached)useData(cached,false);
