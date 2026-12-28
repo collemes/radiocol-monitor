@@ -760,7 +760,7 @@
   }
   function currentList(){
     if(tab==='freq')return web?[web]:lockList;
-    if(tab==='fav')return listAll().filter(isFav);
+    if(tab==='fav'){var nq2=nrm(q);return favs.map(favStation).filter(function(s){return s&&s.id>=0&&(!nq2||nrm(s.name+' '+(s.city||'')).indexOf(nq2)>=0);});}
     if(tab==='top'){return listAll().filter(function(x){return score(x);}).sort(function(a,b){var sa=score(a),sb=score(b);return wscore(sb)-wscore(sa)||sb[1]-sa[1]||a.name.localeCompare(b.name,'pt-BR');});}
     return listAll();
   }
@@ -780,7 +780,30 @@
     $('count').textContent=l.length.toLocaleString('pt-BR')+(l.length===1?' rádio':' rádios');
     $('nFreq').textContent=lockList.length&&!web?lockList.length:'';
     $('nFav').textContent=favs.length?favs.length:'';
+    renderMine();
   }
+  /* 28/12: Minhas rádios e Mais votadas, sempre visiveis abaixo do dial */
+  function mcCard(s,key,v){
+    var rk=score(s),fq=s.tipo==='Webradio'?'<small>WEB</small>WEB':'<small>'+s.tipo+'</small>'+fmtF(s.f,s.tipo);
+    return '<button type="button" class="mc'+(curSt===s?' cur':'')+'" style="--c:'+s.color+'" '+key+'="'+v+'" aria-label="Ouvir '+esc(s.name)+'"><span class="mf">'+fq+'</span><span class="mt"><b>'+esc(s.name)+'</b><em>'+(rk?'<i>\u2605 '+rk[0].toFixed(1).replace('.',',')+'</i> \u00b7 ':'')+esc(loc(s))+'</em></span></button>';
+  }
+  function renderMine(){
+    var fl=favs.map(favStation).filter(Boolean),h='';
+    fl.forEach(function(s,i){h+=mcCard(s,'data-k',i);});
+    $('mnFavRow').innerHTML=h||'<div class="mn-empty">Toque no \u2665 de uma r\u00e1dio ou em \u201cGuardar\u201d no dial para ela ficar aqui, sempre \u00e0 mão. Fica salva neste aparelho.</div>';
+    $('mnFavN').textContent=fl.length||'';$('mnFavAll').hidden=fl.length<4;
+    var tp=D.filter(function(x){return score(x);}).sort(function(a,b){var sa=score(a),sb=score(b);return wscore(sb)-wscore(sa)||sb[1]-sa[1]||a.name.localeCompare(b.name,'pt-BR');}),th='';
+    tp.slice(0,12).forEach(function(s){th+=mcCard(s,'data-t',s.id);});
+    $('mnTopRow').innerHTML=th||'<div class="mn-empty">Ainda n\u00e3o h\u00e1 r\u00e1dios avaliadas. Sintonize uma e d\u00ea de 1 a 5 estrelas.</div>';
+    $('mnTopAll').hidden=tp.length<4;
+  }
+  function mcGo(s){if(!s)return;if(s.id<0){var r2=D.filter(function(x){return x.name===s.name&&x.uf===s.uf;})[0];if(r2)s=r2;}tuneTo(s,true);var r=$('radio').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$('radio').scrollIntoView({behavior:'smooth',block:'center'});}
+  $('mine').addEventListener('click',function(e){
+    var b=e.target.closest('.mc');
+    if(b){if(b.dataset.k!==undefined)mcGo(favStation(favs[+b.dataset.k]));else mcGo(D[+b.dataset.t]);return;}
+  });
+  $('mnFavAll').addEventListener('click',function(){setTab('fav');$('lista').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('mnTopAll').addEventListener('click',function(){setTab('top');$('lista').scrollIntoView({behavior:'smooth',block:'start'});});
   function setTab(t){tab=t;shown=48;['Freq','All','Fav','Top'].forEach(function(n){$('t'+n).setAttribute('aria-selected',('t'+n)===('t'+t.charAt(0).toUpperCase()+t.slice(1)));});lastSig='';renderGrid();}
   function refilter(){shown=48;lastSig='';renderMarks();renderGrid();}
 
