@@ -494,6 +494,19 @@ def variants(url: str, _interno=False):
     return sorted(res, key=lambda v: 0 if v.startswith("https") else 1)
 
 
+# Wowza/HLS: chunklist_wNNN.m3u8 é a lista de UMA sessão do player (o navegador do robô captura essa); a
+# playlist.m3u8 do MESMO aplicativo/stream é o endereço estável. Indaiatuba, 28/12/2026: o site tocava
+# rji/rji.stream/chunklist_w1557134119.m3u8 e rji/rji.stream/playlist.m3u8 tocava também.
+CHUNKLIST_RE = re.compile(r"/chunklist[^/]*\.m3u8(\?.*)?$", re.I)
+
+
+def wowza_playlist(url: str):
+    """playlist.m3u8 estável do mesmo stream para um endereço chunklist…m3u8; None se não for chunklist."""
+    if not CHUNKLIST_RE.search(urlsplit(url or "").path or ""):
+        return None
+    return CHUNKLIST_RE.sub("/playlist.m3u8", url.split("?")[0])
+
+
 def mesma_porta(a, b):
     """Mesmo servidor e mesma porta (o esquema http/https conta pela porta padrão de cada um)."""
     try:
@@ -994,7 +1007,9 @@ class Finder:
                     bons.append((pts, u))
             if bons:
                 pts, u = bons[0]
-                empate = len({x[1] for x in bons}) > 1    # mais de um endereço QUE TOCA com os mesmos pontos
+                # mais de um endereço QUE TOCA com os mesmos pontos (duas sessões do mesmo HLS contam como um)
+                empate = len({wowza_playlist(x[1]) or x[1] for x in bons}) > 1
+                u = await self._estavel(u)
                 return {"url": u, "source": f"site da rede ({dominio}, praça do post)",
                         "confidence": "high" if pts >= 3 and not empate else "suggest",
                         "score": 0.85 if pts >= 3 and not empate else 0.65}
@@ -1006,10 +1021,23 @@ class Finder:
         if working:
             prefer = [w for w in working if w in tocou] + [w for w in working if w.startswith("https")]
             best = (prefer or working)[0]
-            return {"url": best, "source": f"site oficial ({dominio})" + (" — tocou no navegador" if best in tocou else ""),
-                    "confidence": "high" if len(set(working)) == 1 or best in tocou else "suggest",
-                    "score": 0.9, "alternatives": [w for w in working if w != best][:3]}
+            chave = lambda w: wowza_playlist(w) or w          # duas sessões do mesmo HLS são o mesmo endereço
+            no_nav = best in tocou
+            unico = len({chave(w) for w in working}) == 1
+            alternativas = list(dict.fromkeys(chave(w) for w in working if chave(w) != chave(best)))[:3]
+            best = await self._estavel(best)
+            return {"url": best, "source": f"site oficial ({dominio})" + (" — tocou no navegador" if no_nav else ""),
+                    "confidence": "high" if unico or no_nav else "suggest",
+                    "score": 0.9, "alternatives": alternativas}
         return None
+
+    async def _estavel(self, u):
+        """Troca a lista de sessão do Wowza (chunklist_wNNN.m3u8) pela playlist.m3u8 do mesmo stream, se ela tocar;
+        senão fica a que tocou."""
+        pl = wowza_playlist(u)
+        if pl and pl != u and (await self.c.check(pl)).ok:
+            return pl
+        return u
 
     @staticmethod
     def _paginas(rec):

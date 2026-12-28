@@ -7,7 +7,7 @@ import aiohttp
 from monitor.checker import Checker
 from monitor.finder import Finder, variants
 
-MOTIVOS = ("HTTP 404", "HTTP 502", "sem conexão", "tempo esgotado", "certificado", "página HTML")
+MOTIVOS = ("HTTP 4", "HTTP 5", "sem conexão", "tempo esgotado", "certificado", "responde página HTML", "segmento HLS")
 
 
 async def main():

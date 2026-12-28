@@ -1591,4 +1591,34 @@ if any(":8032" in x or ":123" in x for x in finder.variants("https://radio.exemp
        + finder.variants("https://radio.exemplo.com.br/8032/stream?id=radiox")):
     bad += 1; print("FALHOU: porta do caminho só com ponto genérico, sem outra porta e sem query que escolhe a rádio")
 
+
+# Wowza: a chunklist de sessão que o navegador captura vira a playlist.m3u8 estável do mesmo stream (se tocar)
+_ck = "https://5a2b083e9f360.streamlock.net/rji/rji.stream/chunklist_w1557134119.m3u8"
+_ck2 = "https://5a2b083e9f360.streamlock.net/rji/rji.stream/chunklist_w1075475134.m3u8"
+_pl = "https://5a2b083e9f360.streamlock.net/rji/rji.stream/playlist.m3u8"
+if finder.wowza_playlist(_ck) != _pl or finder.wowza_playlist(_pl) is not None \
+        or finder.wowza_playlist("https://x.com.br/radio.mp3") is not None:
+    bad += 1; print("FALHOU: chunklist de sessão -> playlist.m3u8")
+
+
+async def _chunklist_estavel():
+    global bad
+    f = finder.Finder.__new__(finder.Finder)
+    f.rede = set()
+    f.c = _Chk({_ck, _ck2, _pl})
+    r = await f._escolhe({"stream": "https://morto.com.br/x.m3u8"}, "https://radiox.com.br/", [(_ck, ""), (_ck2, "")])
+    if not r or r["url"] != _pl or r["confidence"] != "high" or r["alternatives"]:
+        bad += 1; print("FALHOU: duas sessões do mesmo HLS = um endereço, aplicado como playlist.m3u8", r)
+    f.c = _Chk({_ck})                       # a playlist não toca: fica a chunklist que tocou
+    r = await f._escolhe({"stream": "https://morto.com.br/x.m3u8"}, "https://radiox.com.br/", [(_ck, "")])
+    if not r or r["url"] != _ck:
+        bad += 1; print("FALHOU: sem playlist que toque, mantém a chunklist", r)
+    _out = "https://5a2b083e9f360.streamlock.net/outra/outra.stream/playlist.m3u8"
+    f.c = _Chk({_ck, _out, _pl})            # dois streams diferentes continuam sendo dois (sugestão)
+    r = await f._escolhe({"stream": "https://morto.com.br/x.m3u8"}, "https://radiox.com.br/", [(_ck, ""), (_out, "")])
+    if not r or r["confidence"] == "high":
+        bad += 1; print("FALHOU: streams diferentes no site não podem virar alta confiança", r)
+
+asyncio.run(_chunklist_estavel())
+
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")
