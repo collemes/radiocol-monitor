@@ -764,6 +764,18 @@
 #rcdial.tv :focus{outline:4px solid #fbbf24!important;outline-offset:3px!important}
 #rcdial.tv .radio.fs .tl-b{min-height:50px}
 #rcdial.tv .radio.fs .rb:focus,#rcdial.tv .radio.fs .tl-b:focus{box-shadow:0 0 0 8px rgba(251,191,36,.28)!important}
+/* 28/12: TV compacta, tudo cabe na tela sem rolar */
+#rcdial.tv .radio.fs{padding:2.2vh 3vw}
+#rcdial.tv .radio.fs .grille,#rcdial.tv .radio.fs .leds,#rcdial.tv .radio.fs .dens-l,#rcdial.tv .radio.fs .range,#rcdial.tv .radio.fs .eq,#rcdial.tv .radio.fs .knobs{display:none!important}
+#rcdial.tv .radio.fs .r-body{grid-template-columns:1fr!important;gap:1.6vh!important}
+#rcdial.tv .radio.fs .controls{flex-direction:row!important;justify-content:center!important;gap:3vw!important}
+#rcdial.tv .radio.fs .screen{padding:1.4vh 1.6vw!important}
+#rcdial.tv .radio.fs .lcd-main{margin:.6vh 0 1vh!important}
+#rcdial.tv .radio.fs .freq b{font-size:min(16vh,12vw)!important}
+#rcdial.tv .radio.fs .who{min-height:0!important;height:auto!important}
+#rcdial.tv .radio.fs .scale{height:min(11vh,96px)!important}
+#rcdial.tv .radio.fs .r-tools,#rcdial.tv .radio.fs .presets{margin-top:1.4vh!important}
+#rcdial.tv .radio.fs>.r-top,#rcdial.tv .radio.fs>.presets{margin-top:0!important;margin-bottom:0!important}
 #rcdial .rd-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;width:max-content;max-width:min(92%,540px);padding:12px 16px;border-radius:14px;background:rgba(8,16,40,.95);border:1px solid rgba(125,211,252,.35);color:#f1f6ff;font:600 14px/1.45 Inter,system-ui,sans-serif;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);display:none;cursor:pointer}
 #rcdial .rd-toast.on{display:block}
 #rcdial .radio.fs .rd-toast{position:fixed;bottom:24px;font-size:16px}
@@ -866,5 +878,5 @@
 
 </div>
 <noscript>Ative o JavaScript para usar o Dial Radiocol.</noscript>
-<script src="https://collemes.github.io/radiocol-monitor/app/dial.224c312d38.js" integrity="sha256-IkwxLTjKJhiV2OSU0OXJI2nk7CvtnDx1xl+n0Br3nEs=" crossorigin="anonymous" defer onerror="var n=document.getElementById('rd-note');if(n)n.textContent='Não foi possível carregar o dial. Recarregue a página.'"></script>
+<script src="https://collemes.github.io/radiocol-monitor/app/dial.4ee986e1e9.js" integrity="sha256-TumG4el4FzShUNk04Rqyga9rh3BBgw+hCECJGW8GHmU=" crossorigin="anonymous" defer onerror="var n=document.getElementById('rd-note');if(n)n.textContent='Não foi possível carregar o dial. Recarregue a página.'"></script>
 <!-- ===== fim Dial Radiocol ===== -->

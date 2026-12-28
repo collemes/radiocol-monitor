@@ -1375,6 +1375,7 @@
   try{tvOn=localStorage.getItem('rdTv')==='1';}catch(e){}if(TVUA)tvOn=true;
   function tvSync(){var r=document.getElementById('rcdial');if(r)r.classList.toggle('tv',tvOn);$('tvBtn').setAttribute('aria-pressed',tvOn?'true':'false');}
   tvSync();
+  if(TVUA)setTimeout(function(){if(!fsOn)pfsOn();setTimeout(function(){try{$('play').focus();}catch(e){}},300);},700);
   $('tvBtn').addEventListener('click',function(){
     tvOn=!tvOn;try{localStorage.setItem('rdTv',tvOn?'1':'0');}catch(e){}tvSync();
     if(tvOn){
@@ -1406,6 +1407,8 @@
   document.addEventListener('keydown',function(e){
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target||{},tg=t.tagName||'',typing=/^(INPUT|TEXTAREA)$/.test(tg)||t.isContentEditable,k=e.key||'';
+    if(!k||k==='Unidentified'){var kc=e.keyCode;k={37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'}[kc]||((kc>=48&&kc<=57)?String(kc-48):((kc>=96&&kc<=105)?String(kc-96):''));}
+    else{k={Left:'ArrowLeft',Right:'ArrowRight',Up:'ArrowUp',Down:'ArrowDown'}[k]||k;}
     var act=TVK[k]||((!k||k==='Unidentified'||tvOn)?TVC[e.keyCode]:null);
     if(!act&&tvOn&&!typing&&(k==='PageUp'||k==='PageDown'))act=k==='PageUp'?'next':'prev';
     if(act){
@@ -1435,7 +1438,8 @@
     if(svOn){hideSaver();bump();e.preventDefault();e.stopPropagation();return;}
     if(typing&&(dir==='l'||dir==='r'))return;
     if((t===$('knob')||t===$('vol'))&&(dir==='l'||dir==='r'))return;
-    if(tvMove(dir)){e.preventDefault();e.stopPropagation();}
+    if(tvMove(dir)){e.preventDefault();e.stopPropagation();return;}
+    if(dir==='u'||dir==='d'){var sc=fsOn?$('radio'):(document.scrollingElement||document.documentElement);sc.scrollTop+=(dir==='d'?1:-1)*Math.round(window.innerHeight*.6);e.preventDefault();e.stopPropagation();}
   },true);
 
   /* aviso dentro do dial (visivel tambem em tela cheia) */
