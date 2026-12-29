@@ -57,7 +57,7 @@ body.dark .rcm-card{--c:#131c30;--tx:#e8eefb;--mut:#9fb0cc;--bd:#243250;--blue:#
 (function () {
   if (window.__RADIOCOL_IBGE) return;
   window.__RADIOCOL_IBGE = true;
-  var BASE = 'https://collemes.github.io/radiocol-monitor/ibge/';
+  var BASE = 'https://cdn.jsdelivr.net/gh/collemes/radiocol-monitor@main/docs/ibge/';
   // Dados de um município (scripts/coletar_ibge.py): 0 pop. estimada, 1 Censo, 2 PIB, 3 PIB per capita,
   // 4 salário, 5 pessoal ocupado, 6 escolarização, 7 altitude, 8 distâncias [nome, UF, km, "c"|"b"|""], 9 nome, 10 UF
   var LIDOS = [/estimada/i, /censo/i, /^PIB (?!per)/i, /per capita/i, /sal[áa]rio/i, /ocupado|carteira/i, /escolariza/i, /altitude/i];

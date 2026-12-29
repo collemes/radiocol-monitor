@@ -9,7 +9,7 @@ tag = hashlib.sha256(src).hexdigest()[:10]
 name = f'dial.{tag}.js'
 open(os.path.join(R, 'docs/app', name), 'wb').write(src)
 tpl = open(os.path.join(R, 'blogger/dial/pagina-dial.template.html'), encoding='utf8').read()
-url = 'https://collemes.github.io/radiocol-monitor/app/' + name
+url = 'https://cdn.jsdelivr.net/gh/collemes/radiocol-monitor@main/docs/app/' + name
 sri = 'sha256-' + base64.b64encode(h).decode()
 open(os.path.join(R, 'blogger/dial/pagina-dial.html'), 'w', encoding='utf8').write(tpl.replace('@@JS@@', url).replace('@@SRI@@', sri))
 print(url, sri)
