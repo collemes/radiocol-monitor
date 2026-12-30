@@ -1252,7 +1252,7 @@ if not _ok1 or _rs["status"] != "bloqueio" or _rs["stream"] != _st or _rs["fail_
         or _rs.get("site_confirma") != {"url": _st, "data": "2026-12-15"} or "_site_mesmo_servidor" in _rs:
     bad += 1; print("FALHOU: site toca no mesmo servidor -> bloqueio", _rs)
 # dia seguinte: o teste esgota o tempo de novo -> já classifica como bloqueio (mesmo com last_ok)
-if not _pb(_rs, "tempo esgotado", {}, {}) or not _run.site_confirma_servidor(_rs, "2026-12-20"):
+if not _pb(_rs, "tempo esgotado", {}, {}, frozenset(), "2026-12-20") or not _run.site_confirma_servidor(_rs, "2026-12-20"):
     bad += 1; print("FALHOU: anotação do site deve manter o bloqueio")
 _casos_s = [
     _pb(_rs, "tempo esgotado", {"live.ojc.com.br": 1}, {}),        # outra rádio do servidor tocou: caiu de verdade
@@ -1620,5 +1620,32 @@ async def _chunklist_estavel():
         bad += 1; print("FALHOU: streams diferentes no site não podem virar alta confiança", r)
 
 asyncio.run(_chunklist_estavel())
+
+
+# Diretório com o endereço velho da MESMA emissora (cidade, UF e frequência conferem): antes do navegador, testa
+# as variações do mesmo endereço (Brasil Stream /stream -> /mp3 da mesma conta). Emissora de outra frequência não.
+class _NavNunca:
+    async def capturar(self, *a, **k):
+        raise AssertionError("não devia abrir o navegador")
+
+
+async def _dir_variacoes():
+    global bad
+    f = finder.Finder.__new__(finder.Finder)
+    f.dirs, f.rcb, f.nav = None, None, _NavNunca()
+    f.c = _Chk({"https://8296.brasilstream.com.br/mp3"})
+    f.tudo = {"radios": {"https://www.radios.com.br/aovivo/radio-tempo-1015-fm/14768": {
+        "cidade": "Juazeiro do Norte", "uf": "ce", "freq": "101.5", "banda": "fm", "nome": "Rádio Tempo FM 101.5",
+        "streams": ["https://8296.brasilstream.com.br/stream?rand=iet1n"]}}}
+    rec = {"title": "Ouvir a Rádio Tempo FM 101,5 de Juazeiro do Norte CE", "loc": ["Juazeiro do Norte", "ce"],
+           "status": "sem_link", "sites": []}
+    r = await f.from_tudoradio(rec)
+    if not r or r.get("url") != "https://8296.brasilstream.com.br/mp3" or r.get("confidence") != "high":
+        bad += 1; print("FALHOU: variação do endereço velho do diretório (mesma emissora)", r)
+    rec2 = dict(rec, title="Ouvir a Rádio Tempo FM 99,1 de Juazeiro do Norte CE")
+    if await f.from_tudoradio(rec2):
+        bad += 1; print("FALHOU: diretório de outra frequência não pode entrar nem por variação")
+
+asyncio.run(_dir_variacoes())
 
 print("RESULTADO:", "TUDO CERTO" if not bad else f"{bad} FALHA(S)")

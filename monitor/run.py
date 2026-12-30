@@ -410,7 +410,7 @@ def parece_bloqueio_estrangeiro(rec, reason, host_ok, host_n, hosts_site=frozens
     r = reason or ""
     if r in ("HTTP 401", "HTTP 403"):
         return True    # servidor recusa o robô (fora do Brasil / sem navegador); quem decide são os ouvintes
-    if not host_ok.get(h) and site_confirma_servidor(rec) and SEM_RESPOSTA_RE.search(r):
+    if not host_ok.get(h) and site_confirma_servidor(rec, hoje) and SEM_RESPOSTA_RE.search(r):
         return True    # o site da emissora ainda toca neste servidor (anotado na última leitura do site)
     if not host_ok.get(h) and h in hosts_site and SEM_RESPOSTA_RE.search(r) \
             and caiu_junto_com_servidor(rec, hoje, (ult_srv or {}).get(h)):

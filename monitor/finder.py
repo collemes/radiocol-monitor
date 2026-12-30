@@ -1236,13 +1236,21 @@ class Finder:
                 do_dir = None
                 origem = re.match(r"https?://[^/]+", pagina).group(0)
                 lidos = [u for u in r.get("streams") or [] if u.rstrip("/") != origem]
-                for tentativa in ("página", "navegador"):
+                do_diretorio = list(lidos)
+                for tentativa in ("página", "variações", "navegador"):
                     if do_dir:
                         break
+                    if tentativa == "variações":
+                        # o endereço anotado no diretório ficou velho (ponto /stream <-> /mp3, https, ";" do
+                        # Shoutcast, token vencido…): as variações do MESMO endereço (mesmo servidor e conta, as
+                        # mesmas regras usadas no link do post) antes de abrir o navegador. A emissora já foi
+                        # provada pelo diretório (cidade, UF e frequência). Tempo FM Juazeiro, 30/12/2026.
+                        lidos = list(dict.fromkeys(v for u in do_diretorio[:3] for v in variants(u)[:6]
+                                                   if v not in do_diretorio))
                     if tentativa == "navegador":     # player montado por script: abre a página e dá play
                         lidos = [u for u, _, _ in await self.nav.capturar(pagina)
                                  if urlparse(u).netloc.replace("www.", "") != urlparse(pagina).netloc.replace("www.", "")
-                                 and u not in lidos]
+                                 and u not in lidos and u not in do_diretorio]
                     for u in lidos[:6]:
                         if u == rec.get("stream") or (rec.get("_need_https") and not u.startswith("https")):
                             continue
