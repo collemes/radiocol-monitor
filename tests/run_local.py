@@ -956,6 +956,16 @@ if any("stream2.cbnamazonia" in x for x in finder.variants("https://stream.outro
     bad += 1; print("FALHOU: regra CBN Amazônia só no servidor antigo e com código de praça")
 if not finder.variacoes_em_outro_servidor("https://stream.cbnamazonia.com/cbn/mcp.m3u8"):
     bad += 1; print("FALHOU: CBN Amazônia (tempo esgotado) precisa entrar no teste diário de migração")
+if "https://cdn-radiomu1.ciclano.io/proxy/radiomu1/stream" not in finder.variants(
+        "https://r15.ciclano.io/proxy/radiomu1/stream"):
+    bad += 1; print("FALHOU Ciclano rNN.ciclano.io/proxy/NOME/stream -> cdn-NOME.ciclano.io (mesma conta)")
+if any("cdn-" in x for x in finder.variants("https://r15.ciclano.io/proxy/stream/stream")
+       + finder.variants("https://r15.outro.io/proxy/radiomu1/stream")
+       + finder.variants("https://cdn-radiomu1.ciclano.io/proxy/radiomu1/stream")
+       + finder.variants("https://r13.ciclano.io:8165/stream")):
+    bad += 1; print("FALHOU: regra Ciclano só no proxy rNN com nome próprio")
+if not finder.variacoes_em_outro_servidor("https://r17.ciclano.io/proxy/radiogau/stream"):
+    bad += 1; print("FALHOU: Ciclano rNN -> cdn-NOME precisa contar como migração de servidor")
 
 
 async def _so_outro_host():

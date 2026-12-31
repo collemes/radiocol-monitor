@@ -453,6 +453,15 @@ def variants(url: str, _interno=False):
     mdh = re.match(r"^live(\d{1,3})\.dgradios\.com$", host)
     if mdh and mdg:
         out.append(f"https://stream{mdh.group(1)}.dghost.com.br:{mdg.group(1)}/{mdg.group(2)}")
+    # Ciclano: o proxy compartilhado rNN.ciclano.io/proxy/NOME/stream passou para a frente própria da conta,
+    # cdn-NOME.ciclano.io/proxy/NOME/stream, com o MESMO nome (Jovem Pan SJC: r15…/proxy/radiomu1 -> o site toca
+    # cdn-radiomu1…/proxy/radiomu1; jornalfm, radiosin e radiocl8 já estão assim nos posts). O nome é a conta da
+    # rádio no provedor e vai no próprio servidor, então é o mesmo stream. Só nome próprio, só rNN -> cdn.
+    mci = re.match(r"^/proxy/([a-z0-9][a-z0-9-]{3,})/stream/?$", path, re.I)
+    if re.match(r"^r\d{1,3}\.ciclano\.io$", host) and mci and p.port in (None, 443) \
+            and mci.group(1).lower() not in PONTOS_GENERICOS_NOMES:
+        nome = mci.group(1).lower()
+        out.append(f"https://cdn-{nome}.ciclano.io/proxy/{nome}/stream")
     # CBN Amazônia: stream.cbnamazonia.com/cbn/PRACA.m3u8 -> stream2.cbnamazonia.com.br/cbn-PRACA com o MESMO código
     # da praça (mao, mcp, rbo, blm, pvh: tudoradio e radios.com.br já usam o endereço novo). Nunca outra praça.
     mcbn = re.match(r"^/cbn/([a-z]{3})\.m3u8$", p.path or "", re.I)
