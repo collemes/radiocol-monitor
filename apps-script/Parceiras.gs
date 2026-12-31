@@ -15,6 +15,10 @@
  *    "webradio-parceira" e "Site com o banner" (Decisão pode ficar vazia).
  * 3. Para tirar uma parceira da conferência: escreva "remover" na coluna "Webradio parceira".
  * Para reenviar uma linha: apague a célula "Parceria no GitHub".
+ *
+ * Segurança: o token do GitHub fica só nas Propriedades do script (GITHUB_TOKEN, o mesmo do Code.gs),
+ * nunca neste código. Ao GitHub (repositório público) vão só o endereço do post, o site com o banner e o
+ * protocolo: nome, e-mail e telefone de quem cadastrou nunca saem da planilha.
  */
 var PARC = {
   REPO: 'collemes/radiocol-monitor',
@@ -77,20 +81,21 @@ function parceirasSincronizar() {
 
       var m = marca.toLowerCase(), decisao = get('Decisão'), pagina = get('Página atual da rádio');
       if (m === 'remover') {
-        if (/^Enviad/.test(envio)) parcEnviar_(sh, row, c, { tipo: 'parceira-remover', post: pagina, id: get('Protocolo') || 'linha-' + row }, 'Retirada no GitHub em');
+        if (/^Enviad/.test(envio)) parcEnviar_(sh, row, c, { tipo: 'parceira-remover', post: pagina, id: (get('Protocolo') || 'linha-' + row).slice(0, 40) }, 'Retirada no GitHub em');
         continue;
       }
       if (m !== PARC.MARCA || /^(Enviad|Retirad)/.test(envio)) continue;
       if (decisao && decisao !== 'Aprovar') continue;              // Pendente, Recusar, Aprovar remoção: não envia
-      if (!/^https?:\/\/(www\.)?radiocol\.com\.br\/.+\.html/i.test(pagina)) {
+      pagina = pagina.split('#')[0].split('?')[0];
+      if (pagina.length > 300 || !/^https?:\/\/(www\.)?radiocol\.com\.br\/[^\s"'<>]+\.html$/i.test(pagina)) {
         if (decisao === 'Aprovar') parcSit_(sh, row, c, 'Aguardando: cole o endereço do post em "Página atual da rádio"');
         continue;
       }
-      if (!/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(banner)) {
+      if (banner.length > 400 || !/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(banner)) {
         parcSit_(sh, row, c, 'Falta o endereço do site com o banner');
         continue;
       }
-      parcEnviar_(sh, row, c, { tipo: 'parceira', post: pagina, banner: banner, id: get('Protocolo') || 'linha-' + row }, 'Enviada ao GitHub em');
+      parcEnviar_(sh, row, c, { tipo: 'parceira', post: pagina, banner: banner, id: (get('Protocolo') || 'linha-' + row).slice(0, 40) }, 'Enviada ao GitHub em');
     }
   } finally {
     lock.releaseLock();
