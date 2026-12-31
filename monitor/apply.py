@@ -154,7 +154,7 @@ async def main():
 
 def aplicar_parceira(req, tipo):
     """Webradio parceira (marcação webradio-parceira na planilha): grava/retira em data/parceiras.json.
-    O robô (monitor.parceiras) confere todo dia se o site ainda mostra o banner do Radiocol."""
+    O robô (monitor.parceiras) confere 1 vez por semana se o site ainda mostra o banner do Radiocol."""
     post = (req.get("post") or "").strip()
     p = urlparse(post)
     if not re.fullmatch(r"(www\.)?radiocol\.com\.br", p.netloc.lower()) or not p.path.endswith(".html"):

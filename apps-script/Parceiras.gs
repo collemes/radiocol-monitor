@@ -10,7 +10,7 @@
  * 1. Linha que veio do cadastro de webradio parceira (página /p/cadastrar-radio.html, seção Parceria)
  *    ganha a marcação "webradio-parceira" e o endereço do site com o banner, nas colunas novas.
  * 2. Quando a linha está aprovada (Decisão = Aprovar) e a coluna "Página atual da rádio" tem o endereço
- *    do post no Radiocol, envia ao GitHub. O robô passa a conferir o banner todo dia.
+ *    do post no Radiocol, envia ao GitHub. O robô passa a conferir o banner 1 vez por semana.
  *    Para marcar uma rádio que já está no site: crie uma linha com "Página atual da rádio",
  *    "webradio-parceira" e "Site com o banner" (Decisão pode ficar vazia).
  * 3. Para tirar uma parceira da conferência: escreva "remover" na coluna "Webradio parceira".

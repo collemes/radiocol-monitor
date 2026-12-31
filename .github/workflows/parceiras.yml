@@ -1,10 +1,10 @@
 name: Banner das webradios parceiras
 
-# Confere todo dia se o site de cada webradio parceira (data/parceiras.json) ainda mostra o banner do Radiocol.
+# Confere 1 vez por semana se o site de cada webradio parceira (data/parceiras.json) ainda mostra o banner do Radiocol.
 # Só avisa (e-mail + resumo). Excluir dos diretórios e redirecionar o endereço continua sendo feito no Blogger.
 on:
   schedule:
-    - cron: "41 12 * * *"     # todo dia às 09:41 (horário de Brasília)
+    - cron: "41 12 * * 1"     # toda segunda-feira às 09:41 (horário de Brasília)
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
       - name: Conferir os banners
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://www.radiocol.com.br' }}
-          PARCEIRAS_CONFIRMA: ${{ vars.PARCEIRAS_CONFIRMA || '3' }}
+          PARCEIRAS_CONFIRMA: ${{ vars.PARCEIRAS_CONFIRMA || '2' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}

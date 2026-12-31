@@ -7,7 +7,7 @@ Regras:
 - banner encontrado = link para radiocol.com.br ou imagem de um dos logos dos banners do Radiocol;
 - a página é lida direto e, se o banner não aparecer, de novo no navegador (sites montados por script);
 - site que não abre (bloqueio, erro, tempo esgotado) NÃO conta como banner ausente: conta à parte;
-- só vira "sem banner" depois de PARCEIRAS_CONFIRMA dias seguidos sem banner (padrão 3);
+- roda 1 vez por semana; só vira "sem banner" depois de PARCEIRAS_CONFIRMA verificações seguidas sem banner (padrão 2);
 - o robô só avisa (e-mail + resumo no Actions). Excluir dos diretórios e redirecionar é com você no Blogger.
 Uso: python -m monitor.parceiras
 """
@@ -26,8 +26,8 @@ from .notify import send_email
 from .rede import ConectorSeguro, ip_para_conexao
 from .run import load, save, today
 
-CONFIRMA = int(os.environ.get("PARCEIRAS_CONFIRMA", "3"))        # dias seguidos sem banner
-ERRO_AVISO = int(os.environ.get("PARCEIRAS_ERRO_AVISO", "7"))    # dias seguidos sem conseguir abrir o site
+CONFIRMA = int(os.environ.get("PARCEIRAS_CONFIRMA", "2"))        # verificações seguidas sem banner
+ERRO_AVISO = int(os.environ.get("PARCEIRAS_ERRO_AVISO", "3"))    # verificações seguidas sem conseguir abrir o site
 MAX_BYTES = 4 * 1024 * 1024
 # logos usados nos banners e selos (hospedados no Blogger)
 LOGOS = ("AVvXsEikOFEb3kMkWbw2hN9nJ1nzu8j63vYC1Qa3PsTFLwIBa3y9d0EZiIe3a86cYy7l",
@@ -131,7 +131,7 @@ async def conferir(session, nav, url):
 
 
 def atualizar(est, res, hoje):
-    """Aplica o resultado do dia ao estado da parceira. Conta no máximo 1 vez por dia."""
+    """Aplica o resultado ao estado da parceira. Conta no máximo 1 vez por dia (rodar 2x no mesmo dia não acelera o alerta)."""
     novo_dia = est.get("ultima") != hoje
     est["ultima"], est["motivo"] = hoje, res["motivo"]
     if res["r"] == "ok":
@@ -199,7 +199,7 @@ def relatorio(lista, estado, posts, hoje):
                 novas_inac.append(path)
     linhas = []
     if sem:
-        linhas.append(f"<h3>🔴 Sem o banner do Radiocol há {CONFIRMA}+ dias ({len(sem)})</h3>"
+        linhas.append(f"<h3>🔴 Sem o banner do Radiocol em {CONFIRMA}+ verificações seguidas ({len(sem)})</h3>"
                       "<p>Pela regra da parceria: excluir dos diretórios e redirecionar o endereço. "
                       "O robô não mexe no Blogger.</p><table border=1 cellpadding=5 style='border-collapse:collapse'>"
                       "<tr><th>Rádio no Radiocol</th><th>Site com o banner</th><th>Desde</th><th>Sugestões para redirecionar</th></tr>")
@@ -212,7 +212,7 @@ def relatorio(lista, estado, posts, hoje):
                           f"<td>{s}</td></tr>")
         linhas.append("</table>")
     if inac:
-        linhas.append(f"<h3>🟠 Site não abriu para o robô há {ERRO_AVISO}+ dias ({len(inac)})</h3>"
+        linhas.append(f"<h3>🟠 Site não abriu para o robô em {ERRO_AVISO}+ verificações seguidas ({len(inac)})</h3>"
                       "<p>Não dá para saber se o banner continua. Confira você mesmo.</p><ul>")
         for ent, est in inac:
             linhas.append(f"<li><a href='{_esc(ent.get('banner'))}'>{_esc(ent.get('titulo') or ent['path'])}</a>: "
@@ -221,7 +221,7 @@ def relatorio(lista, estado, posts, hoje):
     resumo = {"parceiras": len(paths),
               "com banner": sum(1 for p in paths if (estado.get(p) or {}).get("situacao") == "ok"),
               "sem banner (confirmado)": len(sem),
-              "conferindo (sem banner há menos dias)": sum(1 for p in paths if (estado.get(p) or {}).get("situacao") == "conferindo"),
+              "conferindo (sem banner na última verificação)": sum(1 for p in paths if (estado.get(p) or {}).get("situacao") == "conferindo"),
               "site não abriu": sum(1 for p in paths if (estado.get(p) or {}).get("situacao") in ("erro", "inacessivel"))}
     titulo = f"Radiocol: {len(sem)} webradio(s) parceira(s) sem banner — {hoje}"
     corpo = (f"<html><head><meta charset=utf-8></head><body style='font-family:Arial;max-width:1000px;margin:auto'>"

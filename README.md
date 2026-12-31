@@ -241,7 +241,7 @@ para outra webradio da mesma cidade, estado ou gênero. **O robô só confere e 
 ```
 Cadastro de parceira ──► planilha (coluna "Webradio parceira" = webradio-parceira)
       ──► você aprova e cola o post em "Página atual da rádio" ──► GitHub: data/parceiras.json
-      ──► todo dia 09:41: robô abre o site com o banner ──► 3 dias seguidos sem banner = e-mail
+      ──► toda segunda 09:41: robô abre o site com o banner ──► 2 verificações seguidas sem banner = e-mail
 ```
 
 - **Planilha**: `apps-script/Parceiras.gs` é um arquivo a mais no Apps Script da planilha (não substitui o
@@ -255,8 +255,8 @@ Cadastro de parceira ──► planilha (coluna "Webradio parceira" = webradio-p
   - Banner encontrado = link para radiocol.com.br ou imagem de um dos logos dos banners. Se não aparecer na
     leitura simples, abre a página no navegador (sites montados por script).
   - Site que não abre (bloqueio a robôs dos EUA, erro, tempo esgotado) **não** conta como banner ausente.
-    Depois de 7 dias sem abrir, avisa para você conferir.
-  - 3 dias seguidos sem banner (variável `PARCEIRAS_CONFIRMA`) = e-mail com sugestões de webradios no ar da mesma
+    Depois de 3 verificações seguidas sem abrir, avisa para você conferir.
+  - 2 verificações seguidas sem banner (variável `PARCEIRAS_CONFIRMA`) = e-mail com sugestões de webradios no ar da mesma
     cidade, do mesmo estado ou do mesmo gênero para o redirecionamento. Avisa uma vez; volta a avisar se o banner
     voltar e sair de novo.
   - Estado em `data/parceiras_estado.json`. Teste local: `python tests/test_parceiras.py`.

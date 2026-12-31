@@ -9,7 +9,7 @@ import tempfile
 
 TMP = tempfile.mkdtemp()
 P = 8781
-os.environ.update(DATA_DIR=f"{TMP}/data", PUBLIC_DIR=f"{TMP}/docs", PERMITIR_REDE_LOCAL="1",
+os.environ.update(PARCEIRAS_CONFIRMA="2", PARCEIRAS_ERRO_AVISO="3", DATA_DIR=f"{TMP}/data", PUBLIC_DIR=f"{TMP}/docs", PERMITIR_REDE_LOCAL="1",
                   DRY_RUN_EMAIL="1", USE_BROWSER="0")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
@@ -79,14 +79,14 @@ async def main():
     ok(lista["/2020/01/ouvir-a.html"]["titulo"] == "Rádio A" and lista["/2020/01/ouvir-a.html"]["post_id"] == "1", "liga ao post conhecido")
     ok(lista["/2020/01/ouvir-d.html"]["post_id"] == "", "post novo (ainda não lido) também é aceito")
 
-    for dia in ("2027-01-01", "2027-01-02", "2027-01-02", "2027-01-03", "2027-01-04"):
+    for dia in ("2027-01-01", "2027-01-08", "2027-01-08", "2027-01-15"):
         await parceiras.main(hoje=dia, usar_navegador=False)
     est = load(f"{TMP}/data/parceiras_estado.json", {})
     a, b, c, d = (est[p] for p in casos)
-    ok(a["situacao"] == "sem_banner" and a["ausente_seguidas"] == 3, f"banner retirado: sem_banner após 3 dias ({a})")
-    ok(a["ausente_desde"] == "2027-01-02", "conta 1 vez por dia (duas execuções no mesmo dia)")
+    ok(a["situacao"] == "sem_banner" and a["ausente_seguidas"] == 2, f"banner retirado: sem_banner após 2 verificações ({a})")
+    ok(a["ausente_desde"] == "2027-01-08", "conta 1 vez por dia (duas execuções no mesmo dia)")
     ok(b["situacao"] == "ok", f"só a imagem do logo conta como banner ({b['motivo']})")
-    ok(c["situacao"] == "erro" and c.get("ausente_seguidas", 0) == 0, "site bloqueado não conta como banner ausente")
+    ok(c["situacao"] == "inacessivel" and c.get("ausente_seguidas", 0) == 0, "site bloqueado não conta como banner ausente (3 vezes = aviso à parte)")
     ok(d["situacao"] == "sem_banner", "link parecido (radiocol.com.br.golpe.net) não conta")
     ok(a.get("avisado") == "sem_banner", "aviso registrado (não repete no dia seguinte)")
     html_ = open(f"{TMP}/data/email_preview.html", encoding="utf-8").read()
@@ -94,7 +94,7 @@ async def main():
 
     r = aplicar({"id": "R-z", "tipo": "parceira-remover", "post": "https://www.radiocol.com.br/2020/01/ouvir-a.html"})
     ok(r.returncode == 0 and "/2020/01/ouvir-a.html" not in load(f"{TMP}/data/parceiras.json", {}), "remover tira da lista")
-    await parceiras.main(hoje="2027-01-05", usar_navegador=False)
+    await parceiras.main(hoje="2027-01-22", usar_navegador=False)
     ok("/2020/01/ouvir-a.html" not in load(f"{TMP}/data/parceiras_estado.json", {}), "remover tira do estado")
     await runner.cleanup()
     print("Tudo certo.")
