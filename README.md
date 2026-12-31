@@ -232,6 +232,35 @@ Formulário do site ──► Apps Script ──► Planilha Google (privada) �
 Se você acrescentar campos ao formulário, inclua o `name` deles em `CAMPOS` ou `ROTULOS` no início do
 `Code.gs`.
 
+## Webradios parceiras: conferência do banner (31/12/2026)
+
+Webradio parceira = coloca o banner do Radiocol no site e se cadastra pela seção "Parceria" de
+/p/cadastrar-radio.html. Se o banner sair, a regra é excluir dos diretórios e redirecionar o endereço
+para outra webradio da mesma cidade, estado ou gênero. **O robô só confere e avisa; quem exclui e redireciona é você.**
+
+```
+Cadastro de parceira ──► planilha (coluna "Webradio parceira" = webradio-parceira)
+      ──► você aprova e cola o post em "Página atual da rádio" ──► GitHub: data/parceiras.json
+      ──► todo dia 09:41: robô abre o site com o banner ──► 3 dias seguidos sem banner = e-mail
+```
+
+- **Planilha**: `apps-script/Parceiras.gs` é um arquivo a mais no Apps Script da planilha (não substitui o
+  `Code.gs`). Instalação: no editor, + > Script, nome "Parceiras", cole, salve, execute `parceirasConfigurar`
+  uma vez. Cria as colunas "Webradio parceira", "Site com o banner" e "Parceria no GitHub" e um gatilho de 10 em 10 min.
+  - Linha do formulário de parceria ganha `webradio-parceira` sozinha. Depois de "Aprovar" e de colar o endereço do
+    post em "Página atual da rádio", vai ao GitHub.
+  - Rádio que já está no site: linha nova com "Página atual da rádio", `webradio-parceira` e "Site com o banner".
+  - Para parar de conferir: escreva `remover` em "Webradio parceira". Para reenviar: apague "Parceria no GitHub".
+- **Robô**: `monitor/parceiras.py`, workflow *Banner das webradios parceiras* (também tem o botão Run workflow).
+  - Banner encontrado = link para radiocol.com.br ou imagem de um dos logos dos banners. Se não aparecer na
+    leitura simples, abre a página no navegador (sites montados por script).
+  - Site que não abre (bloqueio a robôs dos EUA, erro, tempo esgotado) **não** conta como banner ausente.
+    Depois de 7 dias sem abrir, avisa para você conferir.
+  - 3 dias seguidos sem banner (variável `PARCEIRAS_CONFIRMA`) = e-mail com sugestões de webradios no ar da mesma
+    cidade, do mesmo estado ou do mesmo gênero para o redirecionamento. Avisa uma vez; volta a avisar se o banner
+    voltar e sair de novo.
+  - Estado em `data/parceiras_estado.json`. Teste local: `python tests/test_parceiras.py`.
+
 ## Dados do município (IBGE)
 
 Toda segunda-feira, `scripts/coletar_ibge.py` lê no SIDRA (IBGE) os 7 indicadores dos 5.571 municípios e grava em

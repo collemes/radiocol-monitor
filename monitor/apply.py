@@ -22,7 +22,7 @@ from .notify import write_public
 from .rede import ConectorSeguro
 from .run import load, save, today
 
-ALLOWED = {"id", "tipo", "post", "post_id", "stream", "whatsapp", "telefone", "nota"}
+ALLOWED = {"id", "tipo", "post", "post_id", "stream", "whatsapp", "telefone", "nota", "banner"}
 
 
 def fail(msg):
@@ -43,6 +43,12 @@ def validate(req):
     for k, v in req.items():
         if not isinstance(v, str) or len(v) > 500:
             fail(f"campo inválido: {k}")
+    if req.get("banner"):
+        u = req["banner"].strip()
+        p = urlparse(u)
+        if p.scheme not in ("http", "https") or "." not in p.netloc or re.search(r"[\s<>\"']", u):
+            fail(f"endereço do site com o banner inválido: {u!r}")
+        req["banner"] = u
     if req.get("stream"):
         u = req["stream"].strip()
         p = urlparse(u)
@@ -82,6 +88,8 @@ async def main():
         fail("REQUEST_JSON deve ser um objeto")
     req = validate(req)
     tipo = (req.get("tipo") or "atualizar").lower()
+    if tipo.startswith("parceira"):
+        return aplicar_parceira(req, tipo)
 
     state_path = os.path.join(config.DATA_DIR, "state.json")
     state = load(state_path, {"posts": {}})
@@ -140,6 +148,39 @@ async def main():
 
     text = f"✅ Solicitação {req.get('id', '')} aplicada em **{rec.get('title')}** ({rec.get('url')})\n\n" + \
            "\n".join(f"- {m}" for m in msgs)
+    print(text)
+    _summary(text)
+
+
+def aplicar_parceira(req, tipo):
+    """Webradio parceira (marcação webradio-parceira na planilha): grava/retira em data/parceiras.json.
+    O robô (monitor.parceiras) confere todo dia se o site ainda mostra o banner do Radiocol."""
+    post = (req.get("post") or "").strip()
+    p = urlparse(post)
+    if not re.fullmatch(r"(www\.)?radiocol\.com\.br", p.netloc.lower()) or not p.path.endswith(".html"):
+        fail(f"página da rádio no Radiocol inválida: {post!r}")
+    state = load(os.path.join(config.DATA_DIR, "state.json"), {"posts": {}})
+    pid, rec = find_post(state.get("posts", {}), req)
+    path = (rec or {}).get("path") or p.path
+    arq = os.path.join(config.DATA_DIR, "parceiras.json")
+    dados = load(arq, {})
+    dados.setdefault("_info", "Webradios parceiras (marcação webradio-parceira na planilha de solicitações). "
+                              "O robô confere o banner todo dia (monitor/parceiras.py).")
+    if tipo == "parceira-remover":
+        if dados.pop(path, None) is None:
+            fail(f"parceira não encontrada: {path}")
+        msg = f"parceria retirada: {path} (o robô deixa de conferir o banner)"
+    else:
+        if not req.get("banner"):
+            fail("falta o endereço do site com o banner")
+        ent = dados.get(path) or {"desde": today()}
+        ent.update(post=f"{config.SITE_URL}{path}", post_id=pid or "", titulo=(rec or {}).get("title", ""),
+                   banner=req["banner"], solicitacao=req.get("id", ""), atualizado=today())
+        dados[path] = ent
+        msg = f"webradio-parceira: {ent['titulo'] or path} — banner em {req['banner']}" + \
+              ("" if rec else " (post ainda não lido pelo robô; tudo bem se for novo)")
+    save(arq, dados)
+    text = f"✅ Solicitação {req.get('id', '')}: {msg}"
     print(text)
     _summary(text)
 
