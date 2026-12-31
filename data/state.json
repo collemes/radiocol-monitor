@@ -24258,7 +24258,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Manaus",
     "am"
@@ -24270,14 +24270,14 @@
    "post_link_versao": "2026-12-30T16:08:59.945-03:00",
    "post_stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "post_updated": "2026-12-30T16:08:59.945-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-27",
    "sites": [
     "https://radioriomarfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "title": "Ouvir a Rádio Rio Mar FM 103,5 de Manaus AM",
    "url": "https://www.radiocol.com.br/2020/10/ouvir-radio-rio-mar-fm-1035-de-manaus-am-ao-vivo.html"
@@ -25192,7 +25192,7 @@
     "São Luís"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "São Luís",
     "ma"
@@ -25204,7 +25204,7 @@
    "post_link_versao": "2026-12-28T21:27:44.024-03:00",
    "post_stream": "https://84398c.ha.azioncdn.net/primary/radio105_5fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:44.024-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -25215,7 +25215,7 @@
     "http://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_sao_luiz/saoluis",
    "title": "Ouvir a Rede Aleluia FM 105,5 de São Luís MA",
    "url": "https://www.radiocol.com.br/2016/11/ouvir-rede-aleluia-fm-1055-de-sao-luis.html"
@@ -26852,6 +26852,7 @@
    "busca_dir": "2026-12-31: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "fail_count": 0,
    "first_seen": "2026-12-31",
+   "http_only": false,
    "id": "1318004239977058754",
    "labels": [
     "Capitão Leônidas Marques",
@@ -26859,6 +26860,7 @@
     "PR"
    ],
    "last_check": "2026-12-31",
+   "last_ok": "2026-12-31",
    "loc": [
     "Capitão Leônidas Marques",
     "pr"
@@ -26870,7 +26872,7 @@
    "post_link_versao": "2026-12-31T11:54:23.337-03:00",
    "post_stream": "https://stream.jmhost.com.br/listen/sancapit/radio",
    "post_updated": "2026-12-31T11:54:23.337-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -26882,7 +26884,7 @@
     "https://sidra.ibge.gov.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/listen/sancapit/radio",
    "title": "Ouvir a Rádio SAN FM 106,3 de Capitão Leônidas Marques PR",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-san-fm-106-3-de-capitao-leonidas-marques-pr.html"
@@ -27053,7 +27055,7 @@
     "Santa Luzia do Paruá"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Santa Luzia do Paruá",
     "ma"
@@ -27065,7 +27067,7 @@
    "post_link_versao": "2026-12-25T11:22:00.115-03:00",
    "post_stream": "https://stream.jmhost.com.br/listen/redesucessof/radio",
    "post_updated": "2026-12-25T11:22:00.115-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -27076,7 +27078,7 @@
     "https://redesucessofm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/listen/redesucessof/radio",
    "title": "Ouvir a Rádio Sucesso FM 93,3 de Santa Luzia do Paruá MA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-sucesso-fm-93-3-de-santa-luzia-do-parua-ma.html"
@@ -28833,7 +28835,7 @@
     "São José do Rio Preto"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "São José do Rio Preto",
     "sp"
@@ -28845,14 +28847,14 @@
    "post_link_versao": "2026-12-28T21:02:39.276-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_preto/so-riopreto",
    "post_updated": "2026-12-28T21:02:39.276-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_preto/so-riopreto",
    "title": "Ouvir a Rede Aleluia FM 97,1 de São José do Rio Preto SP",
    "url": "https://www.radiocol.com.br/2022/08/ouvir-rede-aleluia-fm-971-de-sao-jose-do-rio-preto-sp-ao-vivo-e-online.html"
@@ -29326,7 +29328,7 @@
     "Popular"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Assaré",
     "ce"
@@ -29338,11 +29340,11 @@
    "post_link_versao": "2026-12-23T20:42:42.061-03:00",
    "post_stream": "https://stream.jmhost.com.br/listen/cultura_assare/radio",
    "post_updated": "2026-12-23T20:42:42.061-03:00",
-   "reason": "o site de outras rádios deste servidor ainda toca nele, e ele não responde a nenhuma para o robô (fora do Brasil) — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/listen/cultura_assare/radio",
    "title": "Ouvir a Rádio Cultura FM 105,3 de Assaré CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cultura-fm-105-3-de-assare-ce.html"
@@ -31162,7 +31164,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-28",
    "buscas_vazias": 4,
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "1535468961873441375",
    "labels": [
@@ -31509,7 +31511,7 @@
   },
   "1557984140072869384": {
    "alerted": "2026-12-14",
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "1557984140072869384",
    "labels": [
@@ -31846,9 +31848,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-musical-fm-89-5-de-iconha-es.html"
   },
   "1573808487538459427": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 4,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1573808487538459427",
@@ -32568,7 +32571,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Belo Horizonte",
     "mg"
@@ -32580,14 +32583,14 @@
    "post_link_versao": "2026-12-30T13:27:26.069-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belo_horizonte/rd_belohorizonte",
    "post_updated": "2026-12-30T13:27:26.069-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belo_horizonte/rd_belohorizonte",
    "title": "Ouvir a Rede Aleluia FM 90,7 de Belo Horizonte MG",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-90-7-de-belo-horizonte-mg.html"
@@ -33457,8 +33460,9 @@
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-itabaiana-fm-1051-de-itabaiana-pb-ao-vivo.html"
   },
   "1651565296518232667": {
+   "alerted": "2026-12-31",
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -33896,7 +33900,7 @@
   "1664489794677251995": {
    "alerted": "2026-12-21",
    "editado_em": "2026-11-19",
-   "fail_count": 23,
+   "fail_count": 24,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -34030,10 +34034,9 @@
    "url": "https://www.radiocol.com.br/2022/01/ouvir-radio-voz-fm-919-de-coronel-vivida-pr-ao-vivo-e-online.html"
   },
   "1667018505918227959": {
-   "alerted": "2026-12-28",
    "busca_vazia_em": "2026-12-28",
    "buscas_vazias": 3,
-   "fail_count": 7,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1667018505918227959",
@@ -34045,7 +34048,7 @@
     "Três Lagoas"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-27",
+   "last_ok": "2026-12-31",
    "loc": [
     "Três Lagoas",
     "ms"
@@ -34057,7 +34060,7 @@
    "post_link_versao": "2026-12-28T23:38:23.239-03:00",
    "post_stream": "https://cast2.hoost.com.br:20021/stream",
    "post_updated": "2026-12-28T23:38:23.239-03:00",
-   "reason": "sem conexão (ConnectionRefusedError)",
+   "reason": "ok",
    "search_tried": "2026-12-28",
    "site_checked": "2026-12-28",
    "site_fora": "HTTP 403",
@@ -34065,7 +34068,7 @@
     "https://www.difusoratreslagoas.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast2.hoost.com.br:20021/stream",
    "title": "Ouvir a Rádio Difusora FM 99,5 de Três Lagoas MS",
    "url": "https://www.radiocol.com.br/2019/05/ouvir-radio-difusora-fm-995-de-tres-lagoas-ms-online.html"
@@ -34916,9 +34919,9 @@
    "url": "https://www.radiocol.com.br/2014/11/ouvir-radio-encantadas-fm-889-de.html"
   },
   "1721537850122044892": {
-   "busca_vazia_em": "2026-12-01",
-   "buscas_vazias": 2,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 3,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1721537850122044892",
@@ -34940,15 +34943,15 @@
    "post_link_versao": "2026-12-28T21:18:18.814-03:00",
    "post_stream": "https://casthttps.suaradionanet.net/10402/stream",
    "post_updated": "2026-12-28T21:18:18.814-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-01",
-   "site_checked": "2026-11-29",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
    "sites": [
     "https://radioculturariograndina.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://casthttps.suaradionanet.net/10402/stream",
    "title": "Ouvir a Rádio Cultura Riograndina AM 740 de Rio Grande RS",
    "url": "https://www.radiocol.com.br/2014/05/ouvir-radio-cultura-riograndina-am-740.html"
@@ -35119,7 +35122,7 @@
    "wayback_tried": "2026-11-16"
   },
   "1730696202676448057": {
-   "busca_dir": "2026-11-27: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
+   "busca_dir": "2026-12-31: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
@@ -35143,15 +35146,15 @@
    "post_link_versao": "2026-12-28T21:14:13.104-03:00",
    "post_stream": "https://radio.saopaulo01.com.br:10854/stream",
    "post_updated": "2026-12-28T21:14:13.104-03:00",
-   "reason": "ok",
-   "search_tried": "2026-11-27",
-   "site_checked": "2026-11-27",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "site_novo": "https://massa.com.br/fm",
    "sites": [
     "https://massa.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://radio.saopaulo01.com.br:10854/stream",
    "title": "Ouvir a Rádio Massa FM 103,1 de Nova Mutum MT",
    "url": "https://www.radiocol.com.br/2022/05/ouvir-radio-massa-fm-1031-de-nova-mutum-mt-ao-vivo-e-online.html"
@@ -35297,7 +35300,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Campo Grande",
     "ms"
@@ -35309,14 +35312,14 @@
    "post_link_versao": "2026-12-30T06:51:53.032-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_campo_grande/rd_campogrande",
    "post_updated": "2026-12-30T06:51:53.032-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_campo_grande/rd_campogrande",
    "title": "Ouvir a Rede Aleluia FM 99,1 de Campo Grande MS",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-99-1-de-campo-grande-ms.html"
@@ -35882,7 +35885,7 @@
   },
   "1775844703136565991": {
    "alerted": "2026-12-14",
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "1775844703136565991",
    "labels": [
@@ -36358,7 +36361,7 @@
     "TO"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Arapoema",
     "to"
@@ -36370,7 +36373,7 @@
    "post_link_versao": "2026-12-28T21:06:50.114-03:00",
    "post_stream": "https://stm1.streamproarte.com.br:7088/stream",
    "post_updated": "2026-12-28T21:06:50.114-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "reason": "ok",
    "search_tried": "2026-11-24",
    "site_checked": "2026-12-28",
    "site_fora": "HTTP 403",
@@ -36378,7 +36381,7 @@
     "https://radio93topfmarapoema.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stm1.streamproarte.com.br:7088/stream",
    "title": "Ouvir a Rádio Top FM 93,1 de Arapoema TO",
    "url": "https://www.radiocol.com.br/2020/10/ouvir-radio-top-fm-931-de-arapoema-to-ao-vivo-online.html"
@@ -36735,7 +36738,7 @@
     "RS"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porto Alegre",
     "rs"
@@ -36747,7 +36750,7 @@
    "post_link_versao": "2026-12-29T03:57:58.327-03:00",
    "post_stream": "https://radio.poprock.tech/poprock.mp3",
    "post_updated": "2026-12-29T03:57:58.327-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-19",
    "site_checked": "2026-12-31",
    "site_fora": "tempo esgotado",
@@ -36755,7 +36758,7 @@
     "https://poprock.tech/"
    ],
    "source": "manual",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://radio.poprock.tech/poprock.mp3",
    "title": "Ouvir a Rádio Pop Rock FM 107,1 de Porto Alegre RS",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-pop-rock-fm-107-1-de-porto-alegre-rs.html"
@@ -38416,10 +38419,9 @@
    "url": "https://www.radiocol.com.br/2019/01/ouvir-radio-veredas-fm-885-de-lagoa-da-prata-mg.html"
   },
   "1916087950493973648": {
-   "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 4,
-   "fail_count": 3,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "1916087950493973648",
@@ -38429,7 +38431,7 @@
     "Taguatinga-DF"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-29",
+   "last_ok": "2026-12-31",
    "loc": [
     "Taguatinga",
     "df"
@@ -38441,11 +38443,11 @@
    "post_link_versao": "2026-12-28T21:11:29.421-03:00",
    "post_stream": "https://whd1.webradios.com.br:18516/8516",
    "post_updated": "2026-12-28T21:11:29.421-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-30",
    "sites": [],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://whd1.webradios.com.br:18516/8516",
    "title": "Ouvir a Rádio Mais FM 105,1 de Taguatinga DF",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-a-radio-mais-fm-105-1-do-gama-df-ao-vivo-e-online.html"
@@ -38476,7 +38478,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Ilhéus",
     "ba"
@@ -38488,14 +38490,14 @@
    "post_link_versao": "2026-12-28T21:25:21.450-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/ba_ilheus.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:25:21.450-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_ilheus/ilheus",
    "title": "Ouvir a Rede Aleluia FM 97,9 de Ilhéus BA",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-rede-aleluia-fm-979-de-ilheus-ba-ao-vivo.html"
@@ -38736,7 +38738,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Itabuna",
     "ba"
@@ -38748,14 +38750,14 @@
    "post_link_versao": "2026-12-28T21:27:47.204-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/ba_itabuna.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:47.204-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_itabuna/itabuna",
    "title": "Ouvir a Rede Aleluia FM 96,9 de Itabuna BA",
    "url": "https://www.radiocol.com.br/2012/08/ouvir-rede-aleluia-fm-969-de-itabuna-ao.html"
@@ -39231,7 +39233,7 @@
     "RS"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Rio Grande",
     "rs"
@@ -39243,14 +39245,14 @@
    "post_link_versao": "2026-12-28T21:27:50.292-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/rs_riogrande.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:50.292-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_grande/rd_riogrande",
    "title": "Ouvir a Rede Aleluia FM 92,5 de Rio Grande RS",
    "url": "https://www.radiocol.com.br/2014/05/ouvir-radio-aleluia-fm-925-de-rio.html"
@@ -42184,7 +42186,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Almirante Tamandaré",
     "pr"
@@ -42196,12 +42198,12 @@
    "post_link_versao": "2026-12-29T03:42:10.402-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_curitiba/rd_curitiba",
    "post_updated": "2026-12-29T03:42:10.402-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_tried": "2026-12-16",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_curitiba/rd_curitiba",
    "title": "Ouvir a Rádio Rede Aleluia FM 104,3 de Almirante Tamandaré PR",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-104-3-de-almirante-tamandare-pr.html"
@@ -43039,7 +43041,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Manacapuru",
     "am"
@@ -43051,7 +43053,7 @@
    "post_link_versao": "2026-12-25T03:53:40.903-03:00",
    "post_stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "post_updated": "2026-12-25T03:53:40.903-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-27",
    "site_confirma": {
@@ -43062,7 +43064,7 @@
     "https://radioriomarfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "title": "Ouvir a Rádio Rio Mar FM 98,1 de Manacapuru AM",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rio-mar-fm-98-1-de-manacapuru-am.html"
@@ -44935,7 +44937,7 @@
    "post_link_versao": "2026-12-28T21:18:06.616-03:00",
    "post_stream": "https://appradio.app:8038/live",
    "post_updated": "2026-12-28T21:18:06.616-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — sem conexão (OSError)",
+   "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado",
    "search_tried": "2026-12-25",
    "site_checked": "2026-12-27",
    "site_confirma": {
@@ -46214,7 +46216,7 @@
     "RJ"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Campos dos Goytacazes",
     "rj"
@@ -46223,7 +46225,7 @@
    "post_candidates": [],
    "post_stream": null,
    "post_updated": "2026-12-28T21:27:37.848-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_tried": "2026-11-23",
@@ -46231,7 +46233,7 @@
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post)",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_goytacazes/rd_camposdogoytacazes",
    "title": "Ouvir a Rede Aleluia FM 89,1 de Campos dos Goytacazes RJ",
    "url": "https://www.radiocol.com.br/2020/09/ouvir-radio-aleluia-fm-891-de-campos-dos-goytacazes-rj-ao-vivo.html"
@@ -49457,7 +49459,7 @@
     "Rede_Legislativa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Fortaleza",
     "ce"
@@ -49469,14 +49471,14 @@
    "post_link_versao": "2026-12-28T21:22:56.207-03:00",
    "post_stream": "https://5a7d54e35f9d2.streamlock.net/z405-live/stream/playlist.m3u8",
    "post_updated": "2026-12-28T21:22:56.207-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-30",
    "site_checked": "2026-12-30",
    "sites": [
     "https://www.al.ce.gov.br/"
    ],
    "source": "sucessora: tudoradio: Alece FM (Fortaleza/CE, 96.7 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://streaming.viralmidia.com/hls/stream1/index.m3u8",
    "sucessora": {
     "antigo": "Rádio FM Assembleia 96,7",
@@ -49879,7 +49881,9 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-conquista-fm-97-7-de-ribeirao-preto-sp.html"
   },
   "2555621799175158307": {
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 1,
+   "fail_count": 1,
    "first_seen": "2026-12-30",
    "http_only": false,
    "id": "2555621799175158307",
@@ -49902,10 +49906,11 @@
    "post_link_versao": "2026-12-30T06:28:00.112-03:00",
    "post_stream": "https://webradio.amsolution.com.br/radio/8260/vale",
    "post_updated": "2026-12-30T06:28:00.112-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://webradio.amsolution.com.br/radio/8260/vale",
    "title": "Ouvir a Rádio Vale FM 93,1 de Elesbão Veloso PI",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-vale-fm-93-1-de-elesbao-veloso-pi.html"
@@ -50026,11 +50031,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cultura-fm-997-de-tapera-rs.html"
   },
   "2566786566626018347": {
-   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 5,
    "confianca": 0.95,
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -50057,7 +50061,7 @@
     "PR"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Mangueirinha",
     "pr"
@@ -50071,7 +50075,7 @@
    "post_link_versao": "2026-12-28T21:09:41.297-03:00",
    "post_stream": "https://cast.youngtech.radio.br/listen/araucariamangueirinha/radio",
    "post_updated": "2026-12-28T21:09:41.297-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-25",
    "site_tried": "2026-11-25",
@@ -50079,7 +50083,7 @@
     "http://www.radioaraucaria.com.br/"
    ],
    "source": "radios.com.br: Rádio Araucária FM 95.1 (Mangueirinha/PR, 95.1 FM) — cidade, UF e frequência conferem",
-   "status": "off",
+   "status": "ok",
    "stream": "https://cast.youngtech.radio.br/listen/araucariamangueirinha/radio",
    "title": "Ouvir a Rádio Araucária FM 95,1 de Mangueirinha PR",
    "url": "https://www.radiocol.com.br/2019/12/radio-araucaria-fm-951-de-mangueirinha-pr-online.html",
@@ -50607,7 +50611,7 @@
     "RJ"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Rio de Janeiro",
     "rj"
@@ -50619,14 +50623,14 @@
    "post_link_versao": "2026-12-28T21:27:34.649-03:00",
    "post_stream": "https://74398c.ha.azioncdn.net/primary/radio105fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:34.649-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_janeiro/rj_riodejaneiro",
    "title": "Ouvir a Rede Aleluia FM 105,1 do Rio de Janeiro RJ",
    "url": "https://www.radiocol.com.br/2020/09/ouvir-rede-aleluia-fm-1051-do-rio-de-janeiro-rj-ao-vivo.html"
@@ -52447,7 +52451,7 @@
     "RN"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Natal",
     "rn"
@@ -52461,7 +52465,7 @@
    "post_link_versao": "2026-12-28T21:07:16.049-03:00",
    "post_stream": "https://radios.braviahost.com.br:8000/radio.mp3",
    "post_updated": "2026-12-28T21:07:16.049-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_tried": "2026-11-23",
@@ -52469,7 +52473,7 @@
     "http://www.104fmprazeremouvir.com.br/"
    ],
    "source": "sucessora: tudoradio: Rádio 104 FM (Natal/RN, 104.7 FM) — cidade, UF e frequência conferem",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://radios.braviahost.com.br:8000/radio.mp3",
    "sucessora": {
     "antigo": "Rádio 104 FM 104",
@@ -53691,7 +53695,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Limeira",
     "sp"
@@ -53703,7 +53707,7 @@
    "post_link_versao": "2026-12-30T13:24:18.926-03:00",
    "post_stream": "https://cdn-jornalfm.ciclano.io/proxy/jornalfm/stream",
    "post_updated": "2026-12-30T13:24:18.926-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -53714,7 +53718,7 @@
     "https://www.jornalfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://cdn-jornalfm.ciclano.io/proxy/jornalfm/stream",
    "title": "Ouvir a Rádio Jornal FM 100,7 de Limeira SP",
    "url": "https://www.radiocol.com.br/2012/11/ouvir-radio-jornal-fm-1007-de-limeira.html"
@@ -54249,7 +54253,7 @@
     "SE"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Aracaju",
     "se"
@@ -54261,14 +54265,14 @@
    "post_link_versao": "2026-12-30T06:54:10.266-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_aracaju/rd_aracaju",
    "post_updated": "2026-12-30T06:54:10.266-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_aracaju/rd_aracaju",
    "title": "Ouvir a Rede Aleluia FM 98,1 de Aracaju SE",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-98-1-de-aracaju-se.html"
@@ -54773,7 +54777,7 @@
    "alerted": "2026-12-05",
    "busca_vazia_em": "2026-12-26",
    "buscas_vazias": 5,
-   "fail_count": 60,
+   "fail_count": 61,
    "first_seen": "2026-12-04",
    "id": "2845982161795083279",
    "labels": [
@@ -55793,7 +55797,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Bauru",
     "sp"
@@ -55805,14 +55809,14 @@
    "post_link_versao": "2026-12-30T01:21:01.191-03:00",
    "post_stream": "https://streaming.ei3.com.br/radio/8000/mp3",
    "post_updated": "2026-12-30T01:21:01.191-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.96fmbauru.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://streaming.ei3.com.br/radio/8000/mp3",
    "title": "Ouvir a Rádio 96 FM 96,9 de Bauru SP",
    "url": "https://www.radiocol.com.br/2013/10/ouvir-radio-96-fm-969-de-bauru-ao-vivo.html"
@@ -56185,7 +56189,7 @@
     "Teresina"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Teresina",
     "pi"
@@ -56197,7 +56201,7 @@
    "post_link_versao": "2026-12-28T21:28:15.592-03:00",
    "post_stream": "https://104398c.ha.azioncdn.net/secondary/teresina.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:28:15.592-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -56208,7 +56212,7 @@
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_teresina/rd_teresina",
    "title": "Ouvir a Rede Aleluia FM 94,9 de Teresina PI",
    "url": "https://www.radiocol.com.br/2012/08/ouvir-rede-aleluia-fm-949-de-teresina.html"
@@ -57902,7 +57906,7 @@
    "alerted": "2026-12-31",
    "busca_dir": "2026-11-23: achou radios.com.br: Rádio Estação FM 103.1 FM (Getúlio Vargas/RS, 103.1 FM)",
    "editado_em": "2026-11-26",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -58256,7 +58260,7 @@
     "RN"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Natal",
     "rn"
@@ -58268,11 +58272,11 @@
    "post_link_versao": "2026-12-29T10:40:55.523-03:00",
    "post_stream": "https://radios.braviahost.com.br:2020/stream/clubfmnatal",
    "post_updated": "2026-12-29T10:40:55.523-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://radios.braviahost.com.br:2020/stream/clubfmnatal",
    "title": "Ouvir a Rádio Clube FM 106,3 de Natal RN",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-clube-fm-106-3-de-natal-rn.html"
@@ -59931,7 +59935,7 @@
   },
   "3158286786899756436": {
    "alerted": "2026-12-31",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "3158286786899756436",
@@ -60140,7 +60144,7 @@
     "SC"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Florianópolis",
     "sc"
@@ -60152,14 +60156,14 @@
    "post_link_versao": "2026-12-28T21:28:01.619-03:00",
    "post_stream": "https://194398c.ha.azioncdn.net/primary/radio99_3fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:28:01.619-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_florianopolis/rd_florianopolis",
    "title": "Ouvir a Rede Aleluia FM 99,3 de Florianópolis SC",
    "url": "https://www.radiocol.com.br/2013/07/ouvir-rede-aleluia-fm-993-de.html"
@@ -60417,7 +60421,7 @@
     "RN"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "João Câmara",
     "rn"
@@ -60429,7 +60433,7 @@
    "post_link_versao": "2026-12-28T21:11:46.656-03:00",
    "post_stream": "https://www.89fmonline.com.br/stream",
    "post_updated": "2026-12-28T21:11:46.656-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-28",
    "site_checked": "2026-12-31",
    "site_fora": "tempo esgotado",
@@ -60437,7 +60441,7 @@
     "http://www.89fmonline.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://www.89fmonline.com.br/stream",
    "title": "Ouvir a Rádio 89 FM 89,3 de João Câmara RN",
    "url": "https://www.radiocol.com.br/2017/10/ouvir-radio-89-fm-893-de-joao-camara-rn.html"
@@ -61384,7 +61388,7 @@
    "alerted": "2026-12-31",
    "conferido_radiocol": "2026-12-17",
    "confianca": 1.0,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -61653,7 +61657,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Fortaleza",
     "ce"
@@ -61665,14 +61669,14 @@
    "post_link_versao": "2026-12-29T14:46:52.668-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_fortaleza/fortaleza",
    "post_updated": "2026-12-29T14:46:52.668-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_fortaleza/fortaleza",
    "title": "Ouvir a Rádio Uirapuru FM 90,3 (Rede Aleluia) de Fortaleza CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-uirapuru-fm-90-3-rede-aleluia-de-fortaleza-ce.html"
@@ -62337,15 +62341,15 @@
    "post_link_versao": "2026-12-28T21:28:32.415-03:00",
    "post_stream": "https://server02.srvsh.com.br:28686/stream",
    "post_updated": "2026-12-28T21:28:32.415-03:00",
-   "reason": "ok",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
    "search_tried": "2026-12-30",
-   "site_checked": "2026-12-24",
+   "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
    "sites": [
     "https://esperanca.net/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://server02.srvsh.com.br:28686/stream",
    "title": "Ouvir a Web Rádio Esperança de Mombaça CE",
    "url": "https://www.radiocol.com.br/2020/07/ouvir-web-radio-esperanca-de-mombaca-ce-ao-vivo.html"
@@ -62548,7 +62552,7 @@
   "3306875416815057410": {
    "busca_dir": "2026-11-23: achou tudoradio: Nova Onda (Aracruz/ES, 101.9 FM)",
    "editado_em": "2026-11-26",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -62579,15 +62583,14 @@
    "post_link_versao": "2026-12-30T13:16:14.268-03:00",
    "post_stream": "https://virtues.live:8074/stream",
    "post_updated": "2026-12-30T13:16:14.268-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-06",
-   "site_checked": "2026-12-06",
-   "site_fora": "sem conexão",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "https://www.novaonda.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://virtues.live:8074/stream",
    "title": "Ouvir a Rádio Nova Onda FM 101,9 de Aracruz ES",
    "url": "https://www.radiocol.com.br/2020/01/ouvir-radio-nova-onda-fm-1019-de-aracruz-es-online.html"
@@ -63488,7 +63491,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Salvador",
     "ba"
@@ -63500,7 +63503,7 @@
    "post_link_versao": "2026-12-21T22:58:27.575-03:00",
    "post_stream": "https://stm1.voxplayer.com.br:6690/;",
    "post_updated": "2026-12-21T22:58:27.575-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "reason": "ok",
    "search_tried": "2026-12-07",
    "site_checked": "2026-12-31",
    "site_fora": "HTTP 500",
@@ -63508,7 +63511,7 @@
     "https://www.estacaopopnews.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stm1.voxplayer.com.br:6690/;",
    "title": "Ouvir a Web Rádio Estação Pop News de Salvador BA",
    "url": "https://www.radiocol.com.br/2020/05/ouvr-web-radio-estacao-pop-news-de-salvador-ba-ao-vivo.html"
@@ -64606,7 +64609,7 @@
    "post_link_versao": "2026-12-28T21:06:47.803-03:00",
    "post_stream": "https://player.radiopazpalmas.com.br/stream",
    "post_updated": "2026-12-28T21:06:47.803-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
@@ -66226,7 +66229,7 @@
     "SC"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porto Belo",
     "sc"
@@ -66238,14 +66241,14 @@
    "post_link_versao": "2026-12-29T03:47:15.350-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_balneirio_camboriu/rd_balneariocamboriu",
    "post_updated": "2026-12-29T03:47:15.350-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_balneirio_camboriu/rd_balneariocamboriu",
    "title": "Ouvir a Rede Aleluia FM 95,5 de Porto Belo SC",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-95-5-de-porto-belo-sc.html"
@@ -66946,7 +66949,7 @@
     "Tefé"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Tefé",
     "am"
@@ -66958,14 +66961,14 @@
    "post_link_versao": "2026-12-28T21:27:25.674-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/8340/;stream/1",
    "post_updated": "2026-12-28T21:27:25.674-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.radioruraltefe.com.br/"
    ],
    "source": "site oficial (radioruraltefe.com.br) — tocou no navegador [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/8340/radio",
    "title": "Ouvir a Rádio Rural FM 93,9 de Tefé AM",
    "url": "https://www.radiocol.com.br/2016/09/ouvir-radio-educacao-rural-am-1270-de.html"
@@ -67142,7 +67145,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Belém",
     "pa"
@@ -67154,7 +67157,7 @@
    "post_link_versao": "2026-12-28T21:27:42.356-03:00",
    "post_stream": "https://204398c.ha.azioncdn.net/primary/radio98_5fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:42.356-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -67165,7 +67168,7 @@
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belem/rd_belem",
    "title": "Ouvir a Rede Aleluia FM 98,5 de Belém PA",
    "url": "https://www.radiocol.com.br/2016/10/ouvir-rede-aleluia-fm-985-de-belem-pa.html"
@@ -67650,7 +67653,7 @@
     "RO"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porto Velho",
     "ro"
@@ -67662,14 +67665,14 @@
    "post_link_versao": "2026-12-30T07:05:10.836-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_porto_velho/rd_portovelho",
    "post_updated": "2026-12-30T07:05:10.836-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_porto_velho/rd_portovelho",
    "title": "Ouvir a Rede Aleluia FM 104,5 de Porto Velho RO",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-104-5-de-porto-velho-ro.html"
@@ -67690,7 +67693,7 @@
     "Salvador"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Salvador",
     "ba"
@@ -67702,14 +67705,14 @@
    "post_link_versao": "2026-12-29T11:43:19.106-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_salvador/rd_salvador",
    "post_updated": "2026-12-29T11:43:19.106-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_salvador/rd_salvador",
    "title": "Ouvir a Rede Aleluia FM 95,9 de Salvador BA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-95-9-de-salvador-ba.html"
@@ -67931,7 +67934,7 @@
   },
   "3608901097699899228": {
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -67950,7 +67953,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Ibitinga",
     "sp"
@@ -67962,7 +67965,7 @@
    "post_link_versao": "2026-12-30T01:25:09.377-03:00",
    "post_stream": "https://stm17.srvstm.com:7828/stream",
    "post_updated": "2026-12-30T01:25:09.377-03:00",
-   "reason": "sem conexão (ConnectionRefusedError)",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "HTTP 403",
@@ -67970,7 +67973,7 @@
     "https://www.portalternurafm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://stm17.srvstm.com:7828/stream",
    "title": "Ouvir a Rádio Ternura FM 99,3 de Ibitinga SP",
    "url": "https://www.radiocol.com.br/2013/05/ouvir-radio-ternura-fm-993-de-ibitinga.html"
@@ -69471,7 +69474,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Redenção",
     "pa"
@@ -69483,14 +69486,14 @@
    "post_link_versao": "2026-12-29T23:00:00.113-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/8060/;",
    "post_updated": "2026-12-29T23:00:00.113-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://boasnovas.net/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/8060/;",
    "title": "Ouvir a Rádio Boas Novas FM 90,9 de Redenção PA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-boas-novas-fm-90-9-de-redencao-pa.html"
@@ -71111,9 +71114,10 @@
    "url": "https://www.radiocol.com.br/2019/06/ouvir-radio-alvorada-fm-1063-de-londrina-pr-online.html"
   },
   "3757341933810617851": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 4,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-12-13",
    "http_only": false,
    "id": "3757341933810617851",
@@ -72085,7 +72089,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Maceió",
     "al"
@@ -72097,14 +72101,14 @@
    "post_link_versao": "2026-12-28T21:28:03.300-03:00",
    "post_stream": "https://54398c.ha.azioncdn.net/primary/radio100_3fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:28:03.300-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post)",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_alagoas/Alagoas",
    "title": "Ouvir a Rede Aleluia FM 100,3 de Maceió AL",
    "url": "https://www.radiocol.com.br/2012/08/ouvir-rede-aleluia-fm-1003-de-maceio-ao.html"
@@ -72760,7 +72764,7 @@
    "post_link_versao": "2026-12-29T18:01:26.610-03:00",
    "post_stream": "https://radio01.kingcast.com.br:7128/stream",
    "post_updated": "2026-12-29T18:01:26.610-03:00",
-   "reason": "ok",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-29",
    "site_fora": "domínio não existe mais",
@@ -72768,7 +72772,7 @@
     "https://vidafm891.com.br/"
    ],
    "source": "Shoutcast em https (mesmo servidor e porta)",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://radio01.kingcast.com.br:7128/;",
    "title": "Ouvir a Rádio Vida FM 89,1 de Porto Ferreira SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-vida-fm-891-de-porto.html"
@@ -73313,7 +73317,7 @@
     "são José dos Campos"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "São José dos Campos",
     "sp"
@@ -73325,14 +73329,14 @@
    "post_link_versao": "2026-12-30T07:37:52.790-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_sj_campos/rd_sjosedoscampos",
    "post_updated": "2026-12-30T07:37:52.790-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_sj_campos/rd_sjosedoscampos",
    "title": "Ouvir a Rede Aleluia FM 99,7 de São José dos Campos SP",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-99-7-de-sao-jose-dos-campos-sp.html"
@@ -74221,7 +74225,7 @@
     "São Sebastião"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "São Sebastião",
     "sp"
@@ -74233,14 +74237,14 @@
    "post_link_versao": "2026-12-30T05:35:49.400-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_caraguatatuba/rd_caraguatuba",
    "post_updated": "2026-12-30T05:35:49.400-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_caraguatatuba/rd_caraguatuba",
    "title": "Ouvir a Rede Aleluia FM 102,7 de São Sebastião SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-102-7-de-sao-sebastiao-sp.html"
@@ -74565,7 +74569,7 @@
     "Volta Redonda"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Volta Redonda",
     "rj"
@@ -74577,14 +74581,14 @@
    "post_link_versao": "2026-12-28T21:28:18.673-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/rj_voltaredonda.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:28:18.673-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_volta_redonda/rd_voltaredonda",
    "title": "Ouvir a Rede Aleluia FM 101,5 de Volta Redonda RJ",
    "url": "https://www.radiocol.com.br/2017/01/ouvir-rede-aleluia-fm-1015-de-volta.html"
@@ -74615,7 +74619,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Itacoatiara",
     "am"
@@ -74627,7 +74631,7 @@
    "post_link_versao": "2026-12-25T03:53:31.601-03:00",
    "post_stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "post_updated": "2026-12-25T03:53:31.601-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-27",
    "site_confirma": {
@@ -74638,7 +74642,7 @@
     "https://radioriomarfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "title": "Ouvir a Rádio Rio Mar FM 91,7 de Itacoatiara AM",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rio-mar-fm-91-7-de-itacoatiara-am.html"
@@ -75601,7 +75605,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-28",
    "buscas_vazias": 4,
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "3973684843102402970",
    "labels": [
@@ -77362,7 +77366,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Campos dos Goytacazes",
     "rj"
@@ -77374,7 +77378,7 @@
    "post_link_versao": "2026-12-28T21:31:29.418-03:00",
    "post_stream": "https://r11.ciclano.io:15024/stream",
    "post_updated": "2026-12-28T21:31:29.418-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "tempo esgotado",
@@ -77382,7 +77386,7 @@
     "https://www.redecidadeweb.com.br/"
    ],
    "source": "site oficial (redecidadeweb.com.br)",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://server.hotcast.com.br/listen/rcweb/stream",
    "title": "Ouvir a Web Rádio Rede Cidade de Campos dos Goytacazes RJ",
    "url": "https://www.radiocol.com.br/2013/07/ouvir-web-radio-rede-cidade-de-campos.html"
@@ -77638,9 +77642,9 @@
    "post_candidates": [
     "https://azura4.cmaudioevideo.com:8150/radio.mp3"
    ],
-   "post_link_versao": "2026-12-28T21:18:08.344-03:00",
+   "post_link_versao": "2026-12-31T17:57:39.890-03:00",
    "post_stream": "https://azura4.cmaudioevideo.com:8150/radio.mp3",
-   "post_updated": "2026-12-28T21:18:08.344-03:00",
+   "post_updated": "2026-12-31T17:57:39.890-03:00",
    "reason": "ok",
    "search_tried": "2026-12-10",
    "site_checked": "2026-12-06",
@@ -78142,11 +78146,10 @@
    "url": "https://www.radiocol.com.br/2015/09/ouvir-radio-urubupunga-am-760-de.html"
   },
   "4101626090601923869": {
-   "alerted": "2026-12-30",
    "busca_vazia_em": "2026-11-24",
    "buscas_vazias": 1,
    "editado_em": "2026-11-26",
-   "fail_count": 3,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -78165,7 +78168,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-29",
+   "last_ok": "2026-12-31",
    "loc": [
     "Campinas",
     "sp"
@@ -78177,7 +78180,7 @@
    "post_link_versao": "2026-12-21T22:39:35.780-03:00",
    "post_stream": "https://whd1.webradios.com.br:18516/8516",
    "post_updated": "2026-12-21T22:39:35.780-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-30",
    "site_checked": "2026-12-30",
    "site_fora": "domínio não existe mais",
@@ -78185,7 +78188,7 @@
     "https://www.redemaisfm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://whd1.webradios.com.br:18516/8516",
    "title": "Ouvir a Rádio Mais FM 88,3 de Campinas SP Ao Vivo Online",
    "url": "https://www.radiocol.com.br/2019/10/radio-mais-fm-883-campinas-sp-online.html"
@@ -79485,7 +79488,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Fortaleza",
     "ce"
@@ -79497,11 +79500,11 @@
    "post_link_versao": "2026-12-29T14:40:46.599-03:00",
    "post_stream": "https://streaming-prod.brandaodeveloper.com.br:8000/stream",
    "post_updated": "2026-12-29T14:40:46.599-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://streaming-prod.brandaodeveloper.com.br:8000/stream",
    "title": "Ouvir a Rádio Logos FM 105,1 de Fortaleza CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-logos-fm-105-1-de-fortaleza-ce.html"
@@ -79681,7 +79684,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Fortaleza",
     "ce"
@@ -79693,7 +79696,7 @@
    "post_link_versao": "2026-12-29T21:05:45.178-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/hls/radio_fortaleza/live.m3u8",
    "post_updated": "2026-12-29T21:05:45.178-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
@@ -79701,7 +79704,7 @@
     "http://radiouirapuruamfortaleza.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/hls/radio_fortaleza/live.m3u8",
    "title": "Ouvir a Rádio Uirapuru AM 760 - Rede Aleluia de Fortaleza CE",
    "url": "https://www.radiocol.com.br/2018/02/ouvir-radio-uirapuru-am-760-de.html"
@@ -79732,7 +79735,7 @@
     "RS"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Pelotas",
     "rs"
@@ -79744,14 +79747,14 @@
    "post_link_versao": "2026-12-28T21:27:48.788-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/rs_pelotas.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:48.788-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_pelotas/rd_pelotas",
    "title": "Ouvir a Rede Aleluia FM 93,3 de Pelotas RS",
    "url": "https://www.radiocol.com.br/2014/05/ouvir-radio-aleluia-fm-933-de-pelotas.html"
@@ -79885,7 +79888,7 @@
   },
   "4182868807762742898": {
    "editado_em": "2026-11-26",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -79916,15 +79919,15 @@
    "post_link_versao": "2026-12-28T21:06:26.642-03:00",
    "post_stream": "https://wms5.webradios.com.br:19030/9030",
    "post_updated": "2026-12-28T21:06:26.642-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-05",
-   "site_checked": "2026-12-05",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
    "sites": [
     "http://www.tocantinsfmgurupi.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://wms5.webradios.com.br:19030/9030",
    "title": "Ouvir a Rádio Tocantins FM 97,9 de Gurupi TO",
    "url": "https://www.radiocol.com.br/2012/04/ouvir-radio-tocantins-fm-979-de-gurupi.html"
@@ -80082,7 +80085,7 @@
    "url": "https://www.radiocol.com.br/2015/04/ouvir-radio-terra-fm-947-de-campo.html"
   },
   "419733792826950149": {
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-28",
    "http_only": false,
    "id": "419733792826950149",
@@ -80104,13 +80107,20 @@
    "post_link_versao": "2026-12-28T23:03:06.283-03:00",
    "post_stream": "https://str1.streamhostpg.com.br:8064/stream",
    "post_updated": "2026-12-28T23:03:06.283-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "https://www.radio98to.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://str1.streamhostpg.com.br:8064/stream",
+   "suggestion": {
+    "score": 0.59,
+    "source": "Radio Browser: Rádio Teófilo Otoni (estado, cidade ou frequência não conferem)",
+    "url": "https://str1.streamhostpg.com.br:8066/stream"
+   },
    "title": "Ouvir a Rádio 98 FM 98,9 de Teófilo Otoni MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-98-fm-98-9-de-teofilo-otoni-mg.html"
   },
@@ -80905,7 +80915,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-25",
    "http_only": false,
    "id": "4230828293910306310",
@@ -81056,7 +81066,7 @@
    "buscas_vazias": 3,
    "conferido_radiocol": "2026-12-22",
    "confianca": 1.0,
-   "fail_count": 1,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -81084,7 +81094,7 @@
     "RJ"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Angra dos Reis",
     "rj"
@@ -81096,7 +81106,7 @@
    "post_link_versao": "2026-12-28T21:31:27.788-03:00",
    "post_stream": "https://srv-hls-dash.sisdera.com/sarabrasil/rj.stream/playlist.m3u8",
    "post_updated": "2026-12-28T21:31:27.788-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "HTTP 403",
@@ -81104,7 +81114,7 @@
     "https://sarabrasilfm.com.br/"
    ],
    "source": "variação do endereço",
-   "status": "off",
+   "status": "ok",
    "stream": "https://hts07.brascast.com:13488/stream",
    "title": "Ouvir a Rádio Sara Brasil FM 105,9 de Angra dos Reis RJ",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-sara-brasil-fm-1059-de-angra-dos-reis-rj-ao-vivo.html"
@@ -81728,7 +81738,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Santos",
     "sp"
@@ -81740,14 +81750,14 @@
    "post_link_versao": "2026-12-28T21:04:02.429-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_santos/sp-santos",
    "post_updated": "2026-12-28T21:04:02.429-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_santos/sp-santos",
    "title": "Ouvir a Rede Aleluia FM 94,3 de Santos SP",
    "url": "https://www.radiocol.com.br/2013/02/ouvir-rede-aleluia-fm-943-de-santos-ao.html"
@@ -82534,7 +82544,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-29",
    "http_only": false,
    "id": "4318469836005990330",
@@ -82678,7 +82688,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Brasília",
     "df"
@@ -82690,7 +82700,7 @@
    "post_link_versao": "2026-12-29T16:09:36.070-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_brasilia_2/brasiliaestendidafm",
    "post_updated": "2026-12-29T16:09:36.070-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -82701,7 +82711,7 @@
     "https://www.redealeluia.com.br/"
    ],
    "source": "player do site redealeluia.com.br (não testável daqui) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/hls/radio_brasilia/live.m3u8",
    "title": "Ouvir a Rede Aleluia FM 80,1 de Brasília DF",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-80-1-de-brasilia-df.html"
@@ -83238,7 +83248,7 @@
     "Popular"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Parauapebas",
     "pa"
@@ -83250,7 +83260,7 @@
    "post_link_versao": "2026-12-28T21:11:44.952-03:00",
    "post_stream": "https://azura.ez1fm.com/listen/arara_azul/radio.mp3",
    "post_updated": "2026-12-28T21:11:44.952-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -83262,7 +83272,7 @@
     "https://www.araraazulfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://azura.ez1fm.com/listen/arara_azul/radio.mp3",
    "title": "Ouvir a Rádio Arara Azul FM 96,9 de Parauapebas PA",
    "url": "https://www.radiocol.com.br/2020/10/ouvir-radio-arara-azul-fm-969-de-parauapebas-pa-ao-vivo.html"
@@ -83429,7 +83439,7 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-sao-joao-del-rei-fm-88-3-de-sao-joao-del-rei-mg.html"
   },
   "4355993949264943183": {
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "4355993949264943183",
@@ -83452,13 +83462,21 @@
    "post_link_versao": "2026-12-28T23:38:31.221-03:00",
    "post_stream": "https://str1.streamhostpg.com.br:8064/stream",
    "post_updated": "2026-12-28T23:38:31.221-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
+   "site_fora": "domínio não existe mais",
    "sites": [
     "https://www.itaipufm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://str1.streamhostpg.com.br:8064/stream",
+   "suggestion": {
+    "score": 0.59,
+    "source": "Radio Browser: Rádio T Fm (Foz do Iguaçu - PR) (estado, cidade ou frequência não conferem)",
+    "url": "https://ice.fabricahost.com.br/radiotfozdoiguacu"
+   },
    "title": "Ouvir a Rádio Itaipu FM 105,7 de Foz do Iguaçu PR",
    "url": "https://www.radiocol.com.br/2019/10/radio-itaipu-fm-1057-foz-do-iguacu-pr-online.html"
   },
@@ -86663,7 +86681,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 3,
-   "fail_count": 18,
+   "fail_count": 19,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -86711,7 +86729,7 @@
   "4530374732850853729": {
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 5,
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-24",
    "http_only": false,
    "id": "4530374732850853729",
@@ -86734,18 +86752,14 @@
    "post_link_versao": "2026-12-25T04:28:36.602-03:00",
    "post_stream": "https://stream.jmhost.com.br/listen/valedoqu/radio",
    "post_updated": "2026-12-25T04:28:36.602-03:00",
-   "reason": "o site da emissora ainda toca neste servidor, que não responde ao robô (fora do Brasil) — tempo esgotado",
+   "reason": "HTTP 404",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-28",
-   "site_confirma": {
-    "data": "2026-12-31",
-    "url": "https://stream.jmhost.com.br/listen/valedoqu/radio"
-   },
    "sites": [
     "https://valedoquincoefm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "off",
    "stream": "https://stream.jmhost.com.br/listen/valedoqu/radio",
    "title": "Ouvir a Rádio Vale do Quincoê FM 97,9 de Acopiara CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-vale-do-quincoe-fm-97-9-de-acopiara-ce.html"
@@ -87547,7 +87561,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-28",
    "buscas_vazias": 4,
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "4567639350352380674",
    "labels": [
@@ -87738,7 +87752,7 @@
   },
   "4572751646330059774": {
    "editado_em": "2026-11-26",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -87769,14 +87783,14 @@
    "post_link_versao": "2026-12-28T21:09:10.253-03:00",
    "post_stream": "https://hts04.brascast.com:7336/stream",
    "post_updated": "2026-12-28T21:09:10.253-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-08",
-   "site_checked": "2026-12-03",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "http://www.harmonia98fm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://hts04.brascast.com:7336/stream",
    "title": "Ouvir a Rádio Harmonia FM 98,3 de Rio Brilhante MS",
    "url": "https://www.radiocol.com.br/2015/08/ouvir-radio-harmonia-fm-983-de-rio.html"
@@ -88072,10 +88086,11 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-sputnik-brasil-fm-805-de.html"
   },
   "4591183682081359647": {
+   "alerted": "2026-12-31",
    "busca_dir": "2026-11-23: achou tudoradio: Rádio JM FM (Uberaba/MG, 95.5 FM)",
    "contact_auto_em": "2026-12-06",
    "editado_em": "2026-12-24",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -89370,7 +89385,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Macapá",
     "ap"
@@ -89382,14 +89397,14 @@
    "post_link_versao": "2026-12-29T19:25:12.433-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_macapa/rd_macapa",
    "post_updated": "2026-12-29T19:25:12.433-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_macapa/rd_macapa",
    "title": "Ouvir a Rede Aleluia FM 107,9 de Macapá AP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-1079-de-macapa-ap.html"
@@ -89971,9 +89986,9 @@
    "url": "https://www.radiocol.com.br/2022/06/ouvir-radio-rio-claro-fm-919-de-ipora-go-ao-vivo-e-online.html"
   },
   "4695460790211512307": {
-   "busca_vazia_em": "2026-12-30",
-   "buscas_vazias": 6,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 7,
+   "fail_count": 1,
    "first_seen": "2026-12-24",
    "http_only": false,
    "id": "4695460790211512307",
@@ -89995,14 +90010,14 @@
    "post_link_versao": "2026-12-25T04:15:10.881-03:00",
    "post_stream": "https://casthttps1.suaradionanet.net/10304/stream",
    "post_updated": "2026-12-25T04:15:10.881-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-30",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
    "site_checked": "2026-12-25",
    "sites": [
     "https://radiocultura820.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://casthttps1.suaradionanet.net/10304/stream",
    "title": "Ouvir a Rádio Cultura AM 820 de Utinga BA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cultura-am-820-de-utinga-ba.html"
@@ -90673,7 +90688,7 @@
     "Santa Maria"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Santa Maria",
     "rs"
@@ -90685,14 +90700,14 @@
    "post_link_versao": "2026-12-28T21:31:38.544-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/rs_santamaria.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:31:38.544-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_santa_maria/rd_santamaria",
    "title": "Ouvir a Rede Aleluia FM 104,7 de Santa Maria RS",
    "url": "https://www.radiocol.com.br/2014/09/ouvir-radio-aleluia-fm-1047-de-santa.html"
@@ -90751,7 +90766,7 @@
     "São Paulo"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "São Paulo",
     "sp"
@@ -90763,14 +90778,14 @@
    "post_link_versao": "2026-12-29T21:00:57.532-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/hls/rd99fm/live.m3u8",
    "post_updated": "2026-12-29T21:00:57.532-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/hls/rd99fm/live.m3u8",
    "title": "Ouvir a Rede Aleluia FM 99,3 de São Paulo SP",
    "url": "https://www.radiocol.com.br/2011/08/ouvir-radio-aleluia-993-de-sao-paulo-ao.html"
@@ -90941,7 +90956,9 @@
    "url": "https://www.radiocol.com.br/2014/05/ouvir-radio-maisnova-fm-1015-de-vacaria.html"
   },
   "4736617682850491810": {
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 1,
+   "fail_count": 1,
    "first_seen": "2026-12-28",
    "http_only": false,
    "id": "4736617682850491810",
@@ -90964,10 +90981,11 @@
    "post_link_versao": "2026-12-28T23:17:10.101-03:00",
    "post_stream": "https://paineldj5.com.br:20080/stream",
    "post_updated": "2026-12-28T23:17:10.101-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://paineldj5.com.br:20080/stream",
    "title": "Ouvir a Rádio Universitária FM 105,7 de Lavras MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-universitaria-fm-105-7-de-lavras-mg.html"
@@ -91313,7 +91331,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Curitiba",
     "pr"
@@ -91325,14 +91343,14 @@
    "post_link_versao": "2026-12-29T15:27:00.521-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_curitiba/rd_curitiba",
    "post_updated": "2026-12-29T15:27:00.521-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_curitiba/rd_curitiba",
    "title": "Ouvir a Rede Aleluia FM 83,7 de Curitiba PR",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-83-7-de-curitiba-pr.html"
@@ -92426,7 +92444,7 @@
     "TO"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Palmas",
     "to"
@@ -92438,14 +92456,14 @@
    "post_link_versao": "2026-12-28T21:04:01.371-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_palmas/rd_palmas",
    "post_updated": "2026-12-28T21:04:01.371-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_palmas/rd_palmas",
    "title": "Ouvir a Rede Aleluia FM 98,1 de Palmas TO",
    "url": "https://www.radiocol.com.br/2016/06/ouvir-rede-aleluia-fm-981-de-palmas-to.html"
@@ -92675,7 +92693,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-11",
    "http_only": false,
    "id": "4818725520271499158",
@@ -93468,7 +93486,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Presidente Prudente",
     "sp"
@@ -93480,14 +93498,14 @@
    "post_link_versao": "2026-12-30T04:10:40.351-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_presidente_prudente/rd_presidenteprudente",
    "post_updated": "2026-12-30T04:10:40.351-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_presidente_prudente/rd_presidenteprudente",
    "title": "Ouvir a Rede Aleluia FM 103,7 de Presidente Prudente SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-103-7-de-presidente-prudente-sp.html"
@@ -93552,7 +93570,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Goiânia",
     "go"
@@ -93564,7 +93582,7 @@
    "post_link_versao": "2026-12-28T21:27:36.220-03:00",
    "post_stream": "https://374398c.ha.azioncdn.net/primary/goiania.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:36.220-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -93575,7 +93593,7 @@
     "http://www.redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_goiania/rd_goiania",
    "title": "Ouvir a Rede Aleluia FM 105,3 de Goiânia GO",
    "url": "https://www.radiocol.com.br/2020/09/ouvir-rede-aleluia-fm-1053-de-goiania-go-ao-vivo.html"
@@ -94049,7 +94067,7 @@
   },
   "4892646049252370929": {
    "alerted": "2026-12-28",
-   "fail_count": 7,
+   "fail_count": 8,
    "first_seen": "2026-12-11",
    "http_only": false,
    "id": "4892646049252370929",
@@ -94072,7 +94090,7 @@
    "post_link_versao": "2026-12-29T08:48:37.282-03:00",
    "post_stream": "https://stm.servidordosdeuses.com:7070/stream",
    "post_updated": "2026-12-29T08:48:37.282-03:00",
-   "reason": "sem conexão (ConnectionRefusedError)",
+   "reason": "certificado SSL inválido (certificate has expired)",
    "search_tried": "2026-12-28",
    "site_checked": "2026-12-28",
    "sites": [
@@ -95507,7 +95525,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Ribeirão Preto",
     "sp"
@@ -95516,7 +95534,7 @@
    "post_candidates": [],
    "post_stream": null,
    "post_updated": "2026-12-28T21:18:31.813-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_tried": "2026-11-30",
@@ -95524,7 +95542,7 @@
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post)",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_preto/so-riopreto",
    "title": "Ouvir a Rede Aleluia FM 103,5 de Ribeirão Preto SP",
    "url": "https://www.radiocol.com.br/2013/04/ouvir-rede-aleluia-fm-1035-de-ribeirao.html"
@@ -95688,7 +95706,7 @@
     "Rede_Gaúcha"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Matupá",
     "mt"
@@ -95700,7 +95718,7 @@
    "post_link_versao": "2026-12-28T23:32:46.163-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/8170/radio?1583176260/;",
    "post_updated": "2026-12-28T23:32:46.163-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -95711,7 +95729,7 @@
     "https://www.rc101.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/8170/radio?1583176260/;",
    "title": "Ouvir a Rádio Cidade FM 101,1 de Matupá MT",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cidade-fm-101-1-de-matupa-mt.html"
@@ -96189,7 +96207,7 @@
    "post_link_versao": "2026-12-29T16:37:19.521-03:00",
    "post_stream": "https://streaming.inweb.com.br/vipfm2",
    "post_updated": "2026-12-29T16:37:19.521-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_novo": "https://www.vipfm.com.br/",
@@ -96218,7 +96236,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Belo Horizonte",
     "mg"
@@ -96230,21 +96248,21 @@
    "post_link_versao": "2026-12-29T16:22:59.530-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belo_horizonte/rd_belohorizonte",
    "post_updated": "2026-12-29T16:22:59.530-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belo_horizonte/rd_belohorizonte",
    "title": "Ouvir a Rede Aleluia FM 99,9 de Belo Horizonte MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-99-9-de-belo-horizonte-mg.html"
   },
   "4997855642829401180": {
    "alerted": "2026-12-14",
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "4997855642829401180",
    "labels": [
@@ -97404,7 +97422,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Araraquara",
     "sp"
@@ -97416,14 +97434,14 @@
    "post_link_versao": "2026-12-29T20:28:38.114-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_araraquara/rd_araraquara?1796588788301",
    "post_updated": "2026-12-29T20:28:38.114-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_araraquara/rd_araraquara?1796588788301",
    "title": "Ouvir a Rede Aleluia FM 105,7 de Araraquara SP",
    "url": "https://www.radiocol.com.br/2020/01/ouvir-rede-aleluia-fm-1057-araraquara-sp-ao-vivo.html"
@@ -97472,10 +97490,11 @@
    "url": "https://www.radiocol.com.br/2013/07/ouvir-radio-itapema-fm-937-de.html"
   },
   "5052384346767806448": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 3,
    "confianca": 0.9,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -97598,7 +97617,7 @@
    "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 4,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-11",
    "http_only": false,
    "id": "5056058856080599063",
@@ -100969,7 +100988,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Macapá",
     "ap"
@@ -100981,14 +101000,14 @@
    "post_link_versao": "2026-12-28T21:03:59.737-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_macapa/rd_macapa",
    "post_updated": "2026-12-28T21:03:59.737-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_macapa/rd_macapa",
    "title": "Ouvir a Rede Aleluia FM 99,1 de Macapá AP",
    "url": "https://www.radiocol.com.br/2018/03/ouvir-rede-aleluia-fm-991-de-macapa-ap.html"
@@ -101148,7 +101167,7 @@
    "busca_dir": "2026-12-22: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 13,
+   "fail_count": 14,
    "first_seen": "2026-11-16",
    "id": "5218229830875041417",
    "labels": [
@@ -101557,7 +101576,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 2,
-   "fail_count": 18,
+   "fail_count": 19,
    "first_seen": "2026-12-23",
    "id": "5236958678983905219",
    "labels": [
@@ -101769,7 +101788,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Recife",
     "pe"
@@ -101781,14 +101800,14 @@
    "post_link_versao": "2026-12-28T21:22:32.043-03:00",
    "post_stream": "https://254398c.ha.azioncdn.net/primary/radio91fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:22:32.043-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_recife/rd_recife",
    "title": "Ouvir a Rede Aleluia FM 91,9 de Recife PE",
    "url": "https://www.radiocol.com.br/2012/07/ouvir-rede-aleluia-fm-919-de-recife-ao.html"
@@ -103020,11 +103039,12 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mais-fm-96-7-de-acucena-mg.html"
   },
   "531339234876158505": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-11-25",
    "buscas_vazias": 1,
    "conferido_radiocol": "2026-11-24",
    "editado_em": "2026-11-26",
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -104498,9 +104518,9 @@
   },
   "5392353768715448643": {
    "busca_dir": "2026-12-16: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
-   "busca_vazia_em": "2026-12-30",
-   "buscas_vazias": 6,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 7,
+   "fail_count": 1,
    "first_seen": "2026-12-16",
    "id": "5392353768715448643",
    "labels": [
@@ -104522,14 +104542,14 @@
    "post_link_versao": "2026-12-29T03:27:43.444-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_campinas_sp/campinassp",
    "post_updated": "2026-12-29T03:27:43.444-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado",
-   "search_tried": "2026-12-30",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
    "site_checked": "2026-12-30",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "off",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_campinas_sp/campinassp",
    "title": "Ouvir a Rede Aleluia FM 98,3 de Campinas SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-98-3-de-campinas-sp.html"
@@ -104649,6 +104669,7 @@
    "busca_dir": "2026-12-31: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "fail_count": 0,
    "first_seen": "2026-12-31",
+   "http_only": false,
    "id": "5399010335611572812",
    "labels": [
     "Evangélica",
@@ -104659,6 +104680,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
+   "last_ok": "2026-12-31",
    "loc": [
     "Garanhuns",
     "pe"
@@ -104670,7 +104692,7 @@
    "post_link_versao": "2026-12-31T09:55:45.733-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_garanhus/rd_garanhus",
    "post_updated": "2026-12-31T09:55:45.733-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
@@ -104678,7 +104700,7 @@
     "https://sidra.ibge.gov.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_garanhus/rd_garanhus",
    "title": "Ouvir a Rede Aleluia FM 90,3 de Garanhuns PE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-90-3-de-garanhuns-pe.html"
@@ -104861,7 +104883,7 @@
     "Taubaté"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Taubaté",
     "sp"
@@ -104873,14 +104895,14 @@
    "post_link_versao": "2026-12-28T21:14:18.530-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/sp_taubate.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:14:18.530-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_taubate/rd_taubate",
    "title": "Ouvir a Rede Aleluia FM 105,5 de Taubaté SP",
    "url": "https://www.radiocol.com.br/2022/04/ouvir-rede-aleluia-fm-1055-de-taubate-sp-ao-vivo-e-online.html"
@@ -104889,7 +104911,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 8,
-   "fail_count": 19,
+   "fail_count": 20,
    "first_seen": "2026-12-15",
    "id": "5421440127770276585",
    "labels": [
@@ -105227,7 +105249,7 @@
     "Uberlândia"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Uberlândia",
     "mg"
@@ -105239,14 +105261,14 @@
    "post_link_versao": "2026-12-26T23:52:00.114-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_uberlandia/rd_uberlandia",
    "post_updated": "2026-12-26T23:52:00.114-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_uberlandia/rd_uberlandia",
    "title": "Ouvir a Rede Aleluia FM 97,7 de Uberlândia MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-97-7-de-uberlandia-mg.html"
@@ -105961,7 +105983,7 @@
    "busca_vazia_em": "2026-12-29",
    "buscas_vazias": 7,
    "confianca": 0.95,
-   "fail_count": 6,
+   "fail_count": 7,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -106376,7 +106398,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Jaú",
     "sp"
@@ -106388,7 +106410,7 @@
    "post_link_versao": "2026-12-28T21:36:41.139-03:00",
    "post_stream": "http://cast4.hoost.com.br:8018/stream",
    "post_updated": "2026-12-28T21:36:41.139-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
@@ -106396,7 +106418,7 @@
     "http://www.nativafmjau.com.br/"
    ],
    "source": "sucessora: tudoradio: Pérola FM (Jaú/SP, 96.5 FM) — cidade, UF e frequência conferem",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.gamestec.com.br:8006/stream",
    "sucessora": {
     "antigo": "Rádio Nativa FM 96,5",
@@ -106687,9 +106709,8 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-tropical-fm-96-1-de-timoteo-mg.html"
   },
   "5510708077251016622": {
-   "alerted": "2026-12-31",
    "contact_auto_em": "2026-11-30",
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "5510708077251016622",
@@ -106699,7 +106720,7 @@
     "Sertanejo"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Foz do Iguaçu",
     "pr"
@@ -106711,20 +106732,15 @@
    "post_link_versao": "2026-12-28T21:12:14.126-03:00",
    "post_stream": "https://centova3.transmissaodigital.com:20012/live?1668618391987;",
    "post_updated": "2026-12-28T21:12:14.126-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-30",
    "sites": [
     "https://radiofronterafm.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://centova3.transmissaodigital.com:20012/live?1668618391987;",
-   "suggestion": {
-    "score": 0.59,
-    "source": "Radio Browser: Rádio T HD - Foz do Iguaçu PR (estado, cidade ou frequência não conferem)",
-    "url": "https://s1.mediacp.com.br:8874/stream"
-   },
    "title": "Ouvir a Rádio Fronteira FM 101,7 de Foz do Iguaçu PR",
    "url": "https://www.radiocol.com.br/2022/11/ouvir-radio-fronteira-fm-1017-de-foz-do-iguacu-pr-ao-vivo-e-online.html"
   },
@@ -107345,7 +107361,7 @@
    "url": "https://www.radiocol.com.br/2012/11/ouvir-radio-fm-102-de-braganca-paulista.html"
   },
   "5545068062187178640": {
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-12",
    "http_only": false,
    "id": "5545068062187178640",
@@ -107368,13 +107384,20 @@
    "post_link_versao": "2026-12-29T05:22:30.345-03:00",
    "post_stream": "https://play.wisestream.io/correiodovale",
    "post_updated": "2026-12-29T05:22:30.345-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "http://www.correiosat.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://play.wisestream.io/correiodovale",
+   "suggestion": {
+    "score": 0.65,
+    "source": "site da rede (correiosat.com.br, praça do post) [navegador]",
+    "url": "https://play.wisestream.io/98correiofm"
+   },
    "title": "Ouvir a Rádio Correio do Vale FM 94,1 de Mamanguape PB",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-correio-do-vale-fm-94-1-de-mamanguape-pb.html"
   },
@@ -107463,7 +107486,7 @@
    "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 11,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-12-12",
    "http_only": false,
    "id": "55515172928794053",
@@ -107488,7 +107511,7 @@
    "post_link_versao": "2026-12-29T06:52:39.778-03:00",
    "post_stream": "https://radio.app.ufrb.edu.br/aovivo",
    "post_updated": "2026-12-29T06:52:39.778-03:00",
-   "reason": "tempo esgotado",
+   "reason": "HTTP 404",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
@@ -107782,7 +107805,7 @@
    "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 21,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "5579416648674406210",
@@ -107805,7 +107828,7 @@
    "post_link_versao": "2026-12-28T21:27:22.603-03:00",
    "post_stream": "https://radion.jmhost.com.br/radio/8010/;stream/1",
    "post_updated": "2026-12-28T21:27:22.603-03:00",
-   "reason": "tempo esgotado",
+   "reason": "HTTP 404",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
@@ -108017,7 +108040,7 @@
   "5588580522876049219": {
    "alerted": "2026-12-31",
    "confianca": 0.95,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -108133,9 +108156,8 @@
    "url": "https://www.radiocol.com.br/2012/06/ouvir-radio-perola-fm-921-de-braganca.html"
   },
   "5593154604594581055": {
-   "busca_vazia_em": "2026-12-17",
-   "buscas_vazias": 1,
-   "conferido_radiocol": "2026-12-17",
+   "conferido_radiocol": "2026-12-31",
+   "confianca": 0.8,
    "fail_count": 0,
    "first_seen": "2026-12-16",
    "history": [
@@ -108152,6 +108174,13 @@
      "note": "o endereço do robô falhou e o link do post toca",
      "source": "post",
      "to": "https://radiomundial.com.ve/streaming/"
+    },
+    {
+     "date": "2026-12-31",
+     "from": "https://radiomundial.com.ve/streaming/",
+     "note": "",
+     "source": "player do site radiomundial.com.ve (não testável daqui) [navegador]",
+     "to": "http://201.249.146.102:3030/yvke/"
     }
    ],
    "http_only": false,
@@ -108175,20 +108204,16 @@
    "post_link_versao": "2026-12-28T20:48:52.427-03:00",
    "post_stream": "https://radiomundial.com.ve/streaming/",
    "post_updated": "2026-12-28T20:48:52.427-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-17",
-   "site_checked": "2026-12-17",
-   "site_confirma": {
-    "data": "2026-12-17",
-    "url": "http://201.249.146.102:3030/yvke/"
-   },
+   "reason": "endereço do player do site da emissora; o servidor não responde ao robô (fora do Brasil)",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "site_fora": "sem conexão",
    "sites": [
     "http://www.radiomundial.com.ve/"
    ],
-   "source": "post",
-   "status": "ok",
-   "stream": "https://radiomundial.com.ve/streaming/",
+   "source": "player do site radiomundial.com.ve (não testável daqui) [navegador]",
+   "status": "bloqueio",
+   "stream": "http://201.249.146.102:3030/yvke/",
    "title": "Ouvir a Rádio Mundial AM 550 de Caracas Venezuela",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-mundial-am-550-de-caracas-venezuela.html"
   },
@@ -108510,10 +108535,9 @@
    "url": "https://www.radiocol.com.br/2012/05/ouvir-radio-serra-fm-1065-de-rio-verde.html"
   },
   "5607331311072436039": {
-   "alerted": "2026-12-31",
    "conferido_radiocol": "2026-11-28",
    "editado_em": "2026-12-24",
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -108533,7 +108557,7 @@
     "Rede_T_FM"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Foz do Iguaçu",
     "pr"
@@ -108545,20 +108569,15 @@
    "post_link_versao": "2026-12-28T21:16:08.479-03:00",
    "post_stream": "https://ice-br.fabricahost.com.br/play/radiotfozdoiguacu",
    "post_updated": "2026-12-28T21:16:08.479-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-30",
    "sites": [
     "https://radiot.fm/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://ice-br.fabricahost.com.br/play/radiotfozdoiguacu",
-   "suggestion": {
-    "score": 0.59,
-    "source": "Radio Browser: Rádio T HD - Foz do Iguaçu PR (estado, cidade ou frequência não conferem)",
-    "url": "https://s1.mediacp.com.br:8874/stream"
-   },
    "title": "Ouvir a Rádio T FM 88,1 de Foz do Iguaçu PR",
    "url": "https://www.radiocol.com.br/2019/10/radio-t-fm-881-foz-do-iguacu-pr-online.html"
   },
@@ -109079,7 +109098,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Goiânia",
     "go"
@@ -109091,7 +109110,7 @@
    "post_link_versao": "2026-12-29T15:48:37.178-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_goiania/rd_goiania",
    "post_updated": "2026-12-29T15:48:37.178-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -109102,7 +109121,7 @@
     "https://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_goiania/rd_goiania",
    "title": "Ouvir a Rede Aleluia AM 540 de Goiânia GO",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-am-540-de-goiania-go.html"
@@ -109262,9 +109281,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-morada-fm-98-1-de-araraquara-sp.html"
   },
   "5642474296032415255": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 1,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -110465,7 +110485,7 @@
     "Popular"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Codó",
     "ma"
@@ -110478,11 +110498,11 @@
    "post_link_versao": "2026-12-29T03:03:08.888-03:00",
    "post_stream": "https://srv1954587.hstgr.cloud:8888/audio01/index.m3u8",
    "post_updated": "2026-12-29T03:03:08.888-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://srv1954587.hstgr.cloud:8888/audio01/index.m3u8",
    "title": "Ouvir a Rádio Brand FM 90,9 de Codó MA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-brand-fm-90-9-de-codo-ma.html"
@@ -111862,7 +111882,7 @@
     "RJ"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Cabo Frio",
     "rj"
@@ -111874,14 +111894,14 @@
    "post_link_versao": "2026-12-28T21:03:25.829-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_cabo_frio/rd_cabofrio",
    "post_updated": "2026-12-28T21:03:25.829-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.radiocabofrio.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_cabo_frio/rd_cabofrio",
    "title": "Ouvir a Rádio Cabo Frio FM 89,3 da cidade de Cabo Frio RJ",
    "url": "https://www.radiocol.com.br/2019/04/ouvir-radio-cabo-frio-fm-893-de-cabo-frio-rj-online.html"
@@ -112706,7 +112726,7 @@
     "TO"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porto Nacional",
     "to"
@@ -112718,14 +112738,14 @@
    "post_link_versao": "2026-12-29T04:52:59.837-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_palmas/rd_palmas",
    "post_updated": "2026-12-29T04:52:59.837-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_palmas/rd_palmas",
    "title": "Ouvir a Rede Aleluia FM 90,5 de Porto Nacional TO",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-90-5-de-porto-nacional-to.html"
@@ -112844,7 +112864,7 @@
     "Notícias"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Fortaleza",
     "ce"
@@ -112856,14 +112876,14 @@
    "post_link_versao": "2026-12-29T14:43:58.509-03:00",
    "post_stream": "https://streaming.viralmidia.com/hls/audio/stream.m3u8",
    "post_updated": "2026-12-29T14:43:58.509-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-30",
    "site_checked": "2026-12-30",
    "sites": [
     "https://www.al.ce.gov.br/"
    ],
    "source": "tudoradio: Alece FM (Fortaleza/CE, 96.7 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://streaming.viralmidia.com/hls/stream1/index.m3u8",
    "title": "Ouvir a Rádio Alece FM 96,7 de Fortaleza CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-alece-fm-96-7-de-fortaleza-ce.html"
@@ -113378,7 +113398,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Jundiaí",
     "sp"
@@ -113390,14 +113410,14 @@
    "post_link_versao": "2026-12-29T18:06:02.455-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_jundiai/rd_jundiai",
    "post_updated": "2026-12-29T18:06:02.455-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_jundiai/rd_jundiai",
    "title": "Ouvir a Rede Aleluia FM 94,1 de Jundiaí SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-941-de-jundiai-sp.html"
@@ -114247,7 +114267,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Franca",
     "sp"
@@ -114259,14 +114279,14 @@
    "post_link_versao": "2026-12-28T21:16:00.845-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/sp_franca.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:16:00.845-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_franca/rd_franca",
    "title": "Ouvir a Rede Aleluia FM 98,3 de Franca SP",
    "url": "https://www.radiocol.com.br/2019/04/ouvir-rede-aleluia-fm-983-de-franca-sp-online.html"
@@ -115230,7 +115250,7 @@
    "busca_vazia_em": "2026-12-21",
    "buscas_vazias": 11,
    "editado_em": "2026-12-22",
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -115270,7 +115290,7 @@
    "post_link_versao": "2026-12-30T08:35:17.404-03:00",
    "post_stream": "https://streammaior.jmhost.com.br/radio/8020/",
    "post_updated": "2026-12-30T08:35:17.404-03:00",
-   "reason": "tempo esgotado",
+   "reason": "HTTP 404",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-27",
    "site_tried": "2026-11-23",
@@ -115880,7 +115900,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Manaus",
     "am"
@@ -115892,14 +115912,14 @@
    "post_link_versao": "2026-12-30T06:59:48.443-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_manaus/rd_manaus",
    "post_updated": "2026-12-30T06:59:48.443-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_manaus/rd_manaus",
    "title": "Ouvir a Rede Aleluia FM 91,5 de Manaus AM",
    "url": "https://www.radiocol.com.br/2016/04/ouvir-rede-aleluia-fm-915-de-manaus-am.html"
@@ -116100,8 +116120,19 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-98-fm-98-9-de-campo-belo-mg.html"
   },
   "600644195579955922": {
+   "conferido_radiocol": "2026-12-31",
+   "confianca": 0.9,
    "fail_count": 0,
    "first_seen": "2026-11-16",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "from": "https://ice-br.fabricahost.com.br/play/89rockbrasilia",
+     "note": "",
+     "source": "site oficial (89brasilia.com.br)",
+     "to": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac?dist=site-89fm"
+    }
+   ],
    "http_only": false,
    "id": "600644195579955922",
    "labels": [
@@ -116123,13 +116154,16 @@
    "post_link_versao": "2026-12-28T21:12:04.338-03:00",
    "post_stream": "https://ice-br.fabricahost.com.br/play/89rockbrasilia",
    "post_updated": "2026-12-28T21:12:04.338-03:00",
-   "reason": "ok",
+   "reason": "corrigido automaticamente",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
+   "site_novo": "https://www.radiorock.com.br/",
    "sites": [
     "https://89brasilia.com.br/"
    ],
-   "source": "post",
+   "source": "site oficial (89brasilia.com.br)",
    "status": "ok",
-   "stream": "https://ice-br.fabricahost.com.br/play/89rockbrasilia",
+   "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac?dist=site-89fm",
    "title": "Ouvir a 89 FM A Rádio Rock 100,5 de Brasília DF",
    "url": "https://www.radiocol.com.br/2026/08/ouvir-89-fm-a-radio-rock-1005-de-brasilia-df-ao-vivo-online.html"
   },
@@ -116808,7 +116842,7 @@
     "RS"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porto Alegre",
     "rs"
@@ -116820,14 +116854,14 @@
    "post_link_versao": "2026-12-29T07:36:09.603-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_porto_alegre/rd_portoalegre",
    "post_updated": "2026-12-29T07:36:09.603-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_porto_alegre/rd_portoalegre",
    "title": "Ouvir a Rádio Aleluia AM 1210 de Porto Alegre RS",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-aleluia-am-1210-de-porto-alegre-rs.html"
@@ -118442,14 +118476,14 @@
    "post_link_versao": "2026-12-28T21:14:09.491-03:00",
    "post_stream": "https://ssl.streamproarte.com.br:7260/stream",
    "post_updated": "2026-12-28T21:14:09.491-03:00",
-   "reason": "ok",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-29",
    "sites": [
     "https://www.inovadorafm.com.br/"
    ],
    "source": "Shoutcast em https (mesmo servidor e porta)",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://radio01.kingcast.com.br:7128/;",
    "sucessora": {
     "antigo": "Rádio Inovadora FM Gospel 89,1",
@@ -118729,7 +118763,7 @@
   "6161287890781254790": {
    "alerted": "2026-12-29",
    "editado_em": "2026-11-26",
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -118860,7 +118894,7 @@
     "Rio Branco"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Rio Branco",
     "ac"
@@ -118872,7 +118906,7 @@
    "post_link_versao": "2026-12-29T19:23:22.301-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_branco/rd_riobranco",
    "post_updated": "2026-12-29T19:23:22.301-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -118883,7 +118917,7 @@
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_rio_branco/rd_riobranco",
    "title": "Ouvir a Rede Aleluia FM 94,7 de Rio Branco AC",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-947-de-rio-branco.html"
@@ -119766,7 +119800,7 @@
     "São Paulo"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "São Paulo",
     "sp"
@@ -119778,11 +119812,11 @@
    "post_link_versao": "2026-12-29T20:12:27.406-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/hls/radiorecordfm/live.m3u8",
    "post_updated": "2026-12-29T20:12:27.406-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/hls/radiorecordfm/live.m3u8",
    "title": "Ouvir a Rádio Record FM 77,1 de São Paulo SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-record-fm-771-de-sao-paulo.html"
@@ -120044,7 +120078,7 @@
   "622649409071504744": {
    "alerted": "2026-12-12",
    "editado_em": "2026-11-26",
-   "fail_count": 45,
+   "fail_count": 46,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -120376,7 +120410,7 @@
     "Rede_Itatiaia_MG"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Iturama",
     "mg"
@@ -120388,7 +120422,7 @@
    "post_link_versao": "2026-12-28T23:32:43.445-03:00",
    "post_stream": "https://app.radio97fm.com.br/listen/radio/live",
    "post_updated": "2026-12-28T23:32:43.445-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "tempo esgotado",
@@ -120396,7 +120430,7 @@
     "https://radio97fm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://app.radio97fm.com.br/listen/radio/live",
    "title": "Ouvir a Rádio 97 FM 97,5 de Iturama MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-97-fm-97-5-de-iturama-mg.html"
@@ -122422,7 +122456,7 @@
     "Popular"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Brasilândia de Minas",
     "mg"
@@ -122434,7 +122468,7 @@
    "post_link_versao": "2026-12-28T21:33:22.999-03:00",
    "post_stream": "https://s11.w3bserver.com:8050/radio.mp3",
    "post_updated": "2026-12-28T21:33:22.999-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
@@ -122442,7 +122476,7 @@
     "https://radiovozmissionariabras.com/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://s11.w3bserver.com:8050/radio.mp3",
    "title": "Ouvir a Web Rádio Voz Missionária Bras de Brasilândia de Minas MG",
    "url": "https://www.radiocol.com.br/2019/05/ouvir-web-radio-voz-missionaria-bras-brasilenaid-de-minas-mg-online.html"
@@ -122528,9 +122562,10 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cultura-am-1180-de-alfenas-mg.html"
   },
   "6327857615040754671": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 2,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "6327857615040754671",
@@ -122647,7 +122682,7 @@
    "post_link_versao": "2026-12-25T04:28:58.545-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/8220/radio",
    "post_updated": "2026-12-25T04:28:58.545-03:00",
-   "reason": "corrigido automaticamente",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
@@ -123080,7 +123115,7 @@
    "busca_dir": "2026-12-20: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 5,
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -123216,7 +123251,7 @@
    "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 9,
-   "fail_count": 2,
+   "fail_count": 3,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "6359110435420445190",
@@ -125091,7 +125126,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Juiz de Fora",
     "mg"
@@ -125103,14 +125138,14 @@
    "post_link_versao": "2026-12-30T07:38:12.819-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_juiz_de_fora/rd_juizdefora",
    "post_updated": "2026-12-30T07:38:12.819-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_juiz_de_fora/rd_juizdefora",
    "title": "Ouvir a Rede Aleluia FM 93,5 de Juiz de Fora MG",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-93-5-de-juiz-de-fora-mg.html"
@@ -126352,7 +126387,7 @@
    "busca_dir": "2026-12-22: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "busca_vazia_em": "2026-12-25",
    "buscas_vazias": 2,
-   "fail_count": 13,
+   "fail_count": 14,
    "first_seen": "2026-11-16",
    "id": "6553874944331816804",
    "labels": [
@@ -126538,7 +126573,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Piracicaba",
     "sp"
@@ -126550,7 +126585,7 @@
    "post_link_versao": "2026-12-28T21:03:02.118-03:00",
    "post_stream": "https://str.iaradio.com.br/listen/difusorafm/radio.mp3",
    "post_updated": "2026-12-28T21:03:02.118-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -126562,7 +126597,7 @@
     "https://difusorapiracicaba.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://str.iaradio.com.br/listen/difusorafm/radio.mp3",
    "title": "Ouvir a Rádio Difusora FM 102,3 de Piracicaba SP",
    "url": "https://www.radiocol.com.br/2012/11/ouvir-radio-difusora-fm-1023-de.html"
@@ -128199,7 +128234,7 @@
    "alerted": "2026-12-29",
    "busca_vazia_em": "2026-12-29",
    "buscas_vazias": 1,
-   "fail_count": 5,
+   "fail_count": 6,
    "first_seen": "2026-12-22",
    "http_only": false,
    "id": "6665162412746190987",
@@ -128391,7 +128426,7 @@
     "Solonópole"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Solonópole",
     "ce"
@@ -128403,14 +128438,14 @@
    "post_link_versao": "2026-12-21T22:45:27.280-03:00",
    "post_stream": "https://stream.jmhost.com.br/listen/radiocac/radio",
    "post_updated": "2026-12-21T22:45:27.280-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-28",
    "site_checked": "2026-12-28",
    "sites": [
     "https://www.radiocachoeirafm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/listen/radiocac/radio",
    "title": "Ouvir a Rádio Cachoeira FM 99,7 de Solonópole CE",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-radio-cachoeira-fm-997-de.html"
@@ -129534,7 +129569,7 @@
     "RN"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Natal",
     "rn"
@@ -129546,14 +129581,14 @@
    "post_link_versao": "2026-12-28T21:27:40.833-03:00",
    "post_stream": "https://64398c.ha.azioncdn.net/primary/radio102_9fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:40.833-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_natal/rd_natal",
    "title": "Ouvir a Rede Aleluia FM 102,9 de Natal RN",
    "url": "https://www.radiocol.com.br/2017/09/ouvir-rede-aleluia-fm-1029-de-natal-rn.html"
@@ -129602,8 +129637,19 @@
    "url": "https://www.radiocol.com.br/2020/02/ouvir-web-radio-clamor-da-terra-betim-mg-ao-vivo.html"
   },
   "6735062740460483632": {
+   "conferido_radiocol": "2026-12-31",
+   "confianca": 1.0,
    "fail_count": 0,
    "first_seen": "2026-11-16",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "from": "https://player.srvaudio.com.br/player-ssl/8324/;",
+     "note": "",
+     "source": "variação do endereço",
+     "to": "https://player.srvaudio.com.br/player-ssl/8324/stream"
+    }
+   ],
    "http_only": false,
    "id": "6735062740460483632",
    "labels": [
@@ -129624,13 +129670,16 @@
    "post_link_versao": "2026-12-28T21:22:25.988-03:00",
    "post_stream": "https://player.srvaudio.com.br/player-ssl/8324/;",
    "post_updated": "2026-12-28T21:22:25.988-03:00",
-   "reason": "ok",
+   "reason": "corrigido automaticamente",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
+   "site_fora": "tempo esgotado",
    "sites": [
     "https://www.petrolinafm.com/"
    ],
-   "source": "post",
+   "source": "variação do endereço",
    "status": "ok",
-   "stream": "https://player.srvaudio.com.br/player-ssl/8324/;",
+   "stream": "https://player.srvaudio.com.br/player-ssl/8324/stream",
    "title": "Ouvir a Rádio Petrolina FM 98,3 de Petrolina PE",
    "url": "https://www.radiocol.com.br/2012/08/ouvir-radio-petrolina-fm-983-de.html"
   },
@@ -130326,7 +130375,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Anápolis",
     "go"
@@ -130338,14 +130387,14 @@
    "post_link_versao": "2026-12-28T21:11:59.197-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_anapolis/anapolis",
    "post_updated": "2026-12-28T21:11:59.197-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_anapolis/anapolis",
    "title": "Ouvir a Rede Aleluia FM 100,3 de Anápolis GO",
    "url": "https://www.radiocol.com.br/2016/01/ouvir-rede-aleluia-fm-1003-de-anapolis.html"
@@ -130645,7 +130694,7 @@
     "Rede_Câmara"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Desterro do Melo",
     "mg"
@@ -130657,11 +130706,11 @@
    "post_link_versao": "2026-12-27T05:12:00.114-03:00",
    "post_stream": "https://stm2.streamproarte.com.br:7544/stream",
    "post_updated": "2026-12-27T05:12:00.114-03:00",
-   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stm2.streamproarte.com.br:7544/stream",
    "title": "Ouvir a Rádio Câmara FM 91,5 de Desterro do Melo MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-camara-fm-91-5-de-desterro-do-melo-mg.html"
@@ -132048,7 +132097,7 @@
    "alerted": "2026-12-13",
    "busca_vazia_em": "2026-12-27",
    "buscas_vazias": 3,
-   "fail_count": 42,
+   "fail_count": 43,
    "first_seen": "2026-12-13",
    "id": "6863231681360628831",
    "labels": [
@@ -132907,7 +132956,7 @@
    "buscas_vazias": 1,
    "conferido_radiocol": "2026-11-28",
    "confianca": 0.9,
-   "fail_count": 7,
+   "fail_count": 8,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -134174,8 +134223,10 @@
    "url": "https://www.radiocol.com.br/2011/08/ouvir-radio-sucesso-fm-983-de-goiania.html"
   },
   "6985558451927961702": {
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 1,
    "confianca": 1.0,
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -134206,20 +134257,15 @@
    "post_link_versao": "2026-12-28T21:25:34.389-03:00",
    "post_stream": "https://14553.live.streamtheworld.com/NOVABRASIL_MACAAC.aac",
    "post_updated": "2026-12-28T21:25:34.389-03:00",
-   "reason": "toca no Radiocol (conferido no navegador do robô antes de trocar)",
+   "reason": "HTTP 404",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-28",
    "sites": [
     "https://maceio.novabrasilfm.com.br/"
    ],
    "source": "variação do endereço",
-   "status": "ok",
+   "status": "off",
    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_MACAAC.aac",
-   "suggestion": {
-    "score": 1.0,
-    "source": "variação do endereço",
-    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_MACAAC_SC"
-   },
    "title": "Ouvir a Rádio NovaBrasil FM 106,5 de Maceió AL",
    "url": "https://www.radiocol.com.br/2019/10/radio-novabrasil-fm-1065-maceio-al-online.html"
   },
@@ -135186,7 +135232,7 @@
   "7013826405606637249": {
    "alerted": "2026-12-28",
    "confianca": 0.9,
-   "fail_count": 7,
+   "fail_count": 8,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -135217,7 +135263,7 @@
    "post_link_versao": "2026-12-28T21:18:24.257-03:00",
    "post_stream": "https://livecasthd.com.br/play.php?porta=27186",
    "post_updated": "2026-12-28T21:18:24.257-03:00",
-   "reason": "sem conexão (ConnectionRefusedError)",
+   "reason": "certificado SSL inválido (certificate has expired)",
    "search_tried": "2026-12-28",
    "site_checked": "2026-12-28",
    "sites": [
@@ -136043,9 +136089,9 @@
    "url": "https://www.radiocol.com.br/2019/04/ouvir-radio-cultura-fm-885-de-cassia-mg-online.html"
   },
   "7056561240325999226": {
-   "busca_vazia_em": "2026-12-28",
-   "buscas_vazias": 2,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 3,
+   "fail_count": 1,
    "first_seen": "2026-12-24",
    "http_only": false,
    "id": "7056561240325999226",
@@ -136068,11 +136114,11 @@
    "post_link_versao": "2026-12-24T00:28:22.641-03:00",
    "post_stream": "https://radio.saopaulo01.com.br/9588/stream",
    "post_updated": "2026-12-24T00:28:22.641-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-28",
+   "reason": "responde página HTML, não áudio",
+   "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://radio.saopaulo01.com.br/9588/stream",
    "title": "Ouvir a Rádio Difusora FM 98,9 de Tauá CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-difusora-fm-98-9-de-taua-ce.html"
@@ -138796,7 +138842,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Feira de Santana",
     "ba"
@@ -138808,14 +138854,14 @@
    "post_link_versao": "2026-12-30T13:27:47.207-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_feira_santana/rd_feiradesantana",
    "post_updated": "2026-12-30T13:27:47.207-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_feira_santana/rd_feiradesantana",
    "title": "Ouvir a Rede Aleluia FM 107,1 de Feira de Santana BA",
    "url": "https://www.radiocol.com.br/2019/09/ouvir-rede-aleluia-fm-1071-de-feira-de-santana-ba-online.html"
@@ -139236,7 +139282,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Cuiabá",
     "mt"
@@ -139248,7 +139294,7 @@
    "post_link_versao": "2026-12-29T04:51:08.016-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_cuiaba/rd_cuiaba",
    "post_updated": "2026-12-29T04:51:08.016-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -139259,7 +139305,7 @@
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_cuiaba/rd_cuiaba",
    "title": "Ouvir a Rede Aleluia FM 88,5 de Cuiabá MT",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-88-5-de-cuiaba-mt.html"
@@ -140346,7 +140392,7 @@
     "Popular"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Pinheiro",
     "ma"
@@ -140358,7 +140404,7 @@
    "post_link_versao": "2026-12-29T05:38:42.805-03:00",
    "post_stream": "https://stream.jmhost.com.br/listen/pericuma/radio/;",
    "post_updated": "2026-12-29T05:38:42.805-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -140369,7 +140415,7 @@
     "http://www.sistemapericuma.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/listen/pericuma/radio/;",
    "title": "Ouvir a Rádio Pericumã FM 105,1 de Pinheiro MA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-pericuma-fm-105-1-de-pinheiro-ma.html"
@@ -140642,7 +140688,7 @@
     "Popular"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Carnaubal",
     "ce"
@@ -140654,7 +140700,7 @@
    "post_link_versao": "2026-12-25T04:22:09.978-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/8370/;",
    "post_updated": "2026-12-25T04:22:09.978-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -140665,7 +140711,7 @@
     "https://www.osomdaserraedosertao.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/8370/;",
    "title": "Ouvir a Rádio Antena 5 FM 100,7 de Carnaubal CE",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-antena-5-fm-100-7-de-carnaubal-ce.html"
@@ -141070,7 +141116,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Marília",
     "sp"
@@ -141082,14 +141128,14 @@
    "post_link_versao": "2026-12-28T21:04:05.626-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_marilia/rd_marilia",
    "post_updated": "2026-12-28T21:04:05.626-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_marilia/rd_marilia",
    "title": "Ouvir a Rede Aleluia FM 101,9 de Marília SP",
    "url": "https://www.radiocol.com.br/2015/01/ouvir-radio-aleluia-fm-1019-de-marilia.html"
@@ -141159,8 +141205,19 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rocket-1015-fm-101-5-de-vitoria-es.html"
   },
   "7327679112913373440": {
+   "conferido_radiocol": "2026-12-31",
+   "confianca": 0.95,
    "fail_count": 0,
    "first_seen": "2026-12-30",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "from": "https://live.virtualcast.com.br/planvilhena",
+     "note": "",
+     "source": "tudoradio: Plan FM (Vilhena/RO, 89.7 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
+     "to": "https://stmv1.transmissaodigital.com/planvilhena/planvilhena/playlist.m3u8"
+    }
+   ],
    "http_only": false,
    "id": "7327679112913373440",
    "labels": [
@@ -141182,13 +141239,15 @@
    "post_link_versao": "2026-12-30T16:20:00.111-03:00",
    "post_stream": "https://live.virtualcast.com.br/planvilhena",
    "post_updated": "2026-12-30T16:20:00.111-03:00",
-   "reason": "ok",
+   "reason": "corrigido automaticamente",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "https://planfm.com.br/"
    ],
-   "source": "post",
+   "source": "tudoradio: Plan FM (Vilhena/RO, 89.7 FM) — cidade, UF e frequência conferem — áudio do site da emissora",
    "status": "ok",
-   "stream": "https://live.virtualcast.com.br/planvilhena",
+   "stream": "https://stmv1.transmissaodigital.com/planvilhena/planvilhena/playlist.m3u8",
    "title": "Ouvir a Rádio Plan FM 89,7 de Vilhena RO",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-plan-fm-89-7-de-vilhena-ro.html"
   },
@@ -142273,7 +142332,7 @@
    "alerted": "2026-12-17",
    "conferido_radiocol": "2026-12-09",
    "confianca": 0.95,
-   "fail_count": 34,
+   "fail_count": 35,
    "first_seen": "2026-12-09",
    "history": [
     {
@@ -142402,7 +142461,9 @@
    "url": "https://www.radiocol.com.br/2019/02/ouvir-web-radio-atitude-popular-fortaleza-ce.html"
   },
   "7397485204984211228": {
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 1,
+   "fail_count": 1,
    "first_seen": "2026-12-17",
    "http_only": false,
    "id": "7397485204984211228",
@@ -142424,12 +142485,15 @@
    "post_link_versao": "2026-12-29T03:09:38.328-03:00",
    "post_stream": "https://streaming.rcifm.com.br/listen/c%C3%A2mara_municipal_de_ibirapitanga/radio.mp3",
    "post_updated": "2026-12-29T03:09:38.328-03:00",
-   "reason": "ok",
+   "reason": "tempo esgotado",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
+   "site_fora": "tempo esgotado",
    "sites": [
     "https://radio.rcifm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://streaming.rcifm.com.br/listen/c%C3%A2mara_municipal_de_ibirapitanga/radio.mp3",
    "title": "Ouvir a Rádio RCI FM 106,9 de Ibirapitanga BA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rci-fm-106-9-de-ibirapitanga-ba.html"
@@ -142602,7 +142666,7 @@
     "Turilândia"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Turilândia",
     "ma"
@@ -142614,14 +142678,14 @@
    "post_link_versao": "2026-12-25T11:06:00.116-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/4130/radio",
    "post_updated": "2026-12-25T11:06:00.116-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redesucesso.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/4130/radio",
    "title": "Ouvir a Rádio Sucesso FM 89,3 de Turilândia MA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-sucesso-fm-89-3-de-turilandia-ma.html"
@@ -142692,12 +142756,11 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-santa-clara-fm-106-3-de-caninde-ce.html"
   },
   "7417166761972967516": {
-   "alerted": "2026-12-29",
    "busca_vazia_em": "2026-12-29",
    "buscas_vazias": 3,
    "conferido_radiocol": "2026-12-06",
    "confianca": 1.0,
-   "fail_count": 5,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -142718,7 +142781,7 @@
     "Webradio"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-28",
+   "last_ok": "2026-12-31",
    "loc": [
     "Balsas",
     "ma"
@@ -142730,14 +142793,14 @@
    "post_link_versao": "2026-12-21T22:58:47.798-03:00",
    "post_stream": "https://cdn.radioscast.com.br/bs/proxy/stream.php?ip=stm12.xcast.com.br&port=9082&mount=/stream",
    "post_updated": "2026-12-21T22:58:47.798-03:00",
-   "reason": "HTTP 502",
+   "reason": "ok",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-29",
    "sites": [
     "https://www.shalomfmbalsas.com.br/"
    ],
    "source": "variação do endereço",
-   "status": "off",
+   "status": "ok",
    "stream": "https://ssl.xcast.com.br:9082/stream",
    "title": "Ouvir a Web Rádio Shalom FM de Balsas MA Ao Vivo  e Online",
    "url": "https://www.radiocol.com.br/2020/03/ouvir-web-radio-shalom-fm-de-balsas-ma.html"
@@ -143489,7 +143552,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Botucatu",
     "sp"
@@ -143501,14 +143564,14 @@
    "post_link_versao": "2026-12-29T23:48:24.038-03:00",
    "post_stream": "https://streaming.ei3.com.br/radio/8010/stream",
    "post_updated": "2026-12-29T23:48:24.038-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-21",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.radionovacultura.com/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://streaming.ei3.com.br/radio/8010/stream",
    "title": "Ouvir a Rádio Nova Cultura FM 93,1 de Botucatu SP",
    "url": "https://www.radiocol.com.br/2019/01/ouvir-radio-nova-cultura-fm-931-de-botucatu-sp.html"
@@ -143638,7 +143701,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 3,
-   "fail_count": 4,
+   "fail_count": 5,
    "first_seen": "2026-12-23",
    "http_only": false,
    "id": "7467730553106594834",
@@ -143924,7 +143987,7 @@
   },
   "7480913367230970489": {
    "editado_em": "2026-11-26",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -143963,15 +144026,15 @@
    "post_link_versao": "2026-12-28T21:06:47.019-03:00",
    "post_stream": "https://live.virtualcast.com.br/planvilhena",
    "post_updated": "2026-12-28T21:06:47.019-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-16",
-   "site_checked": "2026-12-16",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "site_fora": "domínio não existe mais",
    "sites": [
     "https://www.planfmvilhena.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://live.virtualcast.com.br/planvilhena",
    "title": "Ouvir a Rádio Planalto FM 90,1 de Vilhena RO",
    "url": "https://www.radiocol.com.br/2020/10/ouvir-radio-planalto-fm-891-de-vilhena-ro-ao-vivo.html"
@@ -145811,7 +145874,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-29",
    "http_only": false,
    "id": "7574067960769890009",
@@ -146547,7 +146610,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -146874,7 +146937,7 @@
     "Sertanejo"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Imperatriz",
     "ma"
@@ -146886,7 +146949,7 @@
    "post_link_versao": "2026-12-25T08:42:00.113-03:00",
    "post_stream": "https://azura.ez1fm.com/listen/top_fm/radio.mp3",
    "post_updated": "2026-12-25T08:42:00.113-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_fora": "tempo esgotado",
@@ -146894,7 +146957,7 @@
     "https://portalrt.com/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://azura.ez1fm.com/listen/top_fm/radio.mp3",
    "title": "Ouvir a Rádio Top FM 88,9 de Imperatriz MA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-top-fm-88-9-de-imperatriz-ma.html"
@@ -147174,7 +147237,7 @@
     "RS"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porto Alegre",
     "rs"
@@ -147186,14 +147249,14 @@
    "post_link_versao": "2026-12-28T21:31:36.984-03:00",
    "post_stream": "https://184398c.ha.azioncdn.net/primary/radiocapitalfm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:31:36.984-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_porto_alegre/rd_portoalegre",
    "title": "Ouvir a Rede Aleluia FM 100,5 de Porto Alegre RS",
    "url": "https://www.radiocol.com.br/2014/06/ouvir-radio-aleluia-fm-1005-de-porto.html"
@@ -148625,7 +148688,7 @@
    "url": "https://www.radiocol.com.br/2018/06/ouvir-radio-clube-fm-941-de-ponta.html"
   },
   "7681460836378214393": {
-   "busca_dir": "2026-12-12: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
+   "busca_dir": "2026-12-31: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
    "fail_count": 0,
    "first_seen": "2026-12-12",
    "http_only": false,
@@ -148649,14 +148712,14 @@
    "post_link_versao": "2026-12-29T06:54:13.329-03:00",
    "post_stream": "https://streaming.fox.srv.br:8096/stream",
    "post_updated": "2026-12-29T06:54:13.329-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-12",
-   "site_checked": "2026-12-12",
+   "reason": "servidor não responde ao robô (fora do Brasil) — HTTP 401",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "http://mundialcom.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://streaming.fox.srv.br:8096/stream",
    "title": "Ouvir a Rádio Top FM 94,1 de Corumbá de Goiás GO",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-top-fm-94-1-de-corumba-de-goias-go.html"
@@ -148936,7 +148999,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Humaitá",
     "am"
@@ -148948,14 +149011,14 @@
    "post_link_versao": "2026-12-25T03:57:19.763-03:00",
    "post_stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "post_updated": "2026-12-25T03:57:19.763-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-27",
    "sites": [
     "https://radioriomarfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "title": "Ouvir a Rádio Rio Mar FM 91,5 de Humaitá AM",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rio-mar-fm-91-5-de-humaita-am.html"
@@ -151230,10 +151293,19 @@
    "url": "https://www.radiocol.com.br/2022/12/ouvir-radio-joao-pessoa-fm-977-de-joao-pessoa-pb-ao-vivo-e-online.html"
   },
   "7853878690702982692": {
-   "busca_vazia_em": "2026-12-31",
-   "buscas_vazias": 4,
-   "fail_count": 1,
+   "conferido_radiocol": "2026-12-31",
+   "confianca": 0.95,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "from": "https://centova.svdns.com.br:20114/stream",
+     "note": "",
+     "source": "radios.com.br: Rádio Hits Araguaia Centro América FM 99.9 (Aragarças/GO, 99.9 FM) — cidade, UF e frequência conferem",
+     "to": "https://stream.cadena.com.br/cafm-araguaia?1798757715586"
+    }
+   ],
    "http_only": false,
    "id": "7853878690702982692",
    "labels": [
@@ -151243,7 +151315,7 @@
     "Rede_Centro_América"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Aragarças",
     "go"
@@ -151255,15 +151327,15 @@
    "post_link_versao": "2026-12-28T21:21:43.905-03:00",
    "post_stream": "https://centova.svdns.com.br:20114/stream",
    "post_updated": "2026-12-28T21:21:43.905-03:00",
-   "reason": "HTTP 404",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-30",
    "sites": [
     "http://www.cafm.com.br/"
    ],
-   "source": "post",
-   "status": "off",
-   "stream": "https://centova.svdns.com.br:20114/stream",
+   "source": "radios.com.br: Rádio Hits Araguaia Centro América FM 99.9 (Aragarças/GO, 99.9 FM) — cidade, UF e frequência conferem",
+   "status": "ok",
+   "stream": "https://stream.cadena.com.br/cafm-araguaia?1798757715586",
    "title": "Ouvir a Rádio Centro América FM 99,9 de Aragarças GO",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-centro-america-fm-999-de-aragarcas-go-ao-vivo.html"
   },
@@ -151520,7 +151592,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Piracicaba",
     "sp"
@@ -151532,7 +151604,7 @@
    "post_link_versao": "2026-12-28T21:36:53.122-03:00",
    "post_stream": "http://sh.upx.com.br:9076/;stream.mp3",
    "post_updated": "2026-12-28T21:36:53.122-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -151544,7 +151616,7 @@
     "https://difusorapiracicaba.com.br/"
    ],
    "source": "site oficial (www.rdifusora.com.br)",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://str.iaradio.com.br/listen/difusorafm/radio.mp3",
    "title": "Ouvir a Rádio Difusora AM 650 de Piracicaba SP",
    "url": "https://www.radiocol.com.br/2012/11/ouvir-radio-difusora-am-650-afiliada.html"
@@ -151861,7 +151933,7 @@
    "alerted": "2026-12-23",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 2,
-   "fail_count": 18,
+   "fail_count": 19,
    "first_seen": "2026-12-23",
    "id": "788688650438240008",
    "labels": [
@@ -152394,9 +152466,9 @@
    "wayback_tried": "2026-11-16"
   },
   "7911490133684988218": {
-   "busca_vazia_em": "2026-12-30",
-   "buscas_vazias": 1,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 2,
+   "fail_count": 1,
    "first_seen": "2026-12-28",
    "http_only": false,
    "id": "7911490133684988218",
@@ -152419,14 +152491,14 @@
    "post_link_versao": "2026-12-27T19:04:00.117-03:00",
    "post_stream": "https://wms5.webradios.com.br:18968/8968",
    "post_updated": "2026-12-27T19:04:00.117-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-30",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
    "site_checked": "2026-12-30",
    "sites": [
     "https://www.real.fm.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://wms5.webradios.com.br:18968/8968",
    "title": "Ouvir a Rádio Real FM 90,1 de Ouro Preto MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-real-fm-90-1-de-ouro-preto-mg.html"
@@ -152730,7 +152802,7 @@
    "post_link_versao": "2026-12-28T20:54:25.360-03:00",
    "post_stream": "https://frontend.radiohdvivo.com/continental/live",
    "post_updated": "2026-12-28T20:54:25.360-03:00",
-   "reason": "ok",
+   "reason": "servidor não responde ao robô (fora do Brasil) — tempo esgotado",
    "search_tried": "2026-12-30",
    "site_checked": "2026-12-25",
    "site_confirma": {
@@ -152741,7 +152813,7 @@
     "https://www.continental.com.ar/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "bloqueio",
    "stream": "https://frontend.radiohdvivo.com/continental/live",
    "title": "Ouvir a Rádio Continental AM 590 de Buenos Aires Argentina",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-continental-am-590-de-buenos-aires-argentina.html"
@@ -153816,7 +153888,7 @@
     "RN"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Natal",
     "rn"
@@ -153828,12 +153900,12 @@
    "post_link_versao": "2026-12-28T21:32:11.156-03:00",
    "post_stream": "https://radios.braviahost.com.br:2020/stream/clubfmnatal",
    "post_updated": "2026-12-28T21:32:11.156-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_tried": "2026-12-16",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://radios.braviahost.com.br:2020/stream/clubfmnatal",
    "title": "Ouvir a Rádio Fé AM 1330 de Natal RN",
    "url": "https://www.radiocol.com.br/2018/02/ouvir-radio-fe-am-1330-de-natal-rn-ao.html"
@@ -154916,7 +154988,7 @@
    "post_link_versao": "2026-12-25T22:02:00.115-03:00",
    "post_stream": "https://stream.splug.com.br:8443/Radio19",
    "post_updated": "2026-12-25T22:02:00.115-03:00",
-   "reason": "ok (ICY)",
+   "reason": "ok",
    "search_tried": "2026-12-28",
    "site_checked": "2026-12-28",
    "sites": [
@@ -158068,7 +158140,7 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-terra-nativa-fm-mandaguari-99-5-de-cambira-pr.html"
   },
   "821186200348680013": {
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-12-28",
    "http_only": false,
    "id": "821186200348680013",
@@ -158090,13 +158162,20 @@
    "post_link_versao": "2026-12-28T23:02:10.522-03:00",
    "post_stream": "https://sonic.lestetronics.com.br:7001/;",
    "post_updated": "2026-12-28T23:02:10.522-03:00",
-   "reason": "ok",
+   "reason": "responde página HTML, não áudio",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "https://www.imigrantesfm.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://sonic.lestetronics.com.br:7001/;",
+   "suggestion": {
+    "score": 0.59,
+    "source": "Radio Browser: Rádio Teófilo Otoni (estado, cidade ou frequência não conferem)",
+    "url": "https://str1.streamhostpg.com.br:8066/stream"
+   },
    "title": "Ouvir a Rádio Imigrantes FM 100,9 de Teófilo Otoni MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-imigrantes-fm-100-9-de-teofilo-otoni-mg.html"
   },
@@ -158116,7 +158195,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Piracicaba",
     "sp"
@@ -158128,14 +158207,14 @@
    "post_link_versao": "2026-12-29T18:02:35.653-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_piracicaba/rd_piracicaba",
    "post_updated": "2026-12-29T18:02:35.653-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_piracicaba/rd_piracicaba",
    "title": "Ouvir a Rede Aleluia FM 95,5 de Piracicaba SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-955-de-piracicaba.html"
@@ -158712,7 +158791,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Fortaleza",
     "ce"
@@ -158724,14 +158803,14 @@
    "post_link_versao": "2026-12-30T06:47:05.699-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_fortaleza/fortaleza",
    "post_updated": "2026-12-30T06:47:05.699-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_checked": "2026-12-31",
    "sites": [
     "http://redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_fortaleza/fortaleza",
    "title": "Ouvir a Rede Aleluia FM 99,9 de Fortaleza CE",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-rede-aleluia-fm-99-9-de-fortaleza-ce.html"
@@ -159930,7 +160009,7 @@
   },
   "8297240192805160740": {
    "editado_em": "2026-11-26",
-   "fail_count": 0,
+   "fail_count": 1,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -159976,13 +160055,20 @@
    "post_link_versao": "2026-12-28T21:06:34.394-03:00",
    "post_stream": "https://play.wisestream.io/guarabirafm",
    "post_updated": "2026-12-28T21:06:34.394-03:00",
-   "reason": "ok",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
+   "site_checked": "2026-12-31",
    "sites": [
     "http://www.correiosat.com.br/"
    ],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://play.wisestream.io/guarabirafm",
+   "suggestion": {
+    "score": 0.65,
+    "source": "site da rede (correiosat.com.br, praça do post) [navegador]",
+    "url": "https://play.wisestream.io/98correiofm"
+   },
    "title": "Ouvir a Rádio Guarabira FM 90,7 de Guarabira PB",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-radio-guarabira-fm-907-de-guarabira-pb-ao-vivo.html"
   },
@@ -161346,7 +161432,7 @@
     "Rio Preto da Eva"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Rio Preto da Eva",
     "am"
@@ -161358,14 +161444,14 @@
    "post_link_versao": "2026-12-28T20:52:35.115-03:00",
    "post_stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "post_updated": "2026-12-28T20:52:35.115-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-29",
    "site_checked": "2026-12-27",
    "sites": [
     "https://radioriomarfm.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.radioriomarfm.com.br:8443/stream",
    "title": "Ouvir a Rádio Rio Mar FM 92,7 de Rio Preto da Eva AM",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-rio-mar-fm-92-7-de-rio-preto-da-eva-am.html"
@@ -162010,8 +162096,7 @@
    "url": "https://www.radiocol.com.br/2026/11/ouvir-radio-liga-fm-1033-de-joao-pessoa-pb.html"
   },
   "8391440525074844200": {
-   "alerted": "2026-12-31",
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-11-16",
    "http_only": false,
    "id": "8391440525074844200",
@@ -162022,7 +162107,7 @@
     "Rede_Mix"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Foz do Iguaçu",
     "pr"
@@ -162035,17 +162120,12 @@
    "post_link_versao": "2026-12-21T22:49:01.852-03:00",
    "post_stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_FOZIGUACUAAC.aac",
    "post_updated": "2026-12-21T22:49:01.852-03:00",
-   "reason": "HTTP 404",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_FOZIGUACUAAC.aac",
-   "suggestion": {
-    "score": 0.59,
-    "source": "Radio Browser: Rádio T HD - Foz do Iguaçu PR (estado, cidade ou frequência não conferem)",
-    "url": "https://s1.mediacp.com.br:8874/stream"
-   },
    "title": "Rádio Mix FM 91,1 de Foz do Iguaçu PR Online",
    "url": "https://www.radiocol.com.br/2019/10/radio-mix-fm-911-foz-do-iguacu-pr-online.html"
   },
@@ -162567,7 +162647,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Ponta Grossa",
     "pr"
@@ -162579,14 +162659,14 @@
    "post_link_versao": "2026-12-28T21:17:48.382-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/p_grossa.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:17:48.382-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "http://www.redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_ponta_grossa/rd_pontagrossa",
    "title": "Ouvir a Rede Aleluia FM 93,1 de Ponta Grossa PR",
    "url": "https://www.radiocol.com.br/2014/02/ouvir-rede-aleluia-fm-931-de-ponta.html"
@@ -162927,10 +163007,9 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-cancao-nova-fm-100-3-de-gravata-pe.html"
   },
   "8442108224777392226": {
-   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 3,
-   "fail_count": 2,
+   "fail_count": 0,
    "first_seen": "2026-12-29",
    "http_only": false,
    "id": "8442108224777392226",
@@ -162940,7 +163019,7 @@
     "Porteirinha"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Porteirinha",
     "mg"
@@ -162952,7 +163031,7 @@
    "post_link_versao": "2026-12-29T09:08:00.115-03:00",
    "post_stream": "https://server07.srvsh.com.br:7716/live",
    "post_updated": "2026-12-29T09:08:00.115-03:00",
-   "reason": "sem conexão (ConnectionRefusedError)",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-29",
    "site_confirma": {
@@ -162964,7 +163043,7 @@
     "https://www.937porteirinha.com.br/"
    ],
    "source": "post",
-   "status": "off",
+   "status": "ok",
    "stream": "https://server07.srvsh.com.br:7716/live",
    "title": "Ouvir a Rádio Independente FM 93,7 de Porteirinha MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-independente-fm-93-7-de-porteirinha-mg.html"
@@ -164348,7 +164427,7 @@
     "Vitória"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Vitória",
     "es"
@@ -164360,14 +164439,14 @@
    "post_link_versao": "2026-12-28T21:28:04.789-03:00",
    "post_stream": "https://244398c.ha.azioncdn.net/primary/radio93_5fm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:28:04.789-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_vitoria/rd_vitoria",
    "title": "Ouvir a Rede Aleluia FM 93,5 de Vitória ES",
    "url": "https://www.radiocol.com.br/2012/08/ouvir-rede-aleluia-fm-901-de-vitoria-ao.html"
@@ -164779,7 +164858,7 @@
     "Rede_Clube_Brasil"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Pinheiro",
     "ma"
@@ -164791,11 +164870,11 @@
    "post_link_versao": "2026-12-30T05:16:39.565-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/4070/stream",
    "post_updated": "2026-12-30T05:16:39.565-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.jmhost.com.br/radio/4070/stream",
    "title": "Ouvir a Rádio Clube FM 90,9 de Pinheiro MA",
    "url": "https://www.radiocol.com.br/2026/11/ouvir-radio-clube-fm-909-de-pinheiro-ma.html"
@@ -164924,7 +165003,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Brasília",
     "df"
@@ -164936,12 +165015,12 @@
    "post_link_versao": "2026-12-28T21:27:33.184-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_brasilia/rd_brasilia",
    "post_updated": "2026-12-28T21:27:33.184-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-16",
    "site_novo": "https://redealeluia.com.br/",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_brasilia/rd_brasilia",
    "title": "Ouvir a Rede Aleluia FM 99,3 de Brasília DF",
    "url": "https://www.radiocol.com.br/2012/03/ouvir-rede-aleluia-fm-993-de-brasilia.html"
@@ -165874,7 +165953,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Botucatu",
     "sp"
@@ -165886,14 +165965,14 @@
    "post_link_versao": "2026-12-30T01:03:08.217-03:00",
    "post_stream": "https://streaming.ei3.com.br/radio/8020/radio",
    "post_updated": "2026-12-30T01:03:08.217-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-19",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.criativafm.com/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://streaming.ei3.com.br/radio/8020/radio",
    "title": "Ouvir a Rádio Criativa FM 98,9 de Botucatu SP",
    "url": "https://www.radiocol.com.br/2013/10/ouvir-radio-criativa-fm-989-de-botucatu.html"
@@ -167834,7 +167913,7 @@
     "RJ"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Macaé",
     "rj"
@@ -167846,14 +167925,14 @@
    "post_link_versao": "2026-12-30T19:00:00.118-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_macae/rd_macae",
    "post_updated": "2026-12-30T19:00:00.118-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://www.redealeluia.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_macae/rd_macae",
    "title": "Ouvir a Rede Aleluia FM 103,5 de Macaé RJ",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-rede-aleluia-fm-103-5-de-macae-rj.html"
@@ -168281,7 +168360,7 @@
    "alerted": "2026-12-14",
    "busca_vazia_em": "2026-12-28",
    "buscas_vazias": 4,
-   "fail_count": 41,
+   "fail_count": 42,
    "first_seen": "2026-12-13",
    "id": "870998767384634498",
    "labels": [
@@ -168316,9 +168395,9 @@
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-tiradentes-fm-97-1-de-belem-pa.html"
   },
   "8712011345642931855": {
-   "busca_vazia_em": "2026-12-25",
-   "buscas_vazias": 1,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 2,
+   "fail_count": 1,
    "first_seen": "2026-12-09",
    "http_only": false,
    "id": "8712011345642931855",
@@ -168343,11 +168422,11 @@
    "post_link_versao": "2026-12-29T15:32:56.576-03:00",
    "post_stream": "https://servidor34.brlogic.com:7100/live",
    "post_updated": "2026-12-29T15:32:56.576-03:00",
-   "reason": "ok",
-   "search_tried": "2026-12-25",
+   "reason": "HTTP 404",
+   "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "ok",
+   "status": "off",
    "stream": "https://servidor34.brlogic.com:7100/live",
    "title": "Ouvir a Rádio Nova FM 105,3 de Cuiabá MT",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-nova-fm-105-3-de-cuiaba-mt.html"
@@ -170060,7 +170139,7 @@
     "Rede_Nativa_FM"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Itinga do Maranhão",
     "ma"
@@ -170072,7 +170151,7 @@
    "post_link_versao": "2026-12-29T12:20:00.116-03:00",
    "post_stream": "https://azura.ez1fm.com/listen/nativa_itinga/radio.mp3",
    "post_updated": "2026-12-29T12:20:00.116-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -170083,7 +170162,7 @@
     "https://sintonizenativa.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://azura.ez1fm.com/listen/nativa_itinga/radio.mp3",
    "title": "Ouvir a Rádio Nativa FM 88,5 de Itinga do Maranhão MA",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-nativa-fm-88-5-de-itinga-do-maranhao-ma.html"
@@ -172251,9 +172330,9 @@
   },
   "889256328919423684": {
    "busca_dir": "2026-12-31: nada diferente no site, tudoradio, radios.com.br e Radio Browser",
-   "busca_vazia_em": "2026-12-23",
-   "buscas_vazias": 1,
-   "fail_count": 0,
+   "busca_vazia_em": "2026-12-31",
+   "buscas_vazias": 2,
+   "fail_count": 1,
    "first_seen": "2026-12-23",
    "http_only": false,
    "id": "889256328919423684",
@@ -172277,14 +172356,18 @@
    "post_link_versao": "2026-12-25T03:59:19.392-03:00",
    "post_stream": "https://stream.jmhost.com.br/radio/7000/;",
    "post_updated": "2026-12-25T03:59:19.392-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "tempo esgotado",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
+   "site_confirma": {
+    "data": "2026-12-31",
+    "url": "https://stream.jmhost.com.br/radio/7000/;"
+   },
    "sites": [
     "https://radiocoari.com.br/"
    ],
    "source": "post",
-   "status": "bloqueio",
+   "status": "off",
    "stream": "https://stream.jmhost.com.br/radio/7000/;",
    "title": "Ouvir a Rádio Sant'Ana FM 91,3 de Coari AM",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-sant-ana-fm-91-3-de-coari-am.html"
@@ -173521,7 +173604,7 @@
     "RJ"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Angra dos Reis",
     "rj"
@@ -173533,7 +173616,7 @@
    "post_link_versao": "2026-12-28T21:31:24.749-03:00",
    "post_stream": "https://14398c.ha.azioncdn.net/primary/rj_angra.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:31:24.749-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok (HLS)",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -173544,7 +173627,7 @@
     "http://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/hls/radio_angra_dos_reis/live.m3u8",
    "title": "Ouvir a Rede Aleluia FM 101,1 de Angra dos Reis RJ",
    "url": "https://www.radiocol.com.br/2020/05/ouvir-rede-aleluia-fm-1011-de-angra-dos-reis-rj-ao-vivo.html"
@@ -174233,7 +174316,7 @@
     "SP"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Jaú",
     "sp"
@@ -174245,7 +174328,7 @@
    "post_link_versao": "2026-12-30T04:26:13.186-03:00",
    "post_stream": "https://stream.gamestec.com.br:8006/stream",
    "post_updated": "2026-12-30T04:26:13.186-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "site_confirma": {
@@ -174256,7 +174339,7 @@
     "https://www.perola.fm.br/"
    ],
    "source": "player do site perola.fm.br (não testável daqui) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://stream.gamestec.com.br/8004/stream",
    "title": "Ouvir a Rádio Pérola FM 96,5 de Jaú SP",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-perola-fm-965-de-jau-sp.html"
@@ -175626,7 +175709,7 @@
    "alerted": "2026-12-30",
    "conferido_radiocol": "2026-11-25",
    "confianca": 0.95,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-11-16",
    "history": [
     {
@@ -175855,9 +175938,10 @@
    "url": "https://www.radiocol.com.br/2022/10/ouvir-radio-taquara-fm-1059-de-taquara-rs-ao-vivo-e-online.html"
   },
   "909465754619961515": {
+   "alerted": "2026-12-31",
    "busca_vazia_em": "2026-12-31",
    "buscas_vazias": 1,
-   "fail_count": 1,
+   "fail_count": 2,
    "first_seen": "2026-12-07",
    "http_only": false,
    "id": "909465754619961515",
@@ -175988,7 +176072,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "João Pessoa",
     "pb"
@@ -176000,14 +176084,14 @@
    "post_link_versao": "2026-12-28T21:27:45.690-03:00",
    "post_stream": "https://164398c.ha.azioncdn.net/primary/radioliberdadefm.sdp/playlist.m3u8",
    "post_updated": "2026-12-28T21:27:45.690-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-31",
    "sites": [
     "https://redealeluia.com.br/"
    ],
    "source": "site da rede (redealeluia.com.br, praça do post) [navegador]",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_joao_pessoa/rd_joaopessoa",
    "title": "Ouvir a Rede Aleluia FM 99,7 de João Pessoa PB",
    "url": "https://www.radiocol.com.br/2017/11/ouvir-rede-aleluia-fm-997-de-joao.html"
@@ -176373,7 +176457,7 @@
    "alerted": "2026-12-30",
    "busca_vazia_em": "2026-12-30",
    "buscas_vazias": 1,
-   "fail_count": 3,
+   "fail_count": 4,
    "first_seen": "2026-12-28",
    "http_only": false,
    "id": "9120555244126790693",
@@ -176506,7 +176590,8 @@
    "url": "https://www.radiocol.com.br/2021/03/ouvir-radio-manchester-fm-933-de-anapolis-go-ao-vivo-online.html"
   },
   "9125639990948128227": {
-   "conferido_radiocol": "2026-12-29",
+   "conferido_radiocol": "2026-12-31",
+   "confianca": 0.95,
    "fail_count": 0,
    "first_seen": "2026-12-26",
    "history": [
@@ -176530,6 +176615,13 @@
      "note": "o endereço do robô falhou e o link do post toca",
      "source": "post",
      "to": "https://libertas.pocosdecaldas.mg.gov.br/streams/playlist.m3u8?nocache=1"
+    },
+    {
+     "date": "2026-12-31",
+     "from": "https://libertas.pocosdecaldas.mg.gov.br/streams/playlist.m3u8?nocache=1",
+     "note": "",
+     "source": "tudoradio: Rádio Libertas FM (Poços de Caldas/MG, 99.5 FM) — cidade, UF e frequência conferem",
+     "to": "https://libertas.pocosdecaldas.mg.gov.br:9001/streaming/playlist.m3u8?nocache=1"
     }
    ],
    "http_only": false,
@@ -176540,7 +176632,7 @@
     "Poços de Caldas"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-29",
+   "last_ok": "2026-12-31",
    "loc": [
     "Poços de Caldas",
     "mg"
@@ -176552,20 +176644,15 @@
    "post_link_versao": "2026-12-26T16:24:00.115-03:00",
    "post_stream": "https://libertas.pocosdecaldas.mg.gov.br/streams/playlist.m3u8?nocache=1",
    "post_updated": "2026-12-26T16:24:00.115-03:00",
-   "reason": "toca no Radiocol (conferido no navegador do robô antes de trocar)",
+   "reason": "corrigido automaticamente",
    "search_tried": "2026-12-31",
    "site_checked": "2026-12-27",
    "sites": [
     "https://libertas.pocosdecaldas.mg.gov.br/"
    ],
-   "source": "post",
+   "source": "tudoradio: Rádio Libertas FM (Poços de Caldas/MG, 99.5 FM) — cidade, UF e frequência conferem",
    "status": "ok",
-   "stream": "https://libertas.pocosdecaldas.mg.gov.br/streams/playlist.m3u8?nocache=1",
-   "suggestion": {
-    "score": 0.95,
-    "source": "tudoradio: Rádio Libertas FM (Poços de Caldas/MG, 99.5 FM) — cidade, UF e frequência conferem",
-    "url": "https://libertas.pocosdecaldas.mg.gov.br:9001/streaming/playlist.m3u8?nocache=1"
-   },
+   "stream": "https://libertas.pocosdecaldas.mg.gov.br:9001/streaming/playlist.m3u8?nocache=1",
    "title": "Ouvir a Rádio Libertas FM 99,5 de Poços de Caldas MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-libertas-fm-99-5-de-pocos-de-caldas-mg.html"
   },
@@ -178652,7 +178739,7 @@
     "Religiosa"
    ],
    "last_check": "2026-12-31",
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "loc": [
     "Belo Horizonte",
     "mg"
@@ -178664,11 +178751,11 @@
    "post_link_versao": "2026-12-29T20:39:21.955-03:00",
    "post_stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belo_horizonte/rd_belohorizonte",
    "post_updated": "2026-12-29T20:39:21.955-03:00",
-   "reason": "sem resposta nesta execução junto com outros 89 endereços que tocavam para o robô — rede do robô (fora do Brasil), não a rádio — tempo esgotado",
+   "reason": "ok",
    "search_tried": "2026-12-31",
    "sites": [],
    "source": "post",
-   "status": "bloqueio",
+   "status": "ok",
    "stream": "https://station.azrmcsoftbroadcast.com.br/listen/radio_belo_horizonte/rd_belohorizonte",
    "title": "Ouvir a Rádio Atalaia FM 79,3 de Belo Horizonte MG",
    "url": "https://www.radiocol.com.br/2026/12/ouvir-radio-atalaia-fm-793-de-belo.html"
@@ -180717,5 +180804,5 @@
   }
  },
  "site": "https://www.radiocol.com.br",
- "updated": "2026-12-31 14:02"
+ "updated": "2026-12-31 20:00"
 }
