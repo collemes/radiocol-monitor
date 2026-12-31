@@ -235,8 +235,8 @@ Se você acrescentar campos ao formulário, inclua o `name` deles em `CAMPOS` ou
 ## Webradios parceiras: conferência do banner (31/12/2026)
 
 Webradio parceira = coloca o banner do Radiocol no site e se cadastra pela seção "Parceria" de
-/p/cadastrar-radio.html. Se o banner sair, a regra é excluir dos diretórios e redirecionar o endereço
-para outra webradio da mesma cidade, estado ou gênero. **O robô só confere e avisa; quem exclui e redireciona é você.**
+/p/cadastrar-radio.html. Manter o banner é recomendado (não obrigatório). **O robô só confere e avisa;
+o que fazer com a parceira é decisão sua, no Blogger.** O e-mail traz sugestões caso queira redirecionar.
 
 ```
 Cadastro de parceira ──► planilha (coluna "Webradio parceira" = webradio-parceira)

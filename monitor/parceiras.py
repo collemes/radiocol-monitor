@@ -8,7 +8,7 @@ Regras:
 - a página é lida direto e, se o banner não aparecer, de novo no navegador (sites montados por script);
 - site que não abre (bloqueio, erro, tempo esgotado) NÃO conta como banner ausente: conta à parte;
 - roda 1 vez por semana; só vira "sem banner" depois de PARCEIRAS_CONFIRMA verificações seguidas sem banner (padrão 2);
-- o robô só avisa (e-mail + resumo no Actions). Excluir dos diretórios e redirecionar é com você no Blogger.
+- o robô só avisa (e-mail + resumo no Actions). O que fazer com a parceira é decisão sua, no Blogger.
 Uso: python -m monitor.parceiras
 """
 import asyncio
@@ -200,7 +200,7 @@ def relatorio(lista, estado, posts, hoje):
     linhas = []
     if sem:
         linhas.append(f"<h3>🔴 Sem o banner do Radiocol em {CONFIRMA}+ verificações seguidas ({len(sem)})</h3>"
-                      "<p>Pela regra da parceria: excluir dos diretórios e redirecionar o endereço. "
+                      "<p>O que fazer é decisão sua. Se quiser redirecionar, as sugestões abaixo estão no ar. "
                       "O robô não mexe no Blogger.</p><table border=1 cellpadding=5 style='border-collapse:collapse'>"
                       "<tr><th>Rádio no Radiocol</th><th>Site com o banner</th><th>Desde</th><th>Sugestões para redirecionar</th></tr>")
         for ent, est in sem:
